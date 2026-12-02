@@ -1,5 +1,13 @@
 # Cross-Robot Real2Sim
 
+## Implementation, comparisons, and evaluation
+
+1. [Detailed implementation of the proposed methods](docs/01-method-implementation.md)
+2. [Comparison with existing approaches and measured baselines](docs/02-comparison-with-existing-methods.md)
+3. [Unified evaluation cases and reproduction commands](docs/03-unified-evaluation.md)
+
+The fixed-GR1 benchmark runs the proposed feedback method and the implemented baselines on shared LIBERO-Goal plate-pushing starts. The published smoke run verifies execution of all ten methods. [Benchmark protocol](benchmark/README.md) · [Published smoke run](results/benchmark_smoke_20261119T191355Z_1340243/README.md) · [Execution record](benchmark/EXPERIMENTS.md)
+
 **Latest feedback experiment:** [three B-rollout feedback rounds](results/vla_feedback_20261113T195522Z/README.md), starting from the original 100-update SmolVLA adapter. B diagnostics changed A episode selection and offline contact/action processing; each round added 100 LoRA updates. Development mean goal error was **26.44 → 23.10 → 26.24 → 26.75 cm**, with 0/2 successes in every development round. Round 1 was selected before final testing: on two reserved starts, native success changed **0/2 → 1/2**, with mean error **24.54 → 14.38 cm**. This is one successful simulator rollout, not robust transfer. No B actions were used as supervised labels. [English final comparison](results/vla_feedback_20261113T195522Z/videos/final_comparison_demo_47.mp4) · [All feedback rounds](results/vla_feedback_20261113T195522Z/videos/feedback_rounds_demo_40.mp4) · [English PDF](results/vla_feedback_20261113T195522Z/FEEDBACK_REPORT.pdf). Reproduce with `bash scripts/launch_vla_feedback.sh` (detached tmux, 24-minute maximum).
 
 **Previous training-duration test:** [100 updates vs ten more minutes](results/vla_extra10m_20261113T193618Z/README.md). Starting from the existing B adapter, 600.06 seconds added 8,130 updates (8,230 total), using exactly the same source-derived data and no executed B training demonstrations. Success remained **0/2 → 0/2**, while mean goal error worsened **10.95 → 20.00 cm**. [English video](results/vla_extra10m_20261113T193618Z/videos/training_duration_comparison_demo_45.mp4) · [English PDF](results/vla_extra10m_20261113T193618Z/TEN_MINUTE_TRAINING_REPORT.pdf). The original adapter is preserved.
