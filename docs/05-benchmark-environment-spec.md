@@ -276,3 +276,48 @@ The current fixed-GR1 harness already implements interaction accounting, sealed 
 | Seeds | 3 training seeds × 50 starts | needed for intervals that can separate methods | 1 seed (current full config) |
 | Simulator build | robosuite 1.4.0, MuJoCo 3.3.7, shared read-only environment, no container | LIBERO requires robosuite 1.4.0; no Docker access on the shared account | robosuite 1.5.2 (incompatible with LIBERO); container |
 | Source replay pass mark | 40/50 per task | blind replay drifts in contact-heavy tasks; keeps G2 and G3 (G3 is the task the earlier method was built on) | 45/50, which would drop G2 and G3 |
+
+## 15. Open decisions
+
+These need a decision before the target robots (§4) and the cell list (§3) can be frozen. Results referred to below come from the robot calibration run `results/robot_calibration_20261210T184619Z/` (§9.1 method: each robot's base position searched on a grid, no fixed robot part allowed inside the table or kitchen fixtures, reach scored against the Panda's grip poses from all 500 demos, pass = at least 90% per task).
+
+### 15.1 UR5e base height
+The chosen UR5e base is 10 cm higher than the Panda's, which leaves its pedestal 5 cm above the floor. With that base it reaches 99–100% on all 10 tasks.
+
+| Option | Effect |
+|---|---|
+| Keep the pedestal on the floor (fix the height, search only forward/back/sideways), as decided for the GR1 | Physically plausible; reach must be re-measured |
+| Keep the raised base | Current result (all tasks pass); the pedestal floats in camera images |
+
+### 15.2 GR1 tasks below 90% reach
+With its feet on the floor at Doyoung's base height (0.95 m) and no body part inside the table, the best GR1 position is `[-0.555, 0.28, 0.95]` m, and the GR1 passes 4 of 10 tasks:
+
+| Task | GR1 reach |
+|---|---|
+| put the bowl on the stove | 100% |
+| put the cream cheese in the bowl | 100% |
+| turn on the stove | 96% |
+| open the top drawer and put the bowl inside | 95% |
+| put the bowl on top of the cabinet | 87% |
+| put the bowl on the plate | 80% |
+| open the middle drawer of the cabinet | 71% |
+| put the wine bottle on the rack | 70% |
+| put the wine bottle on top of the cabinet | 65% |
+| push the plate to the front of the stove | 32% |
+
+| Option | Effect |
+|---|---|
+| Exclude the 6 failing GR1 cells (§3 cell rule) | GR1 evaluated on 4 tasks; UR5e on 10; main aggregate (§3) shrinks to the 4 tasks both robots pass |
+| Widen the GR1 placement search: base rotation (standing at an angle) and/or a table corner | May recover tasks; needs another calibration run |
+| Lower the reach pass mark for the GR1 | More GR1 cells kept; weaker guarantee that the tasks are achievable |
+| Keep all cells and report reach as a result | Embodiment gap shown directly; low GR1 scores partly reflect reach, not method |
+
+Doyoung's GR1 setup documentation (branch `cross-embodiment-handoff`, not yet reviewed) may show how the GR1 was placed in the earlier experiments.
+
+### 15.3 Storage for the full project bundle
+The full project bundle (datasets, model weights, simulator assets) is to be placed on lab shared storage for use from another server. Pending:
+- which storage: this machine's `/mnt/data-hdd` or storage on the new server;
+- where the bundle files are now, and which are only available from their current owner (the rest can be re-downloaded from their public sources);
+- total size.
+
+`/mnt/data-hdd/cross_robot_real2sim_data/` already holds the verified LIBERO-Goal demos, LIBERO scene assets, GR1 model files and the shared simulator environment; the bundle should add what is missing (e.g. model weights) next to it rather than duplicate it.

@@ -1,0 +1,54 @@
+{
+  "robot": "gr1_fixed",
+  "base_xpos": [
+    -0.555,
+    0.28,
+    0.95
+  ],
+  "home_qpos": [
+    0.268724,
+    -1.726747,
+    -0.502933,
+    -2.249867,
+    -1.343046,
+    0.881046,
+    1.213175
+  ],
+  "body_check": {
+    "ok": true,
+    "worst_scene_m": 0.0,
+    "worst_floor_m": -0.013,
+    "closest_scene_pair": [
+      "robot0_gr1_geom_53",
+      "table_collision"
+    ]
+  },
+  "source": "results/robot_calibration_20261210T184619Z",
+  "created_utc": "20261210T184619Z",
+  "reachability": {
+    "open_the_middle_drawer_of_the_cabinet": 0.7119113573407202,
+    "open_the_top_drawer_and_put_the_bowl_inside": 0.9489402697495183,
+    "push_the_plate_to_the_front_of_the_stove": 0.3244274809160305,
+    "put_the_bowl_on_the_plate": 0.7983539094650206,
+    "put_the_bowl_on_the_stove": 1.0,
+    "put_the_bowl_on_top_of_the_cabinet": 0.8714555765595463,
+    "put_the_cream_cheese_in_the_bowl": 1.0,
+    "put_the_wine_bottle_on_the_rack": 0.7039911308203991,
+    "put_the_wine_bottle_on_top_of_the_cabinet": 0.6530249110320284,
+    "turn_on_the_stove": 0.9635193133047211
+  },
+  "passing_tasks": [
+    "open_the_top_drawer_and_put_the_bowl_inside",
+    "put_the_bowl_on_the_stove",
+    "put_the_cream_cheese_in_the_bowl",
+    "turn_on_the_stove"
+  ],
+  "failing_tasks": [
+    "open_the_middle_drawer_of_the_cabinet",
+    "push_the_plate_to_the_front_of_the_stove",
+    "put_the_bowl_on_the_plate",
+    "put_the_bowl_on_top_of_the_cabinet",
+    "put_the_wine_bottle_on_the_rack",
+    "put_the_wine_bottle_on_top_of_the_cabinet"
+  ]
+}

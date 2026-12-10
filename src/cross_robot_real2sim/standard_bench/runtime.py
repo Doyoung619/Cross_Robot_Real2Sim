@@ -158,15 +158,22 @@ def restore_recorded_scene(env, model_xml: str, state) -> None:
     env.set_init_state(state)
 
 
-def make_task_env(task: str, robot: str = "Panda", camera_size: int | None = None):
-    """Open one LIBERO-Goal task. Cameras are off unless camera_size is given."""
+def make_task_env(task: str, robot: str = "panda", camera_size: int | None = None):
+    """Open one LIBERO-Goal task with robot `panda`, `ur5e` or `gr1_fixed`.
+
+    Cameras are off unless camera_size is given.
+    """
     bootstrap()
     from libero.libero.envs.env_wrapper import ControlEnv
+    from . import robots
 
+    if robot not in robots.ROBOT_NAMES:
+        raise KeyError(f"Unknown robot {robot!r}; expected one of {sorted(robots.ROBOT_NAMES)}")
+    robots.register()
     render = camera_size is not None
     return ControlEnv(
         bddl_file_name=str(bddl_path(task)),
-        robots=[robot],
+        robots=[robots.ROBOT_NAMES[robot]],
         has_renderer=False,
         has_offscreen_renderer=render,
         use_camera_obs=render,
