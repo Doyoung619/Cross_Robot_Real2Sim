@@ -1,0 +1,33 @@
+{
+  "profile": "first_one_task_exploratory",
+  "task": "push_the_plate_to_the_front_of_the_stove",
+  "source": "Franka Panda",
+  "target": "Fixed-body Fourier GR1 right arm with Robotiq85",
+  "checkpoint": "lerobot/smolvla_libero@a24f1f380461b665158d52acd140152c79e8b36d",
+  "source_checkpoint_sha256": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+  "source_hdf5_sha256": "36b4e1bced49d2f4ff6b2fce6b1596a63978e14199e2513cd0df71e127bf47a6",
+  "source_screen_episodes": 4,
+  "formal_source_gate": "16/20 not evaluated in this exploratory pilot",
+  "methods": ["ours_affine", "static_ours", "strap_dino_frozen"],
+  "budgets": [0, 1],
+  "evaluation_states": 3,
+  "adaptation_states": 1,
+  "state_seed": 6365091,
+  "training_seed": 0,
+  "horizon": 220,
+  "success_hold_steps": 20,
+  "control_hz": 20,
+  "actions_per_query": 5,
+  "flow_steps": 10,
+  "num_workers": 1,
+  "formal_benchmark_status": "pilot only",
+  "record_k1_state_index": 0,
+  "strap_dino_frozen": {
+    "label": "Prior STRAP-DINO retrieval adaptation + SmolVLA LoRA, K=0 checkpoint",
+    "prior_adaptation_rollouts": 0,
+    "policy_controls": "same source VLA, 100 previous source-supervised LoRA updates, synthetic target-image retrieval queries, no physical target supervision",
+    "source_run": "benchmark_pilot_k8_20261204T211801Z",
+    "sha256": "23f90a45e692379f9779d404b4d132c8f2879d2722839f0d59f185066f4b4999",
+    "relative_path": "shared/checkpoints/aae9290ac5911e43d60bb05485c18ad1b5a606d3286420272a6c3702ac9987e0/adapter.safetensors"
+  }
+}
