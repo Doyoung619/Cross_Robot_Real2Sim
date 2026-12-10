@@ -1,0 +1,177 @@
+"""Runtime setup for the standardized benchmark environment.
+
+Call bootstrap() before anything imports LIBERO. It
+
+- writes this checkout's own LIBERO config and points LIBERO_CONFIG_PATH at it, so the
+  shared ~/.libero/config.yaml (used by other projects on this account) is never read;
+- points LIBERO's scene assets at the pinned copy on the shared data disk;
+- checks that the pinned simulator versions and paths are the ones actually loaded.
+
+Run with the shared environment, e.g.
+    PYTHONPATH=src /mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/bin/python -I ...
+(-I keeps user site-packages out; PYTHONPATH is ignored under -I, so scripts add src/ themselves).
+"""
+from __future__ import annotations
+
+import importlib.util
+import os
+from pathlib import Path
+import sys
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+DATA_ROOT = Path(os.environ.get("XR2S_DATA_ROOT", "/mnt/data-hdd/cross_robot_real2sim_data"))
+DATASET_REVISION = "f13aa24a3da8c43c7225569f28c562979fa0e35a"
+ASSETS_REVISION = "0b3ea86be5fe169d0fd036ae63d1070ec09e90f6"
+DATASET_DIR = DATA_ROOT / "libero" / DATASET_REVISION[:12]
+ASSETS_DIR = DATA_ROOT / "libero_assets" / ASSETS_REVISION[:12]
+VERSIONS = {"robosuite": "1.4.0", "mujoco": "3.3.7"}
+CONTROL_FREQ = 20
+
+# Spec §3 order (G1..G10).
+TASKS = (
+    "open_the_middle_drawer_of_the_cabinet",
+    "open_the_top_drawer_and_put_the_bowl_inside",
+    "push_the_plate_to_the_front_of_the_stove",
+    "put_the_bowl_on_the_plate",
+    "put_the_bowl_on_the_stove",
+    "put_the_bowl_on_top_of_the_cabinet",
+    "put_the_cream_cheese_in_the_bowl",
+    "put_the_wine_bottle_on_the_rack",
+    "put_the_wine_bottle_on_top_of_the_cabinet",
+    "turn_on_the_stove",
+)
+
+_BOOTSTRAPPED = False
+
+
+def _libero_package_dir() -> Path:
+    spec = importlib.util.find_spec("libero")
+    if spec is None or not spec.submodule_search_locations:
+        raise RuntimeError("LIBERO (hf-libero) is not installed in this interpreter")
+    return Path(list(spec.submodule_search_locations)[0]) / "libero"
+
+
+def bootstrap() -> dict:
+    """Configure LIBERO and rendering for this checkout. Safe to call more than once."""
+    global _BOOTSTRAPPED
+    if _BOOTSTRAPPED:
+        return paths()
+    if "libero.libero" in sys.modules:
+        raise RuntimeError("libero.libero was imported before bootstrap(); its config path is already fixed")
+    for name, path in (("dataset", DATASET_DIR), ("assets", ASSETS_DIR)):
+        if not path.is_dir():
+            raise FileNotFoundError(f"Pinned {name} folder missing: {path} (see scripts/fetch_libero_*.py)")
+
+    os.environ.setdefault("MUJOCO_GL", "egl")
+    os.environ.setdefault("PYOPENGL_PLATFORM", "egl")
+    os.environ.setdefault("MUJOCO_EGL_DEVICE_ID", "0")
+
+    package = _libero_package_dir()
+    config_dir = REPO_ROOT / ".cache" / "libero_config"
+    config_dir.mkdir(parents=True, exist_ok=True)
+    config = (
+        f"benchmark_root: {package}\n"
+        f"bddl_files: {package / 'bddl_files'}\n"
+        f"init_states: {package / 'init_files'}\n"
+        f"datasets: {DATASET_DIR}\n"
+        f"assets: {ASSETS_DIR}\n"
+    )
+    config_file = config_dir / "config.yaml"
+    if not config_file.exists() or config_file.read_text() != config:
+        # Atomic replace: parallel workers may read the file while another one writes it.
+        temporary = config_dir / f"config.yaml.{os.getpid()}.tmp"
+        temporary.write_text(config)
+        temporary.replace(config_file)
+    os.environ["LIBERO_CONFIG_PATH"] = str(config_dir)
+
+    import mujoco
+    import robosuite
+    import libero.libero as libero_paths
+
+    libero_paths._assets_path_cache = str(ASSETS_DIR)
+    loaded = {"robosuite": robosuite.__version__, "mujoco": mujoco.__version__}
+    if loaded != VERSIONS:
+        raise RuntimeError(f"Simulator versions {loaded} differ from the pinned {VERSIONS}")
+    if Path(libero_paths.get_assets_path()) != ASSETS_DIR:
+        raise RuntimeError(f"LIBERO assets resolve to {libero_paths.get_assets_path()}, expected {ASSETS_DIR}")
+    if Path(libero_paths.get_libero_path("bddl_files")) != package / "bddl_files":
+        raise RuntimeError("LIBERO did not load this checkout's config (check LIBERO_CONFIG_PATH)")
+    _BOOTSTRAPPED = True
+    return paths()
+
+
+def paths() -> dict:
+    package = _libero_package_dir()
+    return dict(dataset=str(DATASET_DIR), assets=str(ASSETS_DIR), bddl_files=str(package / "bddl_files"),
+                init_files=str(package / "init_files"), libero_config=os.environ.get("LIBERO_CONFIG_PATH"))
+
+
+def bddl_path(task: str) -> Path:
+    if task not in TASKS:
+        raise KeyError(f"Unknown task {task!r}")
+    return _libero_package_dir() / "bddl_files" / "libero_goal" / f"{task}.bddl"
+
+
+def demo_path(task: str) -> Path:
+    if task not in TASKS:
+        raise KeyError(f"Unknown task {task!r}")
+    return DATASET_DIR / "libero_goal" / f"{task}_demo.hdf5"
+
+
+def resolve_model_xml(xml: str) -> str:
+    """Point every mesh/texture path in a recorded scene model (demo `model_file`) at the pinned copies.
+
+    Recorded paths look like .../robosuite/models/assets/<x> (robot and gripper models, taken from
+    the installed robosuite) or .../chiliocosm/assets/<x> (LIBERO scene assets, from ASSETS_DIR).
+    """
+    import xml.etree.ElementTree as ET
+
+    import robosuite
+
+    robosuite_assets = Path(robosuite.__file__).parent / "models" / "assets"
+    root = ET.fromstring(xml)
+    for node in root.iter():
+        old = node.get("file")
+        if old is None:
+            continue
+        if "/robosuite/models/assets/" in old:
+            new = robosuite_assets / old.split("/robosuite/models/assets/", 1)[1]
+        elif "/assets/" in old:
+            new = ASSETS_DIR / old.split("/assets/", 1)[1]
+        else:
+            raise ValueError(f"Unrecognized asset path in recorded model: {old}")
+        if not new.is_file():
+            raise FileNotFoundError(new)
+        node.set("file", str(new))
+    return ET.tostring(root, encoding="unicode")
+
+
+def restore_recorded_scene(env, model_xml: str, state) -> None:
+    """Rebuild the exact recorded scene (including fixture placement) and set its state.
+
+    env.reset() samples fixture positions (stove, cabinet, rack) at random; they live in the
+    model, not in the state vector, so a recorded state alone cannot reproduce a scene.
+    """
+    env.reset()
+    env.reset_from_xml_string(resolve_model_xml(model_xml))
+    env.sim.reset()
+    env.set_init_state(state)
+
+
+def make_task_env(task: str, robot: str = "Panda", camera_size: int | None = None):
+    """Open one LIBERO-Goal task. Cameras are off unless camera_size is given."""
+    bootstrap()
+    from libero.libero.envs.env_wrapper import ControlEnv
+
+    render = camera_size is not None
+    return ControlEnv(
+        bddl_file_name=str(bddl_path(task)),
+        robots=[robot],
+        has_renderer=False,
+        has_offscreen_renderer=render,
+        use_camera_obs=render,
+        camera_heights=camera_size or 128,
+        camera_widths=camera_size or 128,
+        control_freq=CONTROL_FREQ,
+        ignore_done=True,
+    )

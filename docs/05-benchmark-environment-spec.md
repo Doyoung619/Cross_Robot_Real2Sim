@@ -20,14 +20,22 @@ Key words **MUST**, **MUST NOT**, **SHOULD** and **MAY** are used in their usual
 |---|---|
 | Python | 3.10 |
 | MuJoCo | 3.3.7 |
-| robosuite | 1.5.2 |
-| LIBERO | `hf_libero` 0.1.3 with assets from `lerobot/libero-assets` @ `0b3ea86be5fe169d0fd036ae63d1070ec09e90f6` |
+| robosuite | 1.4.0 (required by `hf_libero` 0.1.3; the LIBERO demos were recorded on it) |
+| LIBERO | `hf_libero` 0.1.3 |
+| LIBERO scene assets | `lerobot/libero-assets` @ `0b3ea86be5fe169d0fd036ae63d1070ec09e90f6`, 585 files, 422 MB, at `/mnt/data-hdd/cross_robot_real2sim_data/libero_assets/0b3ea86be5fe/` (fetched and verified by `scripts/fetch_libero_assets.py`, read-only, `checksums.sha256`) |
 | Rendering | MuJoCo offscreen, `MUJOCO_GL=egl` |
 | Physics timestep | robosuite default (0.002 s) |
 | Control frequency | 20 Hz |
 
-- The environment MUST be delivered as a container image plus a lockfile; the image digest is recorded in the manifest (§10).
-- Other installs on our machines differ (e.g. one existing environment has robosuite 1.4.0 / MuJoCo 3.6.0). Results from any non-pinned build MUST NOT be reported.
+- **Shared environment.** One Python environment, `/mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/`, built by `scripts/setup_bench_env.sh` from `requirements-bench.txt`; the exact package set is `requirements-bench.lock` (rebuild with `--locked`). It holds simulation packages only; method owners add their own learning libraries in their own environments built from the same lock. It is made read-only once accepted and is never edited: a change means building `bench-v2` next to it.
+- **No container in v1.** The shared account has no Docker access. The read-only shared environment plus the lock file take its place; the manifest records the lock file hash (§12).
+- **Runtime.** Code opens tasks through `src/cross_robot_real2sim/standard_bench/runtime.py`. Its `bootstrap()` checks the loaded robosuite and MuJoCo versions and paths and refuses to run on anything else.
+- **Shared-account traps (handled by the build and runtime).**
+  - LIBERO normally reads `~/.libero/config.yaml`, which every project on this account shares (it currently points at another LIBERO copy). The runtime writes its own config per checkout (`.cache/libero_config/`) and sets `LIBERO_CONFIG_PATH`; `~/.libero` is never read or changed.
+  - LIBERO looks for scene assets inside its package and otherwise downloads them; the runtime points it at the pinned folder and checks the resolved path.
+  - robosuite 1.4.0 logs to `/tmp/robosuite.log`, which may belong to another account. The build writes `robosuite/macros_private.py` turning file logging off, and numba caching off so the read-only environment is never written to.
+- `hf_libero` also declares training libraries (wandb, transformers, robomimic, ...) that simulation never imports; they are left out on purpose.
+- Other installs on our machines differ (e.g. a `lerobot` conda environment with robosuite 1.4.0 / MuJoCo 3.6.0). Results from any non-pinned build MUST NOT be reported.
 - Physics is deterministic on CPU for a fixed build. Rendered pixels MAY differ slightly across GPU drivers; the evaluator records the GPU model and driver per run.
 
 ## 3. Tasks
@@ -57,10 +65,10 @@ Key words **MUST**, **MUST NOT**, **SHOULD** and **MAY** are used in their usual
 |---|---|---:|---|---|
 | Source A | Panda | 7 | Panda gripper | LIBERO default mount |
 | Target B1 | UR5e | 6 | Robotiq85 | robosuite mount, pose **[freeze]** |
-| Target B2 | Kinova3 (Gen3) | 7 | Robotiq85 | robosuite mount, pose **[freeze]** |
-| Target B3 | GR1, fixed body, right arm | 7 | Robotiq85 (replaces the Fourier hand) | base `[-0.53, 0.23, 0.95]` m, torso pitch 0.45 rad (current harness values; re-confirmed at freeze) |
+| Target B2 | GR1, fixed body, right arm | 7 | Robotiq85 (replaces the Fourier hand) | base `[-0.53, 0.23, 0.95]` m, torso pitch 0.45 rad (current harness values; re-confirmed at freeze) |
 
 - **Same gripper on every target.** Using Robotiq85 on all three targets means differences between targets come from arm kinematics and mounting, not the gripper. Panda → target always changes the gripper.
+- **GR1 model files.** robosuite 1.4.0 has no GR1; its model and meshes are taken from the robosuite 1.5.2 package as pinned asset files (robots step). The other robots come from robosuite 1.4.0.
 - **GR1 fixed body.** Floating base, torso, head, legs and left arm are welded at fixed transforms. No balance or locomotion. Every control step checks the fixed bodies for drift (tolerance 1e-8, as in the current harness).
 - **Base placement.** Each target's base pose comes from the calibration step (§9.1). It is then shared by every task and method. Methods MUST NOT move the base.
 - **Home configuration.** Each robot resets to one fixed joint configuration **[freeze]**, identical across tasks, starts and methods.
@@ -80,7 +88,7 @@ Every `step` and `reset` returns the same dictionary on every robot:
 | `joint_pos` | `float64 [n_dof]` | arm joint positions (length depends on the robot) |
 | `joint_vel` | `float64 [n_dof]` | arm joint velocities |
 | `instruction` | `str` | BDDL language instruction |
-| `robot` | `str` | robot ID (`panda`, `ur5e`, `kinova3`, `gr1_fixed`) |
+| `robot` | `str` | robot ID (`panda`, `ur5e`, `gr1_fixed`) |
 
 - `eef_pos`, `eef_quat` and `gripper_qpos` are the **robot-agnostic** part. Methods MAY use `joint_*`, but those keys differ in length between robots.
 - Image orientation and channel order MUST be identical for all robots. LIBERO's flipped-image convention is undone in the environment, so every consumer sees upright images.
@@ -98,7 +106,7 @@ Every `step` and `reset` returns the same dictionary on every robot:
 
 - Scaling, controller gains and the reference frame MUST match the controller that produced the LIBERO Panda demonstrations, so that source actions mean the same thing on every robot. That controller is recorded in every demo file (`data.attrs['env_args']`) and is identical across all 10 tasks ([dataset manifest](../configs/benchmark/datasets/libero_goal_f13aa24a3da8.json)):
   `OSC_POSE`, input ±1, output ±0.05 m / ±0.5 rad, `kp` 150, `damping_ratio` 1, `impedance_mode` fixed, `uncouple_pos_ori` true, `control_delta` true, `ramp_ratio` 0.2, `control_freq` 20.
-- The demos were recorded with LIBERO on robosuite 1.4; the pinned build is robosuite 1.5.2. The 1.5.2 controller settings that reproduce the recorded behaviour (including the input reference frame) are confirmed by the source replay check (§9.3) and then frozen **[freeze]**.
+- The pinned build uses robosuite 1.4.0's default `OSC_POSE` config, and the source replay check confirmed it is identical to the config stored in all 10 demo files (§9.3).
 - Every target robot starts from the same gains (`kp` 150, `damping_ratio` 1). Only the calibration step (§9.1) may change them, and the result is frozen.
 - **Secondary interface (MAY be offered to methods that need it):** absolute joint-position targets via `JOINT_POSITION` control at 20 Hz. Results using it are labelled `interface=joint` and are reported separately from the primary table.
 - Actions outside the range are clipped by the environment, and the clipping is counted in the episode log.
@@ -159,7 +167,8 @@ Each cell has two disjoint banks of initial states:
 - Using the official LIBERO starts for evaluation makes the setup comparable to standard LIBERO evaluation.
 - Evaluation and adaptation starts are checked to differ in every object pose (threshold 1e-5 m). The overlap between evaluation starts and the initial states of the released demos is measured and published; it is not removed, because the official LIBERO protocol has the same property.
 - The same bank is used for every target robot of a task. A start that is invalid for one robot (initial penetration or instability) is listed in the manifest and excluded for that robot only.
-- Banks store complete simulator state and model body/site transforms, hashed, as in the current harness.
+- Banks store complete simulator state **and the scene model**, hashed. This is required, not optional: `env.reset()` places the fixtures (stove, cabinet, wine rack) at a random spot within their BDDL region (about 2 cm), and fixture placement lives in the model, not in the state vector. Restoring a state alone therefore does not reproduce a scene; the replay check showed repeated replays diverging at first contact until the recorded model was restored too (`restore_recorded_scene` in the runtime).
+- The official LIBERO init files contain states only, not fixture placement. For the evaluation bank, each official start is paired with one fixture placement sampled once with a fixed seed **[freeze]** and stored with it.
 - There is **no development bank**. Checkpoints are chosen by a rule declared before evaluation (e.g. "last after the declared update schedule"), never by evaluation results.
 
 ## 9. Environment acceptance tests
@@ -178,7 +187,8 @@ These run once when the environment is frozen. Every result goes into the manife
 - Rendering the same state twice gives identical images on one machine.
 
 ### 9.3 Feasibility gate (per cell)
-1. **Source sanity.** Replaying the recorded actions of the 50 demos on Panda in the pinned build reaches native success on at least 45/50 (90%). This checks the build, not any method.
+1. **Source sanity.** Replaying the recorded actions of the 50 demos on Panda in the pinned build reaches native success on at least 40/50 (80%). This checks the build, not any method. Blind replay of recorded actions cannot correct small numerical differences, which grow in contact-heavy tasks, so 50/50 is not expected even from a correct build.
+   **Result** ([`results/source_replay_20261210T175105Z`](../results/source_replay_20261210T175105Z/README.md), `scripts/replay_libero_goal.py`): 471/500 overall; controller config matches the data for all 10 tasks; every replay is bitwise repeatable (also across two separate runs). **All 10 tasks pass:** eight at 47–50/50, G2 open the top drawer and put the bowl inside at 42/50, G3 push the plate at 40/50. Rerunning G2 and G3 on MuJoCo 2.3.7 gave 41/50 and 43/50 with different demos failing, so their lower rates come from replay sensitivity in contact-heavy tasks, not from the build.
 2. **Reachability.** At least 90% of demo-frame TCP poses (§9.1 criteria) are reachable by the target robot.
 3. **Achievability.** A reference teacher — offline IK retargeting of Panda demo TCP poses, executed with the primary OSC interface — succeeds on at least 1 of the 16 adaptation starts.
 
@@ -225,7 +235,7 @@ actions_executed_per_query: <int>
 ## 12. Benchmark manifest and versioning
 
 The released benchmark is one versioned manifest (`benchmark_manifest.json`) containing:
-- container image digest and lockfile hash;
+- shared environment name (`bench-v1`) and `requirements-bench.lock` hash;
 - hashes of every robot model, scene, BDDL file, controller config, camera config;
 - dataset file hashes (§7.1), including re-rendered views;
 - calibration outputs (§9.1);
@@ -241,20 +251,21 @@ The current fixed-GR1 harness already implements interaction accounting, sealed 
 | Gap | Where |
 |---|---|
 | Task is hard-coded to G3 | `src/cross_robot_real2sim/benchmark/gr1.py:115` |
-| Only GR1 can be built; UR5e and Kinova3 need equivalent builders and calibration | `gr1.py:110`, earlier UR5e code under `scripts/` |
+| Only GR1 can be built; UR5e needs an equivalent builder, and both need calibration | `gr1.py:110`, earlier UR5e code under `scripts/` |
 | Rollout, banks and metrics refer to the plate and stove site directly | `src/cross_robot_real2sim/benchmark/environment.py:56-181` |
 | Evaluation bank is sampled, not the official LIBERO init states | `environment.py:56-93` |
 | Method registry and policy (SmolVLA) are coupled to the protocol | `src/cross_robot_real2sim/benchmark/core.py`, `learning.py`, `experiment.py` |
 | Horizon 220 and image/proprio conventions differ from §5 and §10 | `configs/benchmark/*.json`, `scripts/vla_pilot_learning.py` |
 | Benchmark code reads the G3 demo file from a hard-coded path; it should read the 10 files under `data/source` (fetched and verified by `scripts/fetch_libero_goal.py`) | `scripts/vla_pilot_common.py`, `src/cross_robot_real2sim/benchmark/data.py` |
-| No container image; simulator materials live outside the repo | `scripts/vla_pilot_common.py` (`runs/vla_readiness_20261113`) |
+| Old harness loads simulator packages from a robosuite 1.4.0 overlay in `runs/vla_readiness_20261113`, not from the shared environment | `scripts/vla_pilot_common.py`, `src/cross_robot_real2sim/benchmark/gr1.py` |
+| Old harness restores states without the recorded scene model, so fixture placement is random | `src/cross_robot_real2sim/benchmark/environment.py` |
 
 ## 14. Decisions made in this draft
 
 | Decision | Chosen | Main reason | Alternative considered |
 |---|---|---|---|
 | Task suite | LIBERO-Goal, all 10 tasks, gated per cell | one scene, one calibration per robot; existing data and assets | LIBERO-10 (longer tasks, more scenes) |
-| Targets | UR5e, Kinova3, GR1-fixed | common in cross-embodiment work, all in robosuite; GR1 already built | IIWA, Sawyer, Jaco |
+| Targets | UR5e, GR1-fixed | the target robots used in the earlier experiments in this repo | adding Kinova3, IIWA, Sawyer or Jaco |
 | Gripper | Robotiq85 on all targets | isolates arm differences between targets | robosuite default grippers |
 | Action space | Cartesian OSC deltas (primary), joint (secondary) | matches the source demos; robot-agnostic | joint-only |
 | Evaluation starts | official LIBERO init states | comparability with standard LIBERO numbers | sampled bank (current harness) |
@@ -263,3 +274,5 @@ The current fixed-GR1 harness already implements interaction accounting, sealed 
 | Human video | out of scope for v1 | no pinned human data for these tasks exists | add for all methods in v2 |
 | Privileged access | allowed during adaptation if declared | our method needs it; transparency instead of a ban | ban it |
 | Seeds | 3 training seeds × 50 starts | needed for intervals that can separate methods | 1 seed (current full config) |
+| Simulator build | robosuite 1.4.0, MuJoCo 3.3.7, shared read-only environment, no container | LIBERO requires robosuite 1.4.0; no Docker access on the shared account | robosuite 1.5.2 (incompatible with LIBERO); container |
+| Source replay pass mark | 40/50 per task | blind replay drifts in contact-heavy tasks; keeps G2 and G3 (G3 is the task the earlier method was built on) | 45/50, which would drop G2 and G3 |

@@ -1,0 +1,25 @@
+# Standardized benchmark environment: simulation only (no learning libraries).
+# Installed by scripts/setup_bench_env.sh; the exact result is requirements-bench.lock.
+# robosuite and hf-libero are installed separately with --no-deps (see the setup script):
+#   robosuite==1.4.0   (required by hf-libero 0.1.3; LIBERO demos were recorded on it)
+#   hf-libero==0.1.3
+# hf-libero also declares training libraries (wandb, transformers, robomimic, hydra, ...)
+# that simulation never imports; they are left out on purpose, so `uv pip check` lists them.
+mujoco==3.3.7
+numpy==1.26.4
+numba==0.61.2
+scipy==1.15.3
+pillow==11.3.0
+opencv-python-headless==4.11.0.86
+PyOpenGL==3.1.10
+h5py==3.14.0
+PyYAML==6.0.3
+imageio==2.37.0
+bddl==1.0.1
+easydict==1.15
+cloudpickle==3.1.3
+future==1.0.0
+matplotlib==3.10.9
+requests==2.34.2
+termcolor==3.3.0      # robosuite 1.4.0 imports it but does not declare it
+gymnasium==1.2.1      # imported by libero.libero.envs
