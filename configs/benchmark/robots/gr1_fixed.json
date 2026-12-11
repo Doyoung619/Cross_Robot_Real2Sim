@@ -1,54 +1,201 @@
 {
   "robot": "gr1_fixed",
-  "base_xpos": [
-    -0.555,
-    0.28,
-    0.95
-  ],
-  "home_qpos": [
-    0.268724,
-    -1.726747,
-    -0.502933,
-    -2.249867,
-    -1.343046,
-    0.881046,
-    1.213175
-  ],
-  "body_check": {
-    "ok": true,
-    "worst_scene_m": 0.0,
-    "worst_floor_m": -0.013,
-    "closest_scene_pair": [
-      "robot0_gr1_geom_53",
-      "table_collision"
-    ]
-  },
-  "source": "results/robot_calibration_20261210T184619Z",
-  "created_utc": "20261210T184619Z",
-  "reachability": {
-    "open_the_middle_drawer_of_the_cabinet": 0.7119113573407202,
-    "open_the_top_drawer_and_put_the_bowl_inside": 0.9489402697495183,
-    "push_the_plate_to_the_front_of_the_stove": 0.3244274809160305,
-    "put_the_bowl_on_the_plate": 0.7983539094650206,
-    "put_the_bowl_on_the_stove": 1.0,
-    "put_the_bowl_on_top_of_the_cabinet": 0.8714555765595463,
-    "put_the_cream_cheese_in_the_bowl": 1.0,
-    "put_the_wine_bottle_on_the_rack": 0.7039911308203991,
-    "put_the_wine_bottle_on_top_of_the_cabinet": 0.6530249110320284,
-    "turn_on_the_stove": 0.9635193133047211
-  },
-  "passing_tasks": [
-    "open_the_top_drawer_and_put_the_bowl_inside",
-    "put_the_bowl_on_the_stove",
-    "put_the_cream_cheese_in_the_bowl",
-    "turn_on_the_stove"
-  ],
-  "failing_tasks": [
-    "open_the_middle_drawer_of_the_cabinet",
-    "push_the_plate_to_the_front_of_the_stove",
-    "put_the_bowl_on_the_plate",
-    "put_the_bowl_on_top_of_the_cabinet",
-    "put_the_wine_bottle_on_the_rack",
-    "put_the_wine_bottle_on_top_of_the_cabinet"
-  ]
+  "source": "results/scene_calibration_20261211T055527Z",
+  "created_utc": "20261211T055527Z",
+  "scenes": {
+    "libero_goal": {
+      "base_xpos": [
+        -0.555,
+        0.28,
+        0.95
+      ],
+      "home_qpos": [
+        0.268724,
+        -1.726747,
+        -0.502933,
+        -2.249867,
+        -1.343046,
+        0.881046,
+        1.213175
+      ],
+      "tasks": [
+        "put_the_bowl_on_the_stove",
+        "put_the_cream_cheese_in_the_bowl",
+        "turn_on_the_stove"
+      ],
+      "reachability": {
+        "put_the_bowl_on_the_stove": 1.0,
+        "put_the_cream_cheese_in_the_bowl": 1.0,
+        "turn_on_the_stove": 0.9635
+      },
+      "body_check": {
+        "ok": true,
+        "worst_scene_m": 0.0,
+        "worst_floor_m": -0.013,
+        "closest_scene_pair": [
+          "robot0_gr1_geom_1",
+          "flat_stove_1_g11"
+        ]
+      }
+    },
+    "KITCHEN_SCENE2": {
+      "base_xpos": [
+        -0.555,
+        0.255,
+        0.95
+      ],
+      "home_qpos": [
+        -0.078356,
+        -1.885622,
+        -0.100826,
+        -2.232407,
+        -1.298777,
+        0.761017,
+        1.06577
+      ],
+      "tasks": [
+        "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+        "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+        "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet"
+      ],
+      "reachability": {
+        "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 1.0,
+        "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 0.9948,
+        "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0.9899
+      },
+      "body_check": {
+        "ok": true,
+        "worst_scene_m": 0.0,
+        "worst_floor_m": -0.013,
+        "closest_scene_pair": [
+          "robot0_gr1_geom_1",
+          "table_collision"
+        ]
+      }
+    },
+    "KITCHEN_SCENE5": {
+      "base_xpos": [
+        -0.555,
+        0.105,
+        0.95
+      ],
+      "home_qpos": [
+        -1.745754,
+        -1.129505,
+        1.136371,
+        -2.038004,
+        -1.615087,
+        0.087199,
+        1.498
+      ],
+      "tasks": [
+        "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet"
+      ],
+      "reachability": {
+        "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 1.0
+      },
+      "body_check": {
+        "ok": true,
+        "worst_scene_m": 0.0,
+        "worst_floor_m": -0.013,
+        "closest_scene_pair": [
+          "robot0_gr1_geom_52",
+          "table_collision"
+        ]
+      }
+    },
+    "KITCHEN_SCENE4": {
+      "base_xpos": [
+        -0.555,
+        0.255,
+        0.95
+      ],
+      "home_qpos": [
+        -0.078356,
+        -1.885622,
+        -0.100826,
+        -2.232407,
+        -1.298777,
+        0.761017,
+        1.06577
+      ],
+      "tasks": [
+        "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet"
+      ],
+      "reachability": {
+        "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 0.9927
+      },
+      "body_check": {
+        "ok": true,
+        "worst_scene_m": 0.0,
+        "worst_floor_m": -0.013,
+        "closest_scene_pair": [
+          "robot0_gr1_geom_1",
+          "table_collision"
+        ]
+      }
+    },
+    "KITCHEN_SCENE6": {
+      "base_xpos": [
+        -0.555,
+        0.13,
+        0.95
+      ],
+      "home_qpos": [
+        -1.653259,
+        -1.238654,
+        1.083945,
+        -2.078086,
+        -1.599216,
+        0.175035,
+        1.498
+      ],
+      "tasks": [
+        "libero_90/KITCHEN_SCENE6_close_the_microwave"
+      ],
+      "reachability": {
+        "libero_90/KITCHEN_SCENE6_close_the_microwave": 0.9865
+      },
+      "body_check": {
+        "ok": true,
+        "worst_scene_m": 0.0,
+        "worst_floor_m": -0.013,
+        "closest_scene_pair": [
+          "robot0_gr1_geom_38",
+          "table_collision"
+        ]
+      }
+    },
+    "STUDY_SCENE2": {
+      "base_xpos": [
+        -0.795,
+        0.105,
+        0.95
+      ],
+      "home_qpos": [
+        -2.752212,
+        -0.002,
+        -2.798936,
+        -1.486862,
+        1.228815,
+        -1.052566,
+        0.667803
+      ],
+      "tasks": [
+        "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy"
+      ],
+      "reachability": {
+        "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 0.9321
+      },
+      "body_check": {
+        "ok": true,
+        "worst_scene_m": 0.0,
+        "worst_floor_m": -0.013,
+        "closest_scene_pair": [
+          "robot0_gr1_geom_54",
+          ""
+        ]
+      }
+    }
+  }
 }
