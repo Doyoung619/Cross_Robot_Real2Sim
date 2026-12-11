@@ -1,7 +1,7 @@
 """Robot definitions for the standardized benchmark (spec §4).
 
-LIBERO prepends "Mounted" to every robot name and places the robot at
-`base_xpos_offset["kitchen_table"](table_length)`. This module defines the target robots
+LIBERO prepends "Mounted" to every robot name ("OnTheGround" in its low rooms) and places
+the robot at `base_xpos_offset[<room>]`. This module defines the target robots
 in that form, with a Robotiq85 gripper, and reads each robot's frozen base position and
 home joint angles from configs/benchmark/robots/<robot>.json when it exists.
 
@@ -176,8 +176,13 @@ def register() -> None:
 
         @property
         def base_xpos_offset(self):
-            return {k: (lambda length: _base("gr1_fixed", length, GR1_DEFAULT_BASE))
-                    for k in ("table", "kitchen_table", "study_table")}
+            # One spot for every LIBERO room (only the LIBERO-Goal table is calibrated; other rooms are
+            # placed by the caller, e.g. scripts/survey_gr1_reach.py). LIBERO reads "empty" (floor
+            # room) as a position, the others as functions of the table length.
+            offsets = {k: (lambda length: _base("gr1_fixed", length, GR1_DEFAULT_BASE))
+                       for k in ("table", "kitchen_table", "study_table", "living_room_table", "coffee_table")}
+            offsets["empty"] = _base("gr1_fixed", 0.0, GR1_DEFAULT_BASE)
+            return offsets
 
         @property
         def top_offset(self):
@@ -195,6 +200,12 @@ def register() -> None:
         def _eef_name(self):
             return "right_mount"
 
+    # LIBERO's low rooms (floor, living room, coffee table) ask for "OnTheGround<robot>" instead.
+    # The GR1 always stands on the floor, so it is the same robot under both names.
+    class OnTheGroundGR1FixedRightArm(MountedGR1FixedRightArm):  # noqa: F841
+        pass
+
     ROBOT_CLASS_MAPPING["MountedUR5e"] = SingleArm
     ROBOT_CLASS_MAPPING["MountedGR1FixedRightArm"] = SingleArm
+    ROBOT_CLASS_MAPPING["OnTheGroundGR1FixedRightArm"] = SingleArm
     _REGISTERED = True

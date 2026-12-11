@@ -106,16 +106,46 @@ def paths() -> dict:
                 init_files=str(package / "init_files"), libero_config=os.environ.get("LIBERO_CONFIG_PATH"))
 
 
-def bddl_path(task: str) -> Path:
-    if task not in TASKS:
+SUITES = ("libero_goal", "libero_spatial", "libero_object", "libero_10", "libero_90")
+
+
+def split_task(task: str) -> tuple[str, str]:
+    """`stem` means a LIBERO-Goal task (the benchmark's own); other suites are named `suite/stem`."""
+    suite, _, stem = task.rpartition("/")
+    suite = suite or "libero_goal"
+    if suite not in SUITES:
+        raise KeyError(f"Unknown LIBERO suite {suite!r} in task {task!r}")
+    if suite == "libero_goal" and stem not in TASKS:
         raise KeyError(f"Unknown task {task!r}")
-    return _libero_package_dir() / "bddl_files" / "libero_goal" / f"{task}.bddl"
+    return suite, stem
+
+
+def suite_tasks(suite: str) -> list[str]:
+    """All tasks of a LIBERO suite, as `suite/stem` (plain stems for libero_goal)."""
+    if suite == "libero_goal":
+        return list(TASKS)
+    if suite not in SUITES:
+        raise KeyError(f"Unknown LIBERO suite {suite!r}")
+    return [f"{suite}/{p.stem}" for p in sorted((_libero_package_dir() / "bddl_files" / suite).glob("*.bddl"))]
+
+
+def room_type(task: str) -> str:
+    """LIBERO problem class from the task's BDDL, e.g. LIBERO_Kitchen_Tabletop_Manipulation."""
+    text = bddl_path(task).read_text()
+    return text.split("(problem", 1)[1].split(")", 1)[0].strip()
+
+
+def bddl_path(task: str) -> Path:
+    suite, stem = split_task(task)
+    path = _libero_package_dir() / "bddl_files" / suite / f"{stem}.bddl"
+    if not path.is_file():
+        raise KeyError(f"Unknown task {task!r}")
+    return path
 
 
 def demo_path(task: str) -> Path:
-    if task not in TASKS:
-        raise KeyError(f"Unknown task {task!r}")
-    return DATASET_DIR / "libero_goal" / f"{task}_demo.hdf5"
+    suite, stem = split_task(task)
+    return DATASET_DIR / suite / f"{stem}_demo.hdf5"
 
 
 def resolve_model_xml(xml: str) -> str:
@@ -159,7 +189,8 @@ def restore_recorded_scene(env, model_xml: str, state) -> None:
 
 
 def make_task_env(task: str, robot: str = "panda", camera_size: int | None = None):
-    """Open one LIBERO-Goal task with robot `panda`, `ur5e` or `gr1_fixed`.
+    """Open one LIBERO task (`stem` for LIBERO-Goal, `suite/stem` otherwise) with robot `panda`,
+    `ur5e` or `gr1_fixed`.
 
     Cameras are off unless camera_size is given.
     """
