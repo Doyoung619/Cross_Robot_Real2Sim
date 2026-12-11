@@ -44,10 +44,16 @@ def calibration(robot: str) -> dict | None:
     return json.loads(path.read_text()) if path.exists() else None
 
 
-def _base(robot: str, table_length: float, default) -> np.ndarray:
+def _base(robot: str, table_length: float, default, bottom_offset=None) -> np.ndarray:
+    """Value for robosuite's set_base_xpos, which places the model's *bottom* (the mount's foot).
+
+    The calibration stores the robot base body's world position, so add the model's bottom offset back
+    (zero for the GR1, which has no mount; the UR5e pedestal makes it about -0.91 m).
+    """
     cal = calibration(robot)
     if cal is not None:
-        return np.asarray(cal["base_xpos"], dtype=float)
+        bottom = np.zeros(3) if bottom_offset is None else np.asarray(bottom_offset, dtype=float)
+        return np.asarray(cal["base_xpos"], dtype=float) + bottom
     return np.asarray(default(table_length) if callable(default) else default, dtype=float)
 
 
@@ -141,7 +147,9 @@ def register() -> None:
         @property
         def base_xpos_offset(self):
             offsets = dict(super().base_xpos_offset)
-            offsets["kitchen_table"] = lambda length: _base("ur5e", length, PANDA_KITCHEN_OFFSET)
+            # LIBERO-Goal scenes are arena "table"; LIBERO's kitchen scenes are "kitchen_table". Set both.
+            for arena in ("table", "kitchen_table"):
+                offsets[arena] = lambda length: _base("ur5e", length, PANDA_KITCHEN_OFFSET, self.bottom_offset)
             return offsets
 
     gr1_path = str(prepare_gr1_model())
