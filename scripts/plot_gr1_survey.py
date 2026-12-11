@@ -5,13 +5,19 @@ Run: /mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/bin/python -I scripts
 Writes chart_reach_per_task.png and chart_passing_per_scene.png into that folder.
 """
 import json, sys
+from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
-from matplotlib.lines import Line2D
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from cross_robot_real2sim.standard_bench import runtime as rt
 
 folder = sys.argv[1]; s = json.load(open(f"{folder}/summary.json"))
+BENCH = {t: i for i, t in enumerate(rt.TASKS, 1)}  # task number as in the task list (spec §3)
+SHORT = ["bowl on the stove", "cream cheese in the bowl", "turn on the stove", "stack the bowls", "bowl on the plate",
+         "open the top drawer", "close the top drawer", "bowl in the bottom drawer", "open the drawer, put the bowl in", "book in the caddy"]
 TEXT, TEXT2, GRID, SURF = "#191919", "#666666", "#e7e7e7", "#ffffff"
 ROOM = {"LIBERO_Kitchen_Tabletop_Manipulation": ("Kitchen", "#257de0"),
         "LIBERO_Study_Tabletop_Manipulation": ("Study", "#f47230"),
@@ -27,15 +33,15 @@ xs = range(len(tasks))
 for x, t in zip(xs, tasks):
     if t["gr1_reach"] > 0:
         ax.bar(x, t["gr1_reach"] * 100, width=0.78, color=ROOM[t["room"]][1], linewidth=0)
-    if t["suite"] == "libero_goal":
-        ax.plot(x, -4, marker="^", markersize=7, color=TEXT, clip_on=False)
+    if t["task"] in BENCH:
+        ax.text(x, -2.5, str(BENCH[t["task"]]), ha="center", va="top", color=TEXT, fontsize=8.5, fontweight="bold", clip_on=False)
 ax.axhline(90, color=TEXT, linewidth=1.2, linestyle=(0, (4, 3)))
 ax.text(len(tasks) - 0.5, 91.5, "pass mark 90%", ha="right", va="bottom", color=TEXT, fontsize=11)
 ax.axvline(n_pass - 0.5, color=TEXT2, linewidth=1)
 ax.text(n_pass / 2 - 0.5, 103, f"{n_pass} tasks pass", ha="center", color=TEXT, fontsize=12, fontweight="bold")
 zero = [t for t in tasks if t["gr1_reach"] == 0]
 z0 = len(tasks) - len(zero)
-ax.text(z0 + len(zero) / 2 - 0.5, 12, f"{len(zero)} tasks at 0%:\nliving room ({sum('Living' in t['room'] for t in zero)})\nand floor ({sum('Floor' in t['room'] for t in zero)}).\nNowhere for the GR1\nto stand.",
+ax.text(z0 + len(zero) / 2 - 0.5, 2, f"{len(zero)} tasks at 0% (living room {sum('Living' in t['room'] for t in zero)}, floor {sum('Floor' in t['room'] for t in zero)}):\nnowhere for the GR1 to stand.",
         ha="center", va="bottom", color=TEXT2, fontsize=10.5)
 ax.set_xlim(-1, len(tasks)); ax.set_ylim(0, 110)
 ax.set_yticks([0, 25, 50, 75, 100]); ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
@@ -44,8 +50,11 @@ ax.set_ylabel("GR1 reach (share of demo hand poses it can reach)")
 ax.yaxis.grid(True, color=GRID, linewidth=0.8); ax.set_axisbelow(True)
 for side in ("top", "right", "left"): ax.spines[side].set_visible(False)
 ax.tick_params(axis="y", length=0)
-handles = [Patch(color=c, label=l) for l, c in ROOM.values()] + [Line2D([], [], marker="^", color=TEXT, linestyle="", markersize=7, label="one of today's 10 LIBERO-Goal tasks")]
-ax.legend(handles=handles, loc="upper right", bbox_to_anchor=(1, 0.7), frameon=False, fontsize=10.5)
+handles = [Patch(color=c, label=l) for l, c in ROOM.values()]
+ax.legend(handles=handles, loc="upper right", bbox_to_anchor=(1, 1.04), ncol=3, frameon=False, fontsize=10.5)
+key = "\n".join(f"{i:>2}  {n}" for i, n in enumerate(SHORT, 1))
+ax.text(0.745, 0.76, "Benchmark tasks (number under the bar)", transform=ax.transAxes, ha="left", va="top", color=TEXT, fontsize=10.5, fontweight="bold")
+ax.text(0.745, 0.715, key, transform=ax.transAxes, ha="left", va="top", color=TEXT, fontsize=10, linespacing=1.45)
 fig.suptitle(f"The GR1 can do {n_pass} of the 130 LIBERO tasks", x=0.06, ha="left", fontsize=17, fontweight="bold")
 fig.text(0.06, 0.885, "Reach = share of the Panda demo's hand positions the GR1 can reach from its best standing spot (feet on the floor, nothing inside the table).",
          ha="left", color=TEXT2, fontsize=11)
@@ -53,7 +62,7 @@ fig.subplots_adjust(left=0.06, right=0.99, top=0.83, bottom=0.1)
 fig.savefig(f"{folder}/chart_reach_per_task.png", facecolor=SURF); plt.close(fig)
 
 # ---- Chart 2: passing tasks per scene ----------------------------------------------------
-NAMES = {"libero_goal": "LIBERO-Goal (today's tasks)", "libero_spatial": "LIBERO-Spatial", "libero_object": "LIBERO-Object (floor)"}
+NAMES = {"libero_goal": "LIBERO-Goal", "libero_spatial": "LIBERO-Spatial", "libero_object": "LIBERO-Object (floor)"}
 groups = sorted(s["groups"], key=lambda g: (g["passing"], g["mean_reach"]))
 fig, ax = plt.subplots(figsize=(11, 8.2), dpi=150, facecolor=SURF)
 for y, g in enumerate(groups):

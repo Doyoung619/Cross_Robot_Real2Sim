@@ -6,8 +6,9 @@ Each call writes <run-dir>/episodes/<n>.npz (observations, actions, success; pri
 submission declares it) for the method's own training code to read.
 
   /mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/bin/python -I scripts/adapt.py \
-      --run-dir runs/my_method/put_the_bowl_on_the_plate/ur5e/K4_seed0 --budget 4 \
-      --submission my_method/submission.yaml --task put_the_bowl_on_the_plate --robot ur5e --start 0
+      --run-dir runs/my_method/turn_on_the_stove/ur5e/K10_seed0 --budget 10 \
+      --submission my_method/submission.yaml --task turn_on_the_stove --robot ur5e --start 0
+  (--starts 0-9 runs ten episodes with the same checkpoint in one call)
 """
 from __future__ import annotations
 
@@ -26,17 +27,37 @@ def main() -> None:
     parser.add_argument("--task", required=True)
     parser.add_argument("--robot", required=True, choices=["panda", "ur5e", "gr1_fixed"])
     parser.add_argument("--budget", type=int, default=None, help="K in {0,10,20,...,100}; omit on panda")
-    parser.add_argument("--start", type=int, required=True, help="adaptation start index (0-99)")
+    where = parser.add_mutually_exclusive_group(required=True)
+    where.add_argument("--start", type=int, help="adaptation start index (0-99)")
+    where.add_argument("--starts", help="a range A-B (inclusive): several episodes with the same checkpoint, "
+                                        "one policy process; refused if more than the budget left")
     parser.add_argument("--checkpoint", default=None)
     parser.add_argument("--training-seed", type=int, default=0)
     args = parser.parse_args()
 
-    from cross_robot_real2sim.standard_bench.adapt import adapt_once
-    from cross_robot_real2sim.standard_bench.episode import Submission
+    from cross_robot_real2sim.standard_bench.adapt import AdaptationRun, BudgetExhausted, adapt_once
+    from cross_robot_real2sim.standard_bench.episode import Submission, close_policy, open_policy
 
-    result = adapt_once(args.run_dir, args.task, args.robot, args.budget, Submission.load(args.submission),
-                        args.start, args.checkpoint, args.training_seed)
-    print(json.dumps(result, indent=2))
+    submission = Submission.load(args.submission)
+    if args.start is not None:
+        result = adapt_once(args.run_dir, args.task, args.robot, args.budget, submission,
+                            args.start, args.checkpoint, args.training_seed)
+        print(json.dumps(result, indent=2))
+        return
+    first, _, last = args.starts.partition("-")
+    starts = list(range(int(first), int(last or first) + 1))
+    run = AdaptationRun(args.run_dir, args.task, args.robot, args.budget, submission)
+    if args.budget is not None and run.used + len(starts) > args.budget:
+        raise BudgetExhausted(f"{len(starts)} episodes asked, {args.budget - run.used} left of K={args.budget} "
+                              f"in {args.run_dir}; nothing was run")
+    policy = open_policy(submission, args.checkpoint, Path(args.run_dir) / "policy.log")
+    try:
+        for start in starts:
+            result = run.adapt(start, policy, args.training_seed)
+            result.pop("data")
+            print(json.dumps(dict(result, used=run.used, budget=args.budget)), flush=True)
+    finally:
+        close_policy(policy)
 
 
 if __name__ == "__main__":

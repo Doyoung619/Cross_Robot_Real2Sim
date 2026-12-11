@@ -233,7 +233,16 @@ These run once when the environment is frozen. Every result goes into the manife
 2. **Reachability.** At least 90% of demo-frame TCP poses (§9.1 criteria) are reachable by the target robot.
    **Result** ([`results/scene_calibration_20261211T064122Z`](../results/scene_calibration_20261211T064122Z/README.md)): **all 20 target cells pass.** UR5e 98–100% on every task; GR1 93–100% (lowest: T10 book 93%, T3 stove knob 96%). Panda control 98–100%.
 3. **Achievability.** A reference teacher, following the Panda demo with the primary 7-D interface, completes the task (held success) at least once in 10 demos.
-   - *Teacher* (`scripts/check_achievability.py`). The demo's object and fixture layout is put into the robot's env, and the robot starts at its own home. Each step the teacher sends the demo's own command for that step (the same command means the same hand motion on every robot, §6) plus a correction toward the demo's hand pose at that step. It stops at the 300-step limit.
+   - *Teacher* (`scripts/check_achievability.py`). The demo's object and fixture layout is put into the robot's env, and the robot starts at its own home. Each step the teacher sends the demo's own command for that step (the same command sets the same controller target on every robot, §6) plus a correction toward the demo's hand pose at that step. It stops at the 300-step limit.
+   - *Command.* With $u_t$ the demo's action, $x^*_t$ the Panda's hand pose in the demo at step $t$, $x_t$ the robot's hand pose and $s$ the action scale (0.05 m position, 0.5 rad rotation, §6):
+     $a_t = \mathrm{clip}_{[-1,1]}\big(u_t + (x^*_t - x_t)/s\big)$; rotation uses the axis-angle error $\mathrm{rotvec}(R^*_t R_t^\top)$; the gripper value is copied from the demo. Code: `scripts/check_achievability.py`, lines 77–79.
+   - *Why it tracks the demo* (one axis, position; the OSC of §6):
+     - The controller sets the target $r_t = x_t + s\,a_t$ and, ideally, the hand obeys $\ddot x = k_p (r_t - x) - k_d \dot x$ ($k_p = 150$, $k_d = 2\sqrt{k_p}$). A target robot's differences from the Panda (joint limits, mass, contact) add a term $d$. The demo obeyed the same law with $r^*_t = x^*_t + s\,u_t$.
+     - Subtracting, the error $e = x - x^*$ obeys $\ddot e = k_p (r_t - r^*_t) - k_p e - k_d \dot e + d$.
+     - *Copying the demo's action* ($a_t = u_t$): $r_t - r^*_t = e_t$, so within each step the error is pulled back to its own value at the step start. Nothing pulls it toward zero: a start offset stays and any mismatch $d$ accumulates.
+     - *With the correction*: $r_t = x_t + s\,u_t + x^*_t - x_t = r^*_t$, so the robot's target equals the demo's target and $\ddot e = -k_p e - k_d \dot e + d$. This is stable (double pole at $-\sqrt{k_p} \approx -12$ /s, about 0.4 s to remove a start offset); a constant mismatch leaves an error of $d/k_p$ instead of a growing one. The divisor $s$ is what makes the robot's own $x_t$ cancel; it is not tuned.
+     - Assumes the action stays inside $[-1, 1]$ (far from the path the action saturates, still pointing toward it) and small rotation errors (axis-angle errors only add approximately).
+     - Measured: median worst distance from the demo path 17 mm (Panda), 24 mm (UR5e), 46 mm (GR1); in the GR1's failed runs 82 mm against 32 mm in its successes, mostly where its wrist reaches joint limits (§6).
    - *Uses demo scenes, not adaptation starts.* The teacher needs the demo's object layout to follow the demo's hand path, so it runs in the 10 first demo scenes of each task, which are released data. (The draft said "adaptation starts".) Evaluation starts are never touched.
    - *Earlier teacher versions.* Chasing the demo's hand pose alone (no demo command) trailed the demo by 3–6 cm and failed "open the drawer" even on the Panda; waiting at each demo point ran out of time. Both were dropped (kept in [`results/achievability_20261211T063830Z`](../results/achievability_20261211T063830Z/README.md) only for the swap below).
    - **Result** ([`results/achievability_20261211T070932Z`](../results/achievability_20261211T070932Z/README.md)): **all 30 cells pass** (held successes out of 10):
@@ -267,13 +276,15 @@ A cell that fails any check is excluded from the benchmark and listed with the r
 - **Sealing:** every checkpoint for every K is produced before any evaluation runs. The evaluator verifies code, asset, dataset and bank hashes against the manifest before it runs, and refuses to run if any differ. Evaluation has no path back into training.
 - **Compute reporting:** each submission reports optimizer updates, GPU-hours, and total counted interactions (target and source).
 
-**Implemented** (`standard_bench/evaluate.py`, `scripts/evaluate.py`). One call scores one cell at one (checkpoint, training seed, K). It runs every evaluation start not excluded for the robot, each starting with the 0.5 s settle (§8). An episode ends at held success or at 300 steps. Results go to `results/eval_<method>_<task>_<robot>_<UTC>/`:
+**Implemented** (`standard_bench/evaluate.py`, `scripts/evaluate.py`). One call scores one cell at one (checkpoint, training seed, K). It runs every evaluation start not excluded for the robot, each starting with the 0.5 s settle (§8). An episode ends at held success or at 300 steps. Results go to the shared folder `/mnt/data-hdd/cross_robot_real2sim_data/submissions/<method>/` (one `eval_<task>_<robot>_<UTC>/` per call, or one `grid_<UTC>/` per grid run), so every scoring run from everyone is kept:
 - `run.json`: submission, checkpoint, seeds, code commit, versions;
 - `episodes.jsonl`: one line per start with every metric above, query count and inference time;
 - `summary.json`: rates and the Wilson interval;
 - optional GIFs.
 
 The inference seed is `1_000_000 × training seed + start index`. Before running, the evaluator checks the benchmark manifest (§12) and that (task, robot) is a benchmark cell; on any difference it refuses to run. `--allow-unsealed` lets a development run go on anyway, and its results are marked `sealed: false`; only `sealed: true` results count. `run.json` records the manifest's hash.
+
+**Reported result.** A method may be scored many times. Its owner sends the path of the final grid folder(s); the final graph is built from those folders only (`scripts/compare_methods.py`: sealed results on all 50 starts, one benchmark version). Other runs stay in `submissions/` but are not reported.
 
 Checked:
 - Replaying 50 Panda demos (5 per task) through `BenchEnv` scores 47/50 at any step, the same 94% as the replay check (§9.3), and 44/50 held: three demos reach the goal only briefly.
@@ -305,17 +316,14 @@ checkpoint_rule: <declared before evaluation>
 actions_executed_per_query: <int>
 ```
 
-- Adaptation uses `benchmark.adapt(cell, start_index, policy) -> EpisodeRecord`, the only counted entry point onto a target robot.
-- Evaluation uses `benchmark.evaluate(cell, checkpoint)`, run by the benchmark, not by the method owner.
+- Practice episodes on a target robot run only through the counted adaptation entry point (§7.2).
+- Evaluation is run by the benchmark's evaluator (§10), not by the method's own code.
 - The policy is not time-limited; simulation waits for `act`. Inference time is logged.
 
 **Implemented.**
 - **Separate process.** A method's policy runs in the method's own Python environment (e.g. with PyTorch), named in the declaration's `python` field. The benchmark starts it as a separate process (`standard_bench/policy_io.py`, which needs only numpy there) and talks to it over a local socket: a JSON header plus raw array bytes, nothing unpickled. `python: inprocess` runs numpy-only policies inside the benchmark.
 - **Declaration.** Two keys beyond the list above: `entrypoint` (`module:function`, called with the checkpoint path, returning the policy) and `python`.
-- **Template.** `examples/benchmark_policy/` holds a template policy and declaration.
-- **Commands**, run with the benchmark's Python:
-  - score: `scripts/evaluate.py --submission <yaml> --task <task> --robot <robot> [--checkpoint ...] [--training-seed ...] [--budget K]`;
-  - one practice episode: `scripts/adapt.py --run-dir <dir> --budget K --submission <yaml> --task <task> --robot <robot> --start <i>`.
+- **How to run a method, step by step** (template, practice, scoring, results table, reference policies): [`examples/benchmark_policy/README.md`](../examples/benchmark_policy/README.md).
 
 ## 12. Benchmark manifest and versioning
 
