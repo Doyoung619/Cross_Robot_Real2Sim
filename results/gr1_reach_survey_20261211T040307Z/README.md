@@ -1,6 +1,6 @@
 # GR1 reach over all LIBERO tasks (20261211T040307Z)
 
-Task-selection aid. For every LIBERO task: the share of the Panda's demo grip poses (every 10th frame, recorded scene) the fixed-body GR1 can reach (IK within 15 mm / 0.15 rad, joint limits, no arm link in the scene), with the GR1 at the best legal floor spot for that scene layout (feet on the floor, no body part inside the table or fixtures, Doyoung's 26-degree lean). Pass: at least 90%. Panda column: the Panda reaching its own sampled poses (control; should be near 100%). Script: `scripts/survey_gr1_reach.py`; details in `summary.json`.
+Task-selection aid. For every LIBERO task: the share of the Panda's demo grip poses (every 10th frame, recorded scene) the fixed-body GR1 can reach (IK within 15 mm / 0.15 rad, joint limits, no arm link in the scene), with the GR1 at the best legal floor spot for that scene layout (feet on the floor, no body part inside the table or fixtures, waist leaning 26 degrees as in Doyoung's setup). Pass: at least 90%. Panda column: the Panda reaching its own sampled poses (control; should be near 100%). Script: `scripts/survey_gr1_reach.py`; details in `summary.json`.
 
 ## By scene layout
 

@@ -111,7 +111,13 @@ Every `step` and `reset` returns the same dictionary on every robot:
   `OSC_POSE`, input ±1, output ±0.05 m / ±0.5 rad, `kp` 150, `damping_ratio` 1, `impedance_mode` fixed, `uncouple_pos_ori` true, `control_delta` true, `ramp_ratio` 0.2, `control_freq` 20.
 - The pinned build uses robosuite 1.4.0's default `OSC_POSE` config, and the source replay check confirmed it is identical to the config stored in all 10 demo files (§9.3).
 - Every target robot starts from the same gains (`kp` 150, `damping_ratio` 1). Only the calibration step (§9.1) may change them, and the result is frozen.
-- Measured with these gains: the same command (+x at half scale for 10 steps) moves the hand 51 mm on the Panda, 49 mm on the UR5e and 41 mm on the GR1. Whether to tune the GR1's gains to match (§9.1) is open.
+- Measured with these gains: the same command (+x at half scale for 10 steps) moves the hand 51 mm on the Panda, 49 mm on the UR5e and 41 mm on the GR1. The GR1 also slips sideways: a "down" command moves its hand about 1 cm to the side.
+- **Tuning the gains does not fix this** ([`results/controller_tuning_20261211T045158Z`](../results/controller_tuning_20261211T045158Z/README.md), `scripts/tune_controllers.py`).
+  - *Method.* 14 test moves from the home pose (never a bank start, §9.1) were compared with the Panda's, sweeping position and rotation stiffness from 100 to 400.
+  - *UR5e.* Its worst test moves from 35% to 21% off the Panda; it is the z-rotation that differs most.
+  - *GR1.* Its worst test only moves from 58% to 45% off, and the best setting makes it follow real demo motions worse (path off the Panda's by 63 mm on average instead of 53 mm).
+  - *Cause.* During the "back" and "up" moves the GR1's wrist reaches its joint limits. Its home posture sits close to the wrist limits, so the problem is the posture, not the gains. No gain change is proposed (`controller` entries in the robot settings files stay empty).
+- **Next: GR1 home posture.** The GR1 arm has 7 joints, so the same hand pose can be held with the elbow in different places. A home posture away from the wrist limits is to be found and re-measured against the Panda. This is part of calibration (§9.1).
 - **Secondary interface (MAY be offered to methods that need it):** absolute joint-position targets via `JOINT_POSITION` control at 20 Hz. Results using it are labelled `interface=joint` and are reported separately from the primary table.
 - Actions outside the range are clipped by the environment, and the clipping is counted in the episode log.
 - A policy MAY return an action chunk; the evaluator executes it one action per control step. How many actions to execute before re-querying is the method's choice, recorded in its submission.
@@ -318,7 +324,7 @@ The chosen UR5e base is 10 cm higher than the Panda's, which leaves its pedestal
 | Keep the raised base | Current result (all tasks pass); the pedestal floats in camera images |
 
 ### 15.2 GR1 tasks below 90% reach
-With its feet on the floor at Doyoung's base height (0.95 m) and no body part inside the table, the best GR1 position is `[-0.555, 0.28, 0.95]` m, and the GR1 passes 4 of 10 tasks:
+With its feet on the floor (pelvis 0.95 m above the floor, as in Doyoung's setup) and no body part inside the table, the best GR1 position is `[-0.555, 0.28, 0.95]` m, and the GR1 passes 4 of 10 tasks:
 
 | Task | GR1 reach |
 |---|---|
@@ -361,6 +367,59 @@ An upright GR1 was tested (2026-12-10) with the same calibration rules and rejec
 | **Tasks at or above 90%** | **4 of 10** | **1 of 10** |
 
 Untested alternatives: a smaller lean (between 1/10 and 4/10 expected), or slightly bent knees so the hips pass under the tabletop.
+
+**All LIBERO tasks surveyed** (2026-12-11, [`results/gr1_reach_survey_20261211T040307Z`](../results/gr1_reach_survey_20261211T040307Z/README.md), `scripts/survey_gr1_reach.py`, charts by `scripts/plot_gr1_survey.py`).
+
+*Method.* The same reach rule was applied to all 130 LIBERO tasks: every 10th demo frame, IK within 15 mm / 0.15 rad, joint limits, no arm in the scene. Feet are on the floor, nothing is inside the table, the lean is 26°, and the best standing spot is searched separately for each scene layout. The Panda reaching its own poses is the control (97–100%).
+
+*Results.*
+- **34 of 130 tasks pass** (≥ 90%).
+- **No scene layout has 10 passing tasks.** The best are Kitchen scene 10 (5 of 6, all on the same top drawer), Kitchen scene 2 (4 of 7) and LIBERO-Goal (4 of 10).
+- **Living-room and floor tasks score 0% (42 tasks):** there is no standing spot for the GR1 without a body part inside the table.
+
+![GR1 reach per task](../results/gr1_reach_survey_20261211T040307Z/chart_reach_per_task.png)
+
+![Passing tasks per scene](../results/gr1_reach_survey_20261211T040307Z/chart_passing_per_scene.png)
+
+**Candidate task sets** (to decide):
+
+*A. The 10 tasks with the highest GR1 reach* (99–100%). Three of them are the same stove-knob skill (turn on/off the stove in Kitchen scenes 3, 8 and 9), spread over 7 scene layouts. Not recommended: reach alone picks the easiest poses, not a varied benchmark.
+
+*B. The highest-reach task for each of 10 different skills* (proposed):
+
+| # | Task | Scene | GR1 reach |
+|---|---|---|---|
+| 1 | put the bowl on the stove | LIBERO-Goal | 100% |
+| 2 | put the cream cheese in the bowl | LIBERO-Goal | 100% |
+| 3 | turn on the stove | LIBERO-Goal | 96% |
+| 4 | stack the middle black bowl on the back black bowl | Kitchen scene 2 | 100% |
+| 5 | put the black bowl at the back on the plate | Kitchen scene 2 | 99.5% |
+| 6 | open the top drawer of the cabinet | Kitchen scene 2 | 99.0% |
+| 7 | close the top drawer of the cabinet | Kitchen scene 5 | 100% |
+| 8 | put the black bowl in the bottom drawer of the cabinet | Kitchen scene 4 | 99.3% |
+| 9 | close the microwave | Kitchen scene 6 | 98.7% |
+| 10 | pick up the book and place it in the front compartment of the caddy | Study scene 2 | 93.2% |
+
+- *What it covers:* ten different skills (placing onto and into things, stacking, drawers, a microwave door, a knob) in two room types, with 6 robot placements. All 10 pass with margin.
+- *Possible swaps:*
+  - for a two-step task: "turn on the stove and put the frying pan on it" (Kitchen scene 3, 96%) or "open the top drawer and put the bowl in it" (Kitchen scene 1, 98%);
+  - to save a placement: a Kitchen scene 10 drawer task instead of the Study scene 2 book.
+
+**The decision:**
+
+| Option | GR1 tasks | UR5e tasks | Main aggregate (§3) | Robot placements | Notes |
+|---|---|---|---|---|---|
+| B: 10 mixed tasks (above) | 10 | 10 (to check) | 10 tasks | 6 | Varied; "10 tasks selected from LIBERO by GR1 reach", so the selection rule is stated in the paper |
+| Keep LIBERO-Goal, GR1 on its 4 passing tasks | 4 | 10 | 4 tasks | 1 | Standard, well-known task set; GR1 results on only 4 tasks |
+| Use only the 4 LIBERO-Goal tasks the GR1 passes, for both robots | 4 | 4 | 4 tasks | 1 | Simplest; small benchmark, wide error bars on the aggregate |
+
+**Before any set is final:**
+- the UR5e reach check on the chosen tasks (only the GR1 was surveyed);
+- UR5e and GR1 placement for each new scene layout (the survey already gives the GR1's);
+- demo lengths of the new tasks against the 300-step horizon (§10);
+- start-state banks rebuilt for the chosen tasks (`scripts/build_start_banks.py --tasks ...`, about 5 minutes).
+
+The GR1 posture work (§6) may shift GR1 reach slightly.
 
 ### 15.3 Storage for the full project bundle
 The full project bundle (datasets, model weights, simulator assets) is to be placed on lab shared storage for use from another server. Pending:
