@@ -1,0 +1,1953 @@
+{
+  "created_utc": "20261211T040307Z",
+  "robot": "gr1_fixed",
+  "pass_fraction": 0.9,
+  "frame_stride": 10,
+  "subsample_per_task": 30,
+  "gr1_base_z": 0.95,
+  "coarse_offsets_m": [
+    -0.3,
+    -0.25,
+    -0.2,
+    -0.15,
+    -0.1,
+    -0.05,
+    -0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+  ],
+  "fine_offsets_m": [
+    -0.05,
+    -0.025,
+    0.0,
+    0.025,
+    0.05
+  ],
+  "panda_base_by_room": {
+    "LIBERO_Tabletop_Manipulation": [
+      -0.66,
+      0.0,
+      0.912
+    ],
+    "LIBERO_Floor_Manipulation": [
+      -0.6,
+      0.0,
+      0.0
+    ],
+    "LIBERO_Kitchen_Tabletop_Manipulation": [
+      -0.66,
+      0.0,
+      0.912
+    ],
+    "LIBERO_Living_Room_Tabletop_Manipulation": [
+      -0.51,
+      0.0,
+      0.42
+    ],
+    "LIBERO_Study_Tabletop_Manipulation": [
+      -0.75,
+      0.0,
+      0.912
+    ]
+  },
+  "search_center_by_group": {
+    "libero_goal": [
+      -0.53,
+      0.23,
+      0.95
+    ],
+    "libero_spatial": [
+      -0.53,
+      0.23,
+      0.95
+    ],
+    "libero_object": [
+      -0.47,
+      0.23,
+      0.95
+    ],
+    "KITCHEN_SCENE3": [
+      -0.53,
+      0.23,
+      0.95
+    ],
+    "KITCHEN_SCENE4": [
+      -0.53,
+      0.23,
+      0.95
+    ],
+    "KITCHEN_SCENE6": [
+      -0.53,
+      0.23,
+      0.95
+    ],
+    "KITCHEN_SCENE8": [
+      -0.53,
+      0.23,
+      0.95
+    ],
+    "LIVING_ROOM_SCENE1": [
+      -0.38,
+      0.23,
+      0.95
+    ],
+    "LIVING_ROOM_SCENE2": [
+      -0.38,
+      0.23,
+      0.95
+    ],
+    "LIVING_ROOM_SCENE5": [
+      -0.38,
+      0.23,
+      0.95
+    ],
+    "LIVING_ROOM_SCENE6": [
+      -0.38,
+      0.23,
+      0.95
+    ],
+    "STUDY_SCENE1": [
+      -0.62,
+      0.23,
+      0.95
+    ],
+    "KITCHEN_SCENE10": [
+      -0.53,
+      0.23,
+      0.95
+    ],
+    "KITCHEN_SCENE1": [
+      -0.53,
+      0.23,
+      0.95
+    ],
+    "KITCHEN_SCENE2": [
+      -0.53,
+      0.23,
+      0.95
+    ],
+    "KITCHEN_SCENE5": [
+      -0.53,
+      0.23,
+      0.95
+    ],
+    "KITCHEN_SCENE7": [
+      -0.53,
+      0.23,
+      0.95
+    ],
+    "KITCHEN_SCENE9": [
+      -0.53,
+      0.23,
+      0.95
+    ],
+    "LIVING_ROOM_SCENE3": [
+      -0.38,
+      0.23,
+      0.95
+    ],
+    "LIVING_ROOM_SCENE4": [
+      -0.38,
+      0.23,
+      0.95
+    ],
+    "STUDY_SCENE2": [
+      -0.62,
+      0.23,
+      0.95
+    ],
+    "STUDY_SCENE3": [
+      -0.62,
+      0.23,
+      0.95
+    ],
+    "STUDY_SCENE4": [
+      -0.62,
+      0.23,
+      0.95
+    ]
+  },
+  "groups": [
+    {
+      "group": "KITCHEN_SCENE1",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "tasks": 5,
+      "passing": 2,
+      "mean_reach": 0.8472,
+      "base": [
+        -0.555,
+        0.22999999999999998,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 96,
+        "fine": 5
+      }
+    },
+    {
+      "group": "KITCHEN_SCENE10",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "tasks": 6,
+      "passing": 5,
+      "mean_reach": 0.9141,
+      "base": [
+        -0.555,
+        0.20500000000000002,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 96,
+        "fine": 5
+      }
+    },
+    {
+      "group": "KITCHEN_SCENE2",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "tasks": 7,
+      "passing": 4,
+      "mean_reach": 0.8875,
+      "base": [
+        -0.555,
+        0.255,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 96,
+        "fine": 9
+      }
+    },
+    {
+      "group": "KITCHEN_SCENE3",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "tasks": 5,
+      "passing": 3,
+      "mean_reach": 0.8723,
+      "base": [
+        -0.555,
+        0.28,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 96,
+        "fine": 9
+      }
+    },
+    {
+      "group": "KITCHEN_SCENE4",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "tasks": 7,
+      "passing": 3,
+      "mean_reach": 0.8116,
+      "base": [
+        -0.555,
+        0.255,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 96,
+        "fine": 5
+      }
+    },
+    {
+      "group": "KITCHEN_SCENE5",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "tasks": 5,
+      "passing": 2,
+      "mean_reach": 0.7991,
+      "base": [
+        -0.555,
+        0.10500000000000001,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 96,
+        "fine": 5
+      }
+    },
+    {
+      "group": "KITCHEN_SCENE6",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "tasks": 3,
+      "passing": 2,
+      "mean_reach": 0.9253,
+      "base": [
+        -0.555,
+        0.13,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 96,
+        "fine": 5
+      }
+    },
+    {
+      "group": "KITCHEN_SCENE7",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "tasks": 3,
+      "passing": 0,
+      "mean_reach": 0.8933,
+      "base": [
+        -0.555,
+        0.155,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 96,
+        "fine": 5
+      }
+    },
+    {
+      "group": "KITCHEN_SCENE8",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "tasks": 3,
+      "passing": 1,
+      "mean_reach": 0.9047,
+      "base": [
+        -0.555,
+        0.030000000000000013,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 96,
+        "fine": 5
+      }
+    },
+    {
+      "group": "KITCHEN_SCENE9",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "tasks": 6,
+      "passing": 1,
+      "mean_reach": 0.7938,
+      "base": [
+        -0.555,
+        0.28,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 96,
+        "fine": 9
+      }
+    },
+    {
+      "group": "LIVING_ROOM_SCENE1",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "tasks": 5,
+      "passing": 0,
+      "mean_reach": 0.0,
+      "base": null,
+      "excluded_by_body_check": {
+        "coarse": 169,
+        "fine": 0
+      }
+    },
+    {
+      "group": "LIVING_ROOM_SCENE2",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "tasks": 7,
+      "passing": 0,
+      "mean_reach": 0.0,
+      "base": null,
+      "excluded_by_body_check": {
+        "coarse": 169,
+        "fine": 0
+      }
+    },
+    {
+      "group": "LIVING_ROOM_SCENE3",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "tasks": 5,
+      "passing": 0,
+      "mean_reach": 0.0,
+      "base": null,
+      "excluded_by_body_check": {
+        "coarse": 169,
+        "fine": 0
+      }
+    },
+    {
+      "group": "LIVING_ROOM_SCENE4",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "tasks": 5,
+      "passing": 0,
+      "mean_reach": 0.0,
+      "base": null,
+      "excluded_by_body_check": {
+        "coarse": 169,
+        "fine": 0
+      }
+    },
+    {
+      "group": "LIVING_ROOM_SCENE5",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "tasks": 5,
+      "passing": 0,
+      "mean_reach": 0.0,
+      "base": null,
+      "excluded_by_body_check": {
+        "coarse": 169,
+        "fine": 0
+      }
+    },
+    {
+      "group": "LIVING_ROOM_SCENE6",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "tasks": 5,
+      "passing": 0,
+      "mean_reach": 0.0,
+      "base": null,
+      "excluded_by_body_check": {
+        "coarse": 169,
+        "fine": 0
+      }
+    },
+    {
+      "group": "STUDY_SCENE1",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "tasks": 5,
+      "passing": 0,
+      "mean_reach": 0.7145,
+      "base": [
+        -0.795,
+        0.28,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 130,
+        "fine": 5
+      }
+    },
+    {
+      "group": "STUDY_SCENE2",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "tasks": 4,
+      "passing": 3,
+      "mean_reach": 0.9132,
+      "base": [
+        -0.795,
+        0.10500000000000001,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 130,
+        "fine": 5
+      }
+    },
+    {
+      "group": "STUDY_SCENE3",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "tasks": 5,
+      "passing": 2,
+      "mean_reach": 0.7081,
+      "base": [
+        -0.795,
+        0.08,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 130,
+        "fine": 5
+      }
+    },
+    {
+      "group": "STUDY_SCENE4",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "tasks": 4,
+      "passing": 1,
+      "mean_reach": 0.7916,
+      "base": [
+        -0.795,
+        0.18,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 130,
+        "fine": 5
+      }
+    },
+    {
+      "group": "libero_goal",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "tasks": 10,
+      "passing": 4,
+      "mean_reach": 0.7976,
+      "base": [
+        -0.555,
+        0.28,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 97,
+        "fine": 9
+      }
+    },
+    {
+      "group": "libero_object",
+      "room": "LIBERO_Floor_Manipulation",
+      "tasks": 10,
+      "passing": 0,
+      "mean_reach": 0.0,
+      "base": [
+        -0.47,
+        0.23,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 45,
+        "fine": 0
+      }
+    },
+    {
+      "group": "libero_spatial",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "tasks": 10,
+      "passing": 1,
+      "mean_reach": 0.6713,
+      "base": [
+        -0.555,
+        0.28,
+        0.95
+      ],
+      "excluded_by_body_check": {
+        "coarse": 96,
+        "fine": 9
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "task": "open_the_middle_drawer_of_the_cabinet",
+      "suite": "libero_goal",
+      "group": "libero_goal",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.7119,
+      "passes": false,
+      "poses": 722,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "open_the_top_drawer_and_put_the_bowl_inside",
+      "suite": "libero_goal",
+      "group": "libero_goal",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.9489,
+      "passes": true,
+      "poses": 1038,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "push_the_plate_to_the_front_of_the_stove",
+      "suite": "libero_goal",
+      "group": "libero_goal",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.3244,
+      "passes": false,
+      "poses": 786,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "put_the_bowl_on_the_plate",
+      "suite": "libero_goal",
+      "group": "libero_goal",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.7984,
+      "passes": false,
+      "poses": 486,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "put_the_bowl_on_the_stove",
+      "suite": "libero_goal",
+      "group": "libero_goal",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 1.0,
+      "passes": true,
+      "poses": 533,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "put_the_bowl_on_top_of_the_cabinet",
+      "suite": "libero_goal",
+      "group": "libero_goal",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.8715,
+      "passes": false,
+      "poses": 529,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "suite": "libero_goal",
+      "group": "libero_goal",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 1.0,
+      "passes": true,
+      "poses": 559,
+      "panda_control": 0.9667,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "put_the_wine_bottle_on_the_rack",
+      "suite": "libero_goal",
+      "group": "libero_goal",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.704,
+      "passes": false,
+      "poses": 902,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "put_the_wine_bottle_on_top_of_the_cabinet",
+      "suite": "libero_goal",
+      "group": "libero_goal",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.653,
+      "passes": false,
+      "poses": 562,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "turn_on_the_stove",
+      "suite": "libero_goal",
+      "group": "libero_goal",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.9635,
+      "passes": true,
+      "poses": 466,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "group": "libero_spatial",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.8053,
+      "passes": false,
+      "poses": 529,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "group": "libero_spatial",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.7292,
+      "passes": false,
+      "poses": 613,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "group": "libero_spatial",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.3208,
+      "passes": false,
+      "poses": 770,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "group": "libero_spatial",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.3546,
+      "passes": false,
+      "poses": 657,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "group": "libero_spatial",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.8476,
+      "passes": false,
+      "poses": 617,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "group": "libero_spatial",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.6787,
+      "passes": false,
+      "poses": 694,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "group": "libero_spatial",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.6584,
+      "passes": false,
+      "poses": 527,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "group": "libero_spatial",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.9649,
+      "passes": true,
+      "poses": 599,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "group": "libero_spatial",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.7825,
+      "passes": false,
+      "poses": 731,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+      "suite": "libero_spatial",
+      "group": "libero_spatial",
+      "room": "LIBERO_Tabletop_Manipulation",
+      "gr1_reach": 0.571,
+      "passes": false,
+      "poses": 711,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "group": "libero_object",
+      "room": "LIBERO_Floor_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 804,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "group": "libero_object",
+      "room": "LIBERO_Floor_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 759,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_object/pick_up_the_butter_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "group": "libero_object",
+      "room": "LIBERO_Floor_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 810,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "group": "libero_object",
+      "room": "LIBERO_Floor_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 822,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "group": "libero_object",
+      "room": "LIBERO_Floor_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 742,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_object/pick_up_the_ketchup_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "group": "libero_object",
+      "room": "LIBERO_Floor_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 826,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_object/pick_up_the_milk_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "group": "libero_object",
+      "room": "LIBERO_Floor_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 750,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "group": "libero_object",
+      "room": "LIBERO_Floor_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 725,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "group": "libero_object",
+      "room": "LIBERO_Floor_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 686,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+      "suite": "libero_object",
+      "group": "libero_object",
+      "room": "LIBERO_Floor_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 756,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "suite": "libero_10",
+      "group": "KITCHEN_SCENE3",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.7892,
+      "passes": false,
+      "poses": 1352,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+      "suite": "libero_10",
+      "group": "KITCHEN_SCENE4",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.806,
+      "passes": false,
+      "poses": 1268,
+      "panda_control": 0.9667,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+      "suite": "libero_10",
+      "group": "KITCHEN_SCENE6",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9145,
+      "passes": true,
+      "poses": 1544,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_10/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+      "suite": "libero_10",
+      "group": "KITCHEN_SCENE8",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.8313,
+      "passes": false,
+      "poses": 2098,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_10/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+      "suite": "libero_10",
+      "group": "LIVING_ROOM_SCENE1",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 1369,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+      "suite": "libero_10",
+      "group": "LIVING_ROOM_SCENE2",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 1489,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+      "suite": "libero_10",
+      "group": "LIVING_ROOM_SCENE2",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 1325,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+      "suite": "libero_10",
+      "group": "LIVING_ROOM_SCENE5",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 1313,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+      "suite": "libero_10",
+      "group": "LIVING_ROOM_SCENE6",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 1298,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "suite": "libero_10",
+      "group": "STUDY_SCENE1",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.7081,
+      "passes": false,
+      "poses": 966,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE10",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9481,
+      "passes": true,
+      "poses": 405,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE10",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9596,
+      "passes": true,
+      "poses": 1089,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE10_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE10",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9766,
+      "passes": true,
+      "poses": 642,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE10_put_the_butter_at_the_back_in_the_top_drawer_of_the_cabinet_and_close_it",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE10",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9545,
+      "passes": true,
+      "poses": 967,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE10",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.7368,
+      "passes": false,
+      "poses": 931,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE10_put_the_chocolate_pudding_in_the_top_drawer_of_the_cabinet_and_close_it",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE10",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9089,
+      "passes": true,
+      "poses": 922,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE1",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.8322,
+      "passes": false,
+      "poses": 739,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE1",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9456,
+      "passes": true,
+      "poses": 496,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE1",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9834,
+      "passes": true,
+      "poses": 1025,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE1_put_the_black_bowl_on_the_plate",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE1",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.6603,
+      "passes": false,
+      "poses": 683,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE1_put_the_black_bowl_on_top_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE1",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.8144,
+      "passes": false,
+      "poses": 706,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE2",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9899,
+      "passes": true,
+      "poses": 396,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE2",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9948,
+      "passes": true,
+      "poses": 576,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE2",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.6531,
+      "passes": false,
+      "poses": 715,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_put_the_middle_black_bowl_on_the_plate",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE2",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9785,
+      "passes": true,
+      "poses": 559,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_put_the_middle_black_bowl_on_top_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE2",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.892,
+      "passes": false,
+      "poses": 704,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_stack_the_black_bowl_at_the_front_on_the_black_bowl_in_the_middle",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE2",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.7044,
+      "passes": false,
+      "poses": 663,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE2",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 1.0,
+      "passes": true,
+      "poses": 594,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE3",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9324,
+      "passes": true,
+      "poses": 1020,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE3_put_the_moka_pot_on_the_stove",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE3",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.6868,
+      "passes": false,
+      "poses": 779,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE3_turn_on_the_stove",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE3",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9959,
+      "passes": true,
+      "poses": 489,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE3",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9571,
+      "passes": true,
+      "poses": 1422,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE4",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.5456,
+      "passes": false,
+      "poses": 603,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet_and_open_the_top_drawer",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE4",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.8023,
+      "passes": false,
+      "poses": 1204,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE4",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9927,
+      "passes": true,
+      "poses": 687,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE4",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9309,
+      "passes": true,
+      "poses": 811,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE4",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9002,
+      "passes": true,
+      "poses": 661,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE4",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.7032,
+      "passes": false,
+      "poses": 1233,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE5",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 1.0,
+      "passes": true,
+      "poses": 398,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE5_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE5",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.7823,
+      "passes": false,
+      "poses": 634,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE5_put_the_black_bowl_on_the_plate",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE5",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.6662,
+      "passes": false,
+      "poses": 689,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE5_put_the_black_bowl_on_top_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE5",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.6093,
+      "passes": false,
+      "poses": 778,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE5_put_the_ketchup_in_the_top_drawer_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE5",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9377,
+      "passes": true,
+      "poses": 1075,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE6_close_the_microwave",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE6",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9865,
+      "passes": true,
+      "poses": 1039,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE6",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.8748,
+      "passes": false,
+      "poses": 647,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE7_open_the_microwave",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE7",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.8877,
+      "passes": false,
+      "poses": 766,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE7_put_the_white_bowl_on_the_plate",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE7",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.8985,
+      "passes": false,
+      "poses": 995,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE7",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.8937,
+      "passes": false,
+      "poses": 715,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE8",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.8851,
+      "passes": false,
+      "poses": 1079,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE8_turn_off_the_stove",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE8",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.9978,
+      "passes": true,
+      "poses": 902,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE9",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.7407,
+      "passes": false,
+      "poses": 964,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE9_put_the_frying_pan_on_top_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE9",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.686,
+      "passes": false,
+      "poses": 949,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE9",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.8303,
+      "passes": false,
+      "poses": 884,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE9_put_the_white_bowl_on_top_of_the_cabinet",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE9",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.849,
+      "passes": false,
+      "poses": 775,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE9_turn_on_the_stove",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE9",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 1.0,
+      "passes": true,
+      "poses": 608,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it",
+      "suite": "libero_90",
+      "group": "KITCHEN_SCENE9",
+      "room": "LIBERO_Kitchen_Tabletop_Manipulation",
+      "gr1_reach": 0.6569,
+      "passes": false,
+      "poses": 1326,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE1_pick_up_the_alphabet_soup_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE1",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 719,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE1_pick_up_the_cream_cheese_box_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE1",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 767,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE1_pick_up_the_ketchup_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE1",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 887,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE1_pick_up_the_tomato_sauce_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE1",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 834,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE2_pick_up_the_alphabet_soup_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE2",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 726,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE2_pick_up_the_butter_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE2",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 685,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE2_pick_up_the_milk_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE2",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 608,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE2_pick_up_the_orange_juice_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE2",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 862,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE2_pick_up_the_tomato_sauce_and_put_it_in_the_basket",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE2",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 551,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE3",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 621,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE3_pick_up_the_butter_and_put_it_in_the_tray",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE3",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 530,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE3_pick_up_the_cream_cheese_and_put_it_in_the_tray",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE3",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 789,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE3_pick_up_the_ketchup_and_put_it_in_the_tray",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE3",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 821,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE3_pick_up_the_tomato_sauce_and_put_it_in_the_tray",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE3",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 580,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE4_pick_up_the_black_bowl_on_the_left_and_put_it_in_the_tray",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE4",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 641,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE4_pick_up_the_chocolate_pudding_and_put_it_in_the_tray",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE4",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 792,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE4_pick_up_the_salad_dressing_and_put_it_in_the_tray",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE4",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 622,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE4",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 1099,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE4",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 1195,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE5",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 747,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE5_put_the_red_mug_on_the_right_plate",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE5",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 724,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE5",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 555,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE5_put_the_yellow_and_white_mug_on_the_right_plate",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE5",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 562,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_left_of_the_plate",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE6",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 641,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE6",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 471,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE6_put_the_red_mug_on_the_plate",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE6",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 690,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate",
+      "suite": "libero_90",
+      "group": "LIVING_ROOM_SCENE6",
+      "room": "LIBERO_Living_Room_Tabletop_Manipulation",
+      "gr1_reach": 0.0,
+      "passes": false,
+      "poses": 810,
+      "panda_control": 1.0,
+      "body_ok_all_demos": null
+    },
+    {
+      "task": "libero_90/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE1",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.8103,
+      "passes": false,
+      "poses": 896,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE1",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.6977,
+      "passes": false,
+      "poses": 817,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE1",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.887,
+      "passes": false,
+      "poses": 805,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE1_pick_up_the_yellow_and_white_mug_and_place_it_to_the_right_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE1",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.4692,
+      "passes": false,
+      "poses": 665,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE2",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.9261,
+      "passes": true,
+      "poses": 758,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE2",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.9321,
+      "passes": true,
+      "poses": 781,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE2",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.9038,
+      "passes": true,
+      "poses": 634,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE2",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.8909,
+      "passes": false,
+      "poses": 733,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE3",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.9117,
+      "passes": true,
+      "poses": 895,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE3",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.9138,
+      "passes": true,
+      "poses": 754,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE3",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.8898,
+      "passes": false,
+      "poses": 699,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE3_pick_up_the_red_mug_and_place_it_to_the_right_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE3",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.2675,
+      "passes": false,
+      "poses": 613,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE3_pick_up_the_white_mug_and_place_it_to_the_right_of_the_caddy",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE3",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.5578,
+      "passes": false,
+      "poses": 536,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE4_pick_up_the_book_in_the_middle_and_place_it_on_the_cabinet_shelf",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE4",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.5826,
+      "passes": false,
+      "poses": 829,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE4_pick_up_the_book_on_the_left_and_place_it_on_top_of_the_shelf",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE4",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.8136,
+      "passes": false,
+      "poses": 880,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_on_the_cabinet_shelf",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE4",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.9231,
+      "passes": true,
+      "poses": 533,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    },
+    {
+      "task": "libero_90/STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_under_the_cabinet_shelf",
+      "suite": "libero_90",
+      "group": "STUDY_SCENE4",
+      "room": "LIBERO_Study_Tabletop_Manipulation",
+      "gr1_reach": 0.847,
+      "passes": false,
+      "poses": 621,
+      "panda_control": 1.0,
+      "body_ok_all_demos": true
+    }
+  ],
+  "seconds": 2951.4
+}
