@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Replay the 500 LIBERO-Goal Panda demos in the pinned benchmark build (spec §9.3, source check).
+"""Replay the benchmark tasks' Panda demos in the pinned benchmark build (spec §9.3, source check).
+
+Default tasks: runtime.TASKS (any LIBERO task can be given with --tasks suite/stem). Also reports demo
+lengths, used for the per-task horizon (spec §10).
 
 For every demo: open the task from its BDDL file, set the recorded initial state, step
 every recorded action, and record whether the task succeeds. Also checks that the
@@ -87,13 +90,15 @@ def run_task(task: str) -> dict:
         controller_config_used=used, deterministic_repeat=deterministic,
         max_state_deviation_median=float(np.median([d["max_state_deviation"] for d in demos])),
         failed_demos=[d["demo"] for d in demos if not d["success"]],
+        demo_length=dict(max=max(d["steps"] for d in demos), p98=float(np.percentile([d["steps"] for d in demos], 98)),
+                         median=float(np.median([d["steps"] for d in demos]))),
         seconds=round(time.monotonic() - started, 1), per_demo=demos,
     )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tasks", nargs="*", help="subset of task stems (default: all 10)")
+    parser.add_argument("--tasks", nargs="*", help="tasks (default: runtime.TASKS)")
     parser.add_argument("--workers", type=int, default=10)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
@@ -110,7 +115,7 @@ def main() -> None:
         results = list(pool.map(run_task, tasks))
 
     for r in results:
-        (out / "tasks" / f"{r['task']}.json").write_text(json.dumps(r, indent=2) + "\n")
+        (out / "tasks" / f"{r['task'].replace('/', '__')}.json").write_text(json.dumps(r, indent=2) + "\n")
         print(json.dumps({k: r[k] for k in ("task", "successes", "demos", "passed", "controller_config_matches_dataset",
                                              "deterministic_repeat", "failed_demos")}), flush=True)
 
@@ -124,13 +129,14 @@ def main() -> None:
         tasks=[{k: r[k] for k in ("task", "successes", "demos", "passed", "final_step_successes",
                                   "recorded_final_states_satisfying_goal", "controller_config_matches_dataset",
                                   "control_freq_matches_dataset", "deterministic_repeat",
-                                  "max_state_deviation_median", "failed_demos", "seconds")} for r in results],
+                                  "max_state_deviation_median", "failed_demos", "demo_length", "seconds")} for r in results],
     )
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     rows = "\n".join(
         f"| {r['task']} | {r['successes']}/{r['demos']} | {'pass' if r['passed'] else 'FAIL'} | "
         f"{'yes' if r['controller_config_matches_dataset'] else 'NO'} | {'yes' if r['deterministic_repeat'] else 'NO'} | "
-        f"{r['max_state_deviation_median']:.2e} | {', '.join(r['failed_demos']) or '-'} |" for r in results)
+        f"{r['max_state_deviation_median']:.2e} | {r['demo_length']['median']:.0f} / {r['demo_length']['p98']:.0f} / {r['demo_length']['max']} | "
+        f"{', '.join(r['failed_demos']) or '-'} |" for r in results)
     (out / "README.md").write_text(
         f"# Source replay check ({stamp})\n\n"
         "Recorded Panda actions replayed from each demo's recorded initial state in the pinned build "
@@ -140,7 +146,7 @@ def main() -> None:
         f"**Total: {summary['total_successes']}/{summary['total_demos']}. "
         f"All tasks passed: {summary['all_passed']}. All deterministic: {summary['all_deterministic']}.**\n\n"
         "| Task | Replay success | Result | Controller matches data | Repeat identical | "
-        "Median max state deviation | Failed demos |\n|---|---|---|---|---|---|---|\n" + rows + "\n")
+        "Median max state deviation | Demo length (median / 98th pct / max steps) | Failed demos |\n|---|---|---|---|---|---|---|---|\n" + rows + "\n")
     print(json.dumps(dict(out=str(out), all_passed=summary["all_passed"],
                           total=f"{summary['total_successes']}/{summary['total_demos']}")), flush=True)
 

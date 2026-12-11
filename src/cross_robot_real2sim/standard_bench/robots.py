@@ -25,6 +25,7 @@ GR1_GENERATED = REPO_ROOT / ".cache" / "gr1_fixed_model" / "robot.xml"
 
 # The Panda's LIBERO placement rule, also the starting point for the UR5e.
 PANDA_KITCHEN_OFFSET = lambda table_length: (-0.16 - table_length / 2, 0.0, 0.0)  # noqa: E731
+PANDA_STUDY_OFFSET = lambda table_length: (-0.25 - table_length / 2, 0.0, 0.0)  # noqa: E731
 # Doyoung's fixed-body GR1 setup (src/cross_robot_real2sim/benchmark/gr1.py).
 GR1_DEFAULT_BASE = (-0.53, 0.23, 0.95)
 GR1_RIGHT_ARM = ("r_shoulder_pitch", "r_shoulder_roll", "r_shoulder_yaw", "r_elbow_pitch",
@@ -34,15 +35,35 @@ GR1_DEFAULT_HOME = (0.0, -0.1, 0.0, -1.57, 0.0, 0.0, 0.0)
 GR1_FOREARM_BODY = "r_hand_yaw"  # its collision box overlaps the mounted Robotiq (see add_gripper)
 
 
+# Scene layout of the env being built (runtime.scene_of): robots are placed per scene. Set by
+# runtime.make_task_env before every model build and robot reset of that env.
+_ACTIVE_SCENE: str | None = None
+
+
+def set_active_scene(scene: str | None) -> None:
+    global _ACTIVE_SCENE
+    _ACTIVE_SCENE = scene
+
+
 def calibration(robot: str) -> dict | None:
-    """Frozen base/home for a robot, or None. XR2S_IGNORE_ROBOT_CALIBRATION=1 forces the defaults
-    (used by scripts/calibrate_robots.py so a previous calibration never biases a new one)."""
+    """Frozen placement for a robot in the active scene, or None.
+
+    Settings files hold `scenes: {scene: {base_xpos, home_qpos, ...}}` (scripts/calibrate_scenes.py).
+    Older files hold one `base_xpos`/`home_qpos`, valid for the LIBERO-Goal table only.
+    XR2S_IGNORE_ROBOT_CALIBRATION=1 forces the defaults (used by the calibration scripts so a previous
+    calibration never biases a new one).
+    """
     import os
 
     if os.environ.get("XR2S_IGNORE_ROBOT_CALIBRATION") == "1":
         return None
     path = CALIBRATION_DIR / f"{robot}.json"
-    return json.loads(path.read_text()) if path.exists() else None
+    if not path.exists():
+        return None
+    settings = json.loads(path.read_text())
+    if "scenes" in settings:
+        return settings["scenes"].get(_ACTIVE_SCENE)
+    return settings if _ACTIVE_SCENE in (None, "libero_goal") else None
 
 
 def _base(robot: str, table_length: float, default, bottom_offset=None) -> np.ndarray:
@@ -148,9 +169,11 @@ def register() -> None:
         @property
         def base_xpos_offset(self):
             offsets = dict(super().base_xpos_offset)
-            # LIBERO-Goal scenes are arena "table"; LIBERO's kitchen scenes are "kitchen_table". Set both.
-            for arena in ("table", "kitchen_table"):
-                offsets[arena] = lambda length: _base("ur5e", length, PANDA_KITCHEN_OFFSET, self.bottom_offset)
+            # LIBERO-Goal scenes are arena "table", kitchen scenes "kitchen_table", study scenes "study_table".
+            # Defaults (uncalibrated) are the Panda's LIBERO spots, pedestal on the floor (height 0).
+            for arena, default in (("table", PANDA_KITCHEN_OFFSET), ("kitchen_table", PANDA_KITCHEN_OFFSET),
+                                   ("study_table", PANDA_STUDY_OFFSET)):
+                offsets[arena] = (lambda d: lambda length: _base("ur5e", length, d, self.bottom_offset))(default)
             return offsets
 
     gr1_path = str(prepare_gr1_model())

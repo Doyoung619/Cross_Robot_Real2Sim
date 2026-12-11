@@ -27,8 +27,8 @@ ASSETS_DIR = DATA_ROOT / "libero_assets" / ASSETS_REVISION[:12]
 VERSIONS = {"robosuite": "1.4.0", "mujoco": "3.3.7"}
 CONTROL_FREQ = 20
 
-# Spec §3 order (G1..G10).
-TASKS = (
+# All 10 LIBERO-Goal tasks (the benchmark's first task set, start-state banks v1).
+LIBERO_GOAL_TASKS = (
     "open_the_middle_drawer_of_the_cabinet",
     "open_the_top_drawer_and_put_the_bowl_inside",
     "push_the_plate_to_the_front_of_the_stove",
@@ -39,6 +39,21 @@ TASKS = (
     "put_the_wine_bottle_on_the_rack",
     "put_the_wine_bottle_on_top_of_the_cabinet",
     "turn_on_the_stove",
+)
+
+# The benchmark's tasks (spec §3, T1..T10): the highest-GR1-reach task for each of 10 different skills
+# (results/gr1_reach_survey_20261211T040307Z). LIBERO-Goal tasks are plain stems, others `suite/stem`.
+TASKS = (
+    "put_the_bowl_on_the_stove",
+    "put_the_cream_cheese_in_the_bowl",
+    "turn_on_the_stove",
+    "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+    "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+    "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+    "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+    "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+    "libero_90/KITCHEN_SCENE6_close_the_microwave",
+    "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
 )
 
 _BOOTSTRAPPED = False
@@ -115,7 +130,7 @@ def split_task(task: str) -> tuple[str, str]:
     suite = suite or "libero_goal"
     if suite not in SUITES:
         raise KeyError(f"Unknown LIBERO suite {suite!r} in task {task!r}")
-    if suite == "libero_goal" and stem not in TASKS:
+    if suite == "libero_goal" and stem not in LIBERO_GOAL_TASKS:
         raise KeyError(f"Unknown task {task!r}")
     return suite, stem
 
@@ -123,7 +138,7 @@ def split_task(task: str) -> tuple[str, str]:
 def suite_tasks(suite: str) -> list[str]:
     """All tasks of a LIBERO suite, as `suite/stem` (plain stems for libero_goal)."""
     if suite == "libero_goal":
-        return list(TASKS)
+        return list(LIBERO_GOAL_TASKS)
     if suite not in SUITES:
         raise KeyError(f"Unknown LIBERO suite {suite!r}")
     return [f"{suite}/{p.stem}" for p in sorted((_libero_package_dir() / "bddl_files" / suite).glob("*.bddl"))]
@@ -202,6 +217,8 @@ def make_task_env(task: str, robot: str = "panda", camera_size: int | None = Non
         raise KeyError(f"Unknown robot {robot!r}; expected one of {sorted(robots.ROBOT_NAMES)}")
     robots.register()
     render = camera_size is not None
+    scene = scene_of(task)
+    robots.set_active_scene(scene)
     env = ControlEnv(
         bddl_file_name=str(bddl_path(task)),
         robots=[robots.ROBOT_NAMES[robot]],
@@ -213,8 +230,34 @@ def make_task_env(task: str, robot: str = "panda", camera_size: int | None = Non
         control_freq=CONTROL_FREQ,
         ignore_done=True,
     )
+    _bind_scene(env.env, scene)
     apply_controller_gains(env, robot)
     return env
+
+
+def scene_of(task: str) -> str:
+    """Scene layout of a task: KITCHEN_SCENE<n> / LIVING_ROOM_SCENE<n> / STUDY_SCENE<n> for LIBERO-90/10
+    tasks, otherwise the suite (all LIBERO-Goal tasks share one layout). Robots are placed per scene."""
+    import re
+
+    suite, stem = split_task(task)
+    found = re.match(r"((?:KITCHEN|LIVING_ROOM|STUDY)_SCENE\d+)_", stem)
+    return found.group(1) if found else suite
+
+
+def _bind_scene(inner, scene: str) -> None:
+    """Make every model rebuild and robot reset of this env use its own scene's robot placement, even
+    when the same process has envs of other scenes (placement is read during those two calls)."""
+    from . import robots
+
+    for name in ("_load_model", "_reset_internal"):
+        original = getattr(inner, name)
+
+        def bound(*args, _original=original, **kwargs):
+            robots.set_active_scene(scene)
+            return _original(*args, **kwargs)
+
+        setattr(inner, name, bound)
 
 
 def controller_gains(robot: str) -> dict | None:
