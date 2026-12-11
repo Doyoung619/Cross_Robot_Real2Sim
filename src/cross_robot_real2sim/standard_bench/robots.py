@@ -31,6 +31,7 @@ GR1_RIGHT_ARM = ("r_shoulder_pitch", "r_shoulder_roll", "r_shoulder_yaw", "r_elb
                  "r_wrist_yaw", "r_wrist_roll", "r_wrist_pitch")
 GR1_WELDED_ANGLES = {"l_shoulder_roll": 0.1, "l_elbow_pitch": -1.57, "torso_waist_pitch": 0.45}
 GR1_DEFAULT_HOME = (0.0, -0.1, 0.0, -1.57, 0.0, 0.0, 0.0)
+GR1_FOREARM_BODY = "r_hand_yaw"  # its collision box overlaps the mounted Robotiq (see add_gripper)
 
 
 def calibration(robot: str) -> dict | None:
@@ -157,6 +158,21 @@ def register() -> None:
     class MountedGR1FixedRightArm(ManipulatorModel):  # noqa: F841
         def __init__(self, idn=0):
             super().__init__(gr1_path, idn=idn)
+
+        def add_gripper(self, gripper, arm_name=None):
+            """Mount the gripper, and ignore contacts between it and the GR1 forearm.
+
+            The Robotiq sits where the GR1's own hand was. The forearm's collision box (on r_hand_yaw,
+            the only collision shape of the forearm) reaches 19 mm into the Robotiq base; left in,
+            that contact pushes the wrist and the hand drifts ~10 cm in 3 s while holding still.
+            The forearm still collides with the scene and everything else.
+            """
+            import xml.etree.ElementTree as ET
+
+            super().add_gripper(gripper, arm_name)
+            for body in gripper.bodies:
+                self.contact.append(ET.Element("exclude", attrib={
+                    "body1": f"{self.naming_prefix}{GR1_FOREARM_BODY}", "body2": body}))
 
         @property
         def default_mount(self):

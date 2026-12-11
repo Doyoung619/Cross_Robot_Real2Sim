@@ -70,6 +70,7 @@ Key words **MUST**, **MUST NOT**, **SHOULD** and **MAY** are used in their usual
 - **Same gripper on every target.** Using Robotiq85 on all three targets means differences between targets come from arm kinematics and mounting, not the gripper. Panda → target always changes the gripper.
 - **GR1 model files.** robosuite 1.4.0 has no GR1; its model and meshes are taken from the robosuite 1.5.2 package as pinned asset files (robots step). The other robots come from robosuite 1.4.0.
 - **GR1 fixed body.** Floating base, torso, head, legs and left arm are welded at fixed transforms. No balance or locomotion. Every control step checks the fixed bodies for drift (tolerance 1e-8, as in the current harness).
+- **GR1 forearm and Robotiq.** The Robotiq sits where the GR1's own hand was, and the GR1 forearm's collision box (body `r_hand_yaw`) reaches 19 mm into the Robotiq base. Left in, that contact pushed the wrist and the hand drifted 95 mm in 3 s while commanded to hold still. Contacts between the forearm and the gripper are therefore excluded (`robots.py`, `add_gripper`); the forearm still collides with the scene. After the fix the GR1 holds still to 0.0 mm, like the Panda and UR5e.
 - **Base placement.** Each target's base pose comes from the calibration step (§9.1). It is then shared by every task and method. Methods MUST NOT move the base.
 - **Home configuration.** Each robot resets to one fixed joint configuration **[freeze]**, identical across tasks, starts and methods.
 - Native joint limits, torque limits and collision geometry are kept. Methods MUST NOT edit robot or scene models.
@@ -81,10 +82,10 @@ Every `step` and `reset` returns the same dictionary on every robot:
 | Key | Shape / type | Contents |
 |---|---|---|
 | `agentview_rgb` | `uint8 [256, 256, 3]` | fixed world-frame external camera (LIBERO `agentview`), same pose for all robots |
-| `wrist_rgb` | `uint8 [256, 256, 3]` | gripper-mounted camera (`robot0_eye_in_hand`); mount offset relative to the TCP **[freeze]**, same for all Robotiq85 targets |
-| `eef_pos` | `float64 [3]` | TCP position, world frame, metres |
-| `eef_quat` | `float64 [4]` | TCP orientation, world frame, `(x, y, z, w)` |
-| `gripper_qpos` | `float64 [2]` | finger opening, normalized to [0, 1] (0 = closed, 1 = fully open) on every gripper |
+| `wrist_rgb` | `uint8 [256, 256, 3]` | gripper-mounted camera (`robot0_eye_in_hand`), placed on every robot at the Panda's pose relative to the TCP: 9.7 cm behind it, 5 cm to the side, looking along the fingers **[freeze]** |
+| `eef_pos` | `float64 [3]` | TCP position (grip site), world frame, metres; equals robosuite's `robot0_eef_pos` on the Panda |
+| `eef_quat` | `float64 [4]` | TCP orientation, world frame, `(x, y, z, w)`, in the Panda's convention: equals robosuite's `robot0_eef_quat` on the Panda (so it matches the demos); on the Robotiq robots the grip frame's 180° turn about the approach axis is undone |
+| `gripper_qpos` | `float64 [2]` | finger opening, normalized to [0, 1] (0 = closed on nothing, 1 = fully open) on every gripper. Robotiq: both slots hold the mean of its two driver joints, scaled so 0.53 rad (where the fingers meet when closing on nothing, measured) is 0 |
 | `joint_pos` | `float64 [n_dof]` | arm joint positions (length depends on the robot) |
 | `joint_vel` | `float64 [n_dof]` | arm joint velocities |
 | `instruction` | `str` | BDDL language instruction |
@@ -93,6 +94,8 @@ Every `step` and `reset` returns the same dictionary on every robot:
 - `eef_pos`, `eef_quat` and `gripper_qpos` are the **robot-agnostic** part. Methods MAY use `joint_*`, but those keys differ in length between robots.
 - Image orientation and channel order MUST be identical for all robots. LIBERO's flipped-image convention is undone in the environment, so every consumer sees upright images.
 - **Privileged state is not part of the observation.** Object poses, contacts and other simulator state are available only through the privileged channel (§7.3) during adaptation, never during evaluation.
+
+**Implemented** (`standard_bench/interface.py`, `BenchEnv`). Checked on all three robots at a bank start: identical keys, shapes and types; images upright; the start pose agrees with the Panda's to 0.0 mm / 0.3° (UR5e) and 1.2 mm / 0.2° (GR1); `gripper_qpos` reads 0.95–0.97 at the start and 0.03–0.05 after closing; holding still moves the hand 0.0 mm in 3 s on every robot.
 
 ## 6. Action interface
 
@@ -108,6 +111,7 @@ Every `step` and `reset` returns the same dictionary on every robot:
   `OSC_POSE`, input ±1, output ±0.05 m / ±0.5 rad, `kp` 150, `damping_ratio` 1, `impedance_mode` fixed, `uncouple_pos_ori` true, `control_delta` true, `ramp_ratio` 0.2, `control_freq` 20.
 - The pinned build uses robosuite 1.4.0's default `OSC_POSE` config, and the source replay check confirmed it is identical to the config stored in all 10 demo files (§9.3).
 - Every target robot starts from the same gains (`kp` 150, `damping_ratio` 1). Only the calibration step (§9.1) may change them, and the result is frozen.
+- Measured with these gains: the same command (+x at half scale for 10 steps) moves the hand 51 mm on the Panda, 49 mm on the UR5e and 41 mm on the GR1. Whether to tune the GR1's gains to match (§9.1) is open.
 - **Secondary interface (MAY be offered to methods that need it):** absolute joint-position targets via `JOINT_POSITION` control at 20 Hz. Results using it are labelled `interface=joint` and are reported separately from the primary table.
 - Actions outside the range are clipped by the environment, and the clipping is counted in the episode log.
 - A policy MAY return an action chunk; the evaluator executes it one action per control step. How many actions to execute before re-querying is the method's choice, recorded in its submission.
@@ -136,6 +140,8 @@ Every `step` and `reset` returns the same dictionary on every robot:
 - Rollouts on the source robot (Panda) in simulation are also counted and reported, separately from K.
 - Zero-interaction computation (IK, rendering of recorded states, replay without stepping physics, offline relabeling) is free and uncounted, but MUST NOT step physics on a target robot.
 - Failed target rollouts MAY be used as data in any way the method chooses. Whether they are used as imitation targets is recorded in the submission.
+
+**Implemented** (`standard_bench/adapt.py`, `scripts/adapt.py`). An adaptation run is a folder for one method on one cell at one K. Its `ledger.json` fixes the task, robot, K, method and access level when the folder is first used, and any later call with different values is refused. Each call runs one episode from the chosen adaptation start and saves it to `episodes/<n>.npz`: per-step §5 observations, actions and success, plus object poses, contact count and controller tracking error when the submission declares `privileged`. The episode is written to the ledger *before* it starts, so a crash still counts. Call K+1 is refused. Panda runs take no K and are only counted. Tested: K = 2 refused the third call; a policy crashing at step 5 used up K = 1; changing K on an existing folder was refused.
 
 ### 7.3 Information access levels
 
@@ -207,13 +213,25 @@ A cell that fails any check is excluded from the benchmark and listed with the r
 - **Sealing:** every checkpoint for every K is produced before any evaluation runs. The evaluator verifies code, asset, dataset and bank hashes against the manifest before it runs, and refuses to run if any differ. Evaluation has no path back into training.
 - **Compute reporting:** each submission reports optimizer updates, GPU-hours, and total counted interactions (target and source).
 
+**Implemented** (`standard_bench/evaluate.py`, `scripts/evaluate.py`). One call scores one cell at one (checkpoint, training seed, K). It runs every evaluation start not excluded for the robot, each starting with the 0.5 s settle (§8). An episode ends at held success or at 300 steps. Results go to `results/eval_<method>_<task>_<robot>_<UTC>/`:
+- `run.json`: submission, checkpoint, seeds, code commit, versions;
+- `episodes.jsonl`: one line per start with every metric above, query count and inference time;
+- `summary.json`: rates and the Wilson interval;
+- optional GIFs.
+
+The inference seed is `1_000_000 × training seed + start index`. Bank files are checked against their hashes before running. The full manifest check (§12) is not built yet, so results are marked `sealed: false`.
+
+Checked:
+- Replaying 50 Panda demos (5 per task) through `BenchEnv` scores 47/50 at any step, the same 94% as the replay check (§9.3), and 44/50 held: three demos reach the goal only briefly.
+- A hold-still policy scores 0% on all three robots, and rerunning gives identical episode logs.
+
 ## 11. Method interface
 
 The environment knows nothing about methods. A submission provides:
 
 ```python
 class Policy:
-    def reset(self, task_id: str, robot: str, instruction: str) -> None: ...
+    def reset(self, task_id: str, robot: str, instruction: str, seed: int) -> None: ...
     def act(self, obs: dict) -> np.ndarray:   # shape [7] or [T, 7]
         ...
 ```
@@ -233,6 +251,14 @@ actions_executed_per_query: <int>
 - Adaptation uses `benchmark.adapt(cell, start_index, policy) -> EpisodeRecord`, the only counted entry point onto a target robot.
 - Evaluation uses `benchmark.evaluate(cell, checkpoint)`, run by the benchmark, not by the method owner.
 - The policy is not time-limited; simulation waits for `act`. Inference time is logged.
+
+**Implemented.**
+- **Separate process.** A method's policy runs in the method's own Python environment (e.g. with PyTorch), named in the declaration's `python` field. The benchmark starts it as a separate process (`standard_bench/policy_io.py`, which needs only numpy there) and talks to it over a local socket: a JSON header plus raw array bytes, nothing unpickled. `python: inprocess` runs numpy-only policies inside the benchmark.
+- **Declaration.** Two keys beyond the list above: `entrypoint` (`module:function`, called with the checkpoint path, returning the policy) and `python`.
+- **Template.** `examples/benchmark_policy/` holds a template policy and declaration.
+- **Commands**, run with the benchmark's Python:
+  - score: `scripts/evaluate.py --submission <yaml> --task <task> --robot <robot> [--checkpoint ...] [--training-seed ...] [--budget K]`;
+  - one practice episode: `scripts/adapt.py --run-dir <dir> --budget K --submission <yaml> --task <task> --robot <robot> --start <i>`.
 
 ## 12. Benchmark manifest and versioning
 
