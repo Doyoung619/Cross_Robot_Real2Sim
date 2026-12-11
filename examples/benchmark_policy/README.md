@@ -178,3 +178,10 @@ Two simple policies at K = 0, for comparison:
 
 Their grids are in `/mnt/data-hdd/cross_robot_real2sim_data/submissions/hold_still_example/` and `/mnt/data-hdd/cross_robot_real2sim_data/submissions/demo_replay/`, and they appear as dashed
 lines in the final graph.
+
+| Policy | Panda | UR5e | GR1 |
+|---|---|---|---|
+| Hold still | 0% | 0% | 0% |
+| Demo replay | 63% | 54% | 32% |
+
+Chart and per-task numbers: [`results/reference_policies_20261211T194323Z/`](../../results/reference_policies_20261211T194323Z/README.md).

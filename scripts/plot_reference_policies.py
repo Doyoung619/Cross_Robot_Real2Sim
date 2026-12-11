@@ -4,8 +4,9 @@
 - hold still (examples/benchmark_policy): the floor;
 - demo replay (examples/reference_policies/demo_replay): the released Panda demo actions sent open loop
   from the evaluation starts; on the UR5e and GR1 this is naive transfer;
-- task-validation controller (scripts/check_achievability.py): demo command + correction toward the
-  Panda's hand, run in the demos' own object layouts, so it is drawn hatched: not a benchmark score.
+- demo replay with correction (scripts/check_achievability.py, the task-validation check): demo command
+  + correction toward the Panda's hand, run in the demos' own object layouts, so drawn hatched: not a
+  benchmark score.
 
 Input: two grid folders from scripts/evaluate_grid.py and the achievability results folder.
 Writes results/reference_policies_<UTC>/ (chart.png, README.md, summary.json).
@@ -23,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ROBOTS = ("panda", "ur5e", "gr1_fixed")
-LABEL = {"panda": "Panda (source)", "ur5e": "UR5e", "gr1_fixed": "GR1"}
+LABEL = {"panda": "Panda", "ur5e": "UR5e", "gr1_fixed": "GR1"}
 
 
 def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
@@ -65,7 +66,7 @@ def main() -> None:
 
     policies = [("Hold still", grid_cells(Path(args.hold_still)), False),
                 ("Demo replay", grid_cells(Path(args.demo_replay)), False),
-                ("Task-validation controller", validation_cells(Path(args.task_validation)), True)]
+                ("Demo replay with correction", validation_cells(Path(args.task_validation)), True)]
     tasks = sorted({t for _, cells, _ in policies for t, _ in cells}, key=lambda t: (t.count("/"), t))
     summary = []
     for name, cells, hatched in policies:
@@ -88,8 +89,8 @@ def main() -> None:
     lines = [f"# Reference policies on the benchmark ({stamp})", "",
              "Held success (goal true for 1 s within 300 steps), no practice on the target robot (K = 0), mean "
              "over the 10 tasks. Hold still and demo replay: sealed evaluation runs, 50 evaluation starts per "
-             "task and robot (training seed 0; both policies are deterministic). The task-validation "
-             "controller ran in the demos' own object layouts (10 demos per task and robot) and uses the "
+             "task and robot (training seed 0; both policies are deterministic). Demo replay with "
+             "correction (the task-validation check, spec §9.3) ran in the demos' own object layouts (10 demos per task and robot) and uses the "
              "Panda's hand path, so it is not a benchmark score. Script: `scripts/plot_reference_policies.py`.", "",
              "![reference policies](chart.png)", "",
              "| Policy | " + " | ".join(LABEL[r] for r in ROBOTS) + " |", "|---|" + "---|" * len(ROBOTS)]
@@ -116,7 +117,7 @@ def chart(path: Path, summary: list) -> None:
     from matplotlib.patches import Patch
 
     TEXT, TEXT2, GRID = "#191919", "#666666", "#e7e7e7"
-    COLORS = {"Hold still": "#b5b5b5", "Demo replay": "#257de0", "Task-validation controller": "#00b894"}
+    COLORS = {"Hold still": "#b5b5b5", "Demo replay": "#257de0", "Demo replay with correction": "#00b894"}
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "text.color": TEXT,
                          "axes.labelcolor": TEXT2, "xtick.color": TEXT, "ytick.color": TEXT2, "axes.edgecolor": GRID})
     fig, ax = plt.subplots(figsize=(11, 5.6), dpi=150)
@@ -144,13 +145,15 @@ def chart(path: Path, summary: list) -> None:
         ax.spines[side].set_visible(False)
     ax.tick_params(axis="y", length=0); ax.tick_params(axis="x", length=0)
     handles = [Patch(color=COLORS["Hold still"], label="Hold still"),
-               Patch(color=COLORS["Demo replay"], label="Demo replay (Panda demo actions, open loop)"),
-               Patch(facecolor="#ffffff", edgecolor=COLORS["Task-validation controller"], hatch="///",
-                     label="Task-validation controller (demo layouts; not a benchmark score)")]
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=1, frameon=False, fontsize=11)
+               Patch(color=COLORS["Demo replay"], label="Demo replay"),
+               Patch(facecolor="#ffffff", edgecolor=COLORS["Demo replay with correction"], hatch="///",
+                     label="Demo replay with correction")]
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=3, frameon=False, fontsize=12)
+    fig.text(0.5, 0.03, "Hatched: run in the demos' own object layouts, so not a benchmark score.",
+             ha="center", fontsize=10.5, color=TEXT2)
     fig.suptitle("Simple policies on the benchmark, no practice on the target robot", x=0.08, ha="left",
                  fontsize=15, fontweight="bold")
-    fig.subplots_adjust(left=0.08, right=0.98, top=0.9, bottom=0.27)
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.9, bottom=0.2)
     fig.savefig(path, facecolor="#ffffff")
     plt.close(fig)
 
