@@ -202,7 +202,7 @@ def make_task_env(task: str, robot: str = "panda", camera_size: int | None = Non
         raise KeyError(f"Unknown robot {robot!r}; expected one of {sorted(robots.ROBOT_NAMES)}")
     robots.register()
     render = camera_size is not None
-    return ControlEnv(
+    env = ControlEnv(
         bddl_file_name=str(bddl_path(task)),
         robots=[robots.ROBOT_NAMES[robot]],
         has_renderer=False,
@@ -213,3 +213,38 @@ def make_task_env(task: str, robot: str = "panda", camera_size: int | None = Non
         control_freq=CONTROL_FREQ,
         ignore_done=True,
     )
+    apply_controller_gains(env, robot)
+    return env
+
+
+def controller_gains(robot: str) -> dict | None:
+    """Per-robot OSC gains (spec §6, §9.1), or None for robosuite's default (kp 150, damping ratio 1).
+
+    From the robot's settings file (`controller` entry). XR2S_CONTROLLER_KP="<position>,<rotation>"
+    overrides it; only scripts/tune_controllers.py sets it, to try candidates.
+    """
+    from . import robots
+
+    override = os.environ.get("XR2S_CONTROLLER_KP")
+    if override:
+        pos, ori = (float(v) for v in override.split(","))
+        return {"kp": [pos] * 3 + [ori] * 3, "damping_ratio": 1.0}
+    cal = robots.calibration(robot)
+    return cal.get("controller") if cal else None
+
+
+def apply_controller_gains(env, robot: str) -> None:
+    """Set the gains for the life of the env. A hard reset rebuilds the robot from the env's
+    robot_configs, so they are set there, and in the current robot's controller."""
+    gains = controller_gains(robot)
+    if gains is None:
+        return
+    import copy
+
+    config = copy.deepcopy(env.env.robot_configs[0]["controller_config"])
+    config["kp"] = list(gains["kp"])
+    config["damping_ratio"] = gains.get("damping_ratio", 1.0)
+    env.env.robot_configs[0]["controller_config"] = config
+    arm = env.robots[0]
+    arm.controller_config = copy.deepcopy(config)
+    arm._load_controller()

@@ -250,6 +250,9 @@ def main() -> None:
                           reachability=reach, passing_tasks=entry["passing_tasks"], failing_tasks=entry["failing_tasks"])
             config_dir = ROOT / "configs" / "benchmark" / "robots"
             config_dir.mkdir(parents=True, exist_ok=True)
+            previous = config_dir / f"{robot}.json"
+            if previous.exists() and "controller" in json.loads(previous.read_text()):
+                config["controller"] = json.loads(previous.read_text())["controller"]  # tuned gains (tune_controllers.py)
             (config_dir / f"{robot}.json").write_text(json.dumps(config, indent=2) + "\n")
             print(json.dumps(dict(robot=robot, base=entry["base_xpos"], offset=entry["offset_from_default"],
                                   edge=on_edge, body=body_check, excluded=entry["bases_excluded_by_body_check"],
