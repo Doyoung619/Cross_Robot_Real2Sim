@@ -1,6 +1,6 @@
-# 5. Standardized cross-embodiment benchmark environment — specification v0.1 (draft)
+# 5. Standardized cross-embodiment benchmark environment — specification v1.0
 
-**Status:** draft for team review. Nothing in this document is implemented yet. Values marked **[freeze]** are produced once by the calibration step (§9) and then recorded in the benchmark manifest; they are not chosen by hand.
+**Status:** implemented and sealed (2026-12-11, branch `benchmark-final`). Every value below that was marked **[freeze]** in the draft has been produced by the calibration step (§9) and recorded in the benchmark manifest (§12); none was chosen by hand. Decisions taken on 2026-12-11 are in §14.
 
 **Purpose.** Every method in the paper — ours and every baseline — is trained and evaluated against this one environment: the same simulator build, the same tasks, the same released dataset, the same robots, the same observation/action interface, the same target-interaction budget, and the same evaluator. Method owners write a policy and a training procedure; they do not modify anything specified here.
 
@@ -40,21 +40,26 @@ Key words **MUST**, **MUST NOT**, **SHOULD** and **MAY** are used in their usual
 
 ## 3. Tasks
 
-**Suite:** LIBERO-Goal. All ten tasks share one kitchen scene and fixture layout and differ only in the goal, so one robot base calibration per robot serves every task.
+**Ten LIBERO tasks, one per skill** (decided 2026-12-11). They were picked from all 130 LIBERO tasks: for each of 10 different skills, the task the GR1 reaches best (survey in §15.1). LIBERO-Goal alone was not used because the GR1 reaches only 4 of its 10 tasks (§15.1).
 
-| ID | Task (BDDL file stem) | Instruction |
-|---|---|---|
-| G1 | `open_the_middle_drawer_of_the_cabinet` | open the middle drawer of the cabinet |
-| G2 | `open_the_top_drawer_and_put_the_bowl_inside` | open the top drawer and put the bowl inside |
-| G3 | `push_the_plate_to_the_front_of_the_stove` | push the plate to the front of the stove |
-| G4 | `put_the_bowl_on_the_plate` | put the bowl on the plate |
-| G5 | `put_the_bowl_on_the_stove` | put the bowl on the stove |
-| G6 | `put_the_bowl_on_top_of_the_cabinet` | put the bowl on top of the cabinet |
-| G7 | `put_the_cream_cheese_in_the_bowl` | put the cream cheese in the bowl |
-| G8 | `put_the_wine_bottle_on_the_rack` | put the wine bottle on the rack |
-| G9 | `put_the_wine_bottle_on_top_of_the_cabinet` | put the wine bottle on top of the cabinet |
-| G10 | `turn_on_the_stove` | turn on the stove |
+| ID | Task (`suite/BDDL stem`; LIBERO-Goal stems stand alone) | Skill | Scene layout |
+|---|---|---|---|
+| T1 | `put_the_bowl_on_the_stove` | place on a fixture | LIBERO-Goal |
+| T2 | `put_the_cream_cheese_in_the_bowl` | place in a container | LIBERO-Goal |
+| T3 | `turn_on_the_stove` | turn a knob | LIBERO-Goal |
+| T4 | `libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl` | stack | Kitchen scene 2 |
+| T5 | `libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate` | place on an object | Kitchen scene 2 |
+| T6 | `libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet` | open a drawer | Kitchen scene 2 |
+| T7 | `libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet` | close a drawer | Kitchen scene 5 |
+| T8 | `libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet` | place in a drawer | Kitchen scene 4 |
+| T9 | `libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it` | two steps: open a drawer, place in it | Kitchen scene 1 |
+| T10 | `libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy` | place in a compartment | Study scene 2 |
 
+- The list is `runtime.TASKS`. The old LIBERO-Goal list is kept as `runtime.LIBERO_GOAL_TASKS` (it is what `suite_tasks("libero_goal")` returns).
+- **Scene layouts.** The tasks use 6 layouts (LIBERO-Goal, Kitchen scenes 1, 2, 4, 5, Study scene 2). Tasks of one layout share the table, fixtures and robot placement (§4); `runtime.scene_of(task)` gives a task's layout.
+- **Selection rule (for the paper):** "10 tasks selected from LIBERO, one per skill, by the GR1's reach". Reach favours tasks near the table front; this is stated wherever results are reported.
+- **Swap rule.** A task that fails any gate (§9) for either robot is replaced by the next-highest-reach passing task of the same skill, else by the highest-reach passing task of an unused skill.
+- **One swap was made.** "Close the microwave" (Kitchen scene 6, skill: close a door) failed the achievability gate on the GR1: 0 of 10 teacher runs succeeded, the GR1's hand trailing the demo by 10–17 cm in that scene ([`results/achievability_20261211T063830Z`](../results/achievability_20261211T063830Z/README.md)). The only other door task with enough GR1 reach, "put the yellow and white mug in the microwave and close it" (LIBERO-10, 91%), needs a 450-step limit (half its demos are longer than 300 steps) and also failed on the GR1 (0 of 5, with the longer limit). It was replaced by the highest-reach task of an unused skill: "open the top drawer of the cabinet and put the bowl in it" (Kitchen scene 1, GR1 reach 98%, a two-step task).
 - The instruction string given to policies MUST be the `language` field of the pinned BDDL file, verbatim.
 - **Cell inclusion.** A (task, target robot) pair is a *cell*. A cell enters the benchmark only if it passes the feasibility gate (§9.3). The gate runs once, before any method is trained, and its outcome is recorded in the manifest. Cells are never added or removed after method results exist.
 - The **main aggregate** is computed over cells that passed for every target robot. Per-cell results are always reported as well.
@@ -63,16 +68,30 @@ Key words **MUST**, **MUST NOT**, **SHOULD** and **MAY** are used in their usual
 
 | Role | Robot | Arm DoF | Gripper | Base |
 |---|---|---:|---|---|
-| Source A | Panda | 7 | Panda gripper | LIBERO default mount |
-| Target B1 | UR5e | 6 | Robotiq85 | robosuite mount, pose **[freeze]** |
-| Target B2 | GR1, fixed body, right arm | 7 | Robotiq85 (replaces the Fourier hand) | base `[-0.53, 0.23, 0.95]` m, torso pitch 0.45 rad (current harness values; re-confirmed at freeze) |
+| Source A | Panda | 7 | Panda gripper | LIBERO default mount (pedestal on the floor) |
+| Target B1 | UR5e | 6 | Robotiq85 | robosuite pedestal, standing on the floor; spot per scene layout (below) |
+| Target B2 | GR1, fixed body, right arm | 7 | Robotiq85 (replaces the Fourier hand) | feet on the floor (pelvis 0.95 m), waist leaning 0.45 rad (26°) as in Doyoung's setup; spot per scene layout (below) |
 
 - **Same gripper on every target.** Using Robotiq85 on all three targets means differences between targets come from arm kinematics and mounting, not the gripper. Panda → target always changes the gripper.
 - **GR1 model files.** robosuite 1.4.0 has no GR1; its model and meshes are taken from the robosuite 1.5.2 package as pinned asset files (robots step). The other robots come from robosuite 1.4.0.
 - **GR1 fixed body.** Floating base, torso, head, legs and left arm are welded at fixed transforms. No balance or locomotion. Every control step checks the fixed bodies for drift (tolerance 1e-8, as in the current harness).
 - **GR1 forearm and Robotiq.** The Robotiq sits where the GR1's own hand was, and the GR1 forearm's collision box (body `r_hand_yaw`) reaches 19 mm into the Robotiq base. Left in, that contact pushed the wrist and the hand drifted 95 mm in 3 s while commanded to hold still. Contacts between the forearm and the gripper are therefore excluded (`robots.py`, `add_gripper`); the forearm still collides with the scene. After the fix the GR1 holds still to 0.0 mm, like the Panda and UR5e.
-- **Base placement.** Each target's base pose comes from the calibration step (§9.1). It is then shared by every task and method. Methods MUST NOT move the base.
-- **Home configuration.** Each robot resets to one fixed joint configuration **[freeze]**, identical across tasks, starts and methods.
+- **Base placement, per scene layout.** Each target's base position comes from the calibration step (§9.1), once per scene layout, and is shared by every task of that layout and every method. Methods MUST NOT move the base. Base body positions (world frame, m; [`results/scene_calibration_20261211T064122Z`](../results/scene_calibration_20261211T064122Z/README.md)):
+
+  | Scene layout | Panda (reference) | UR5e | GR1 |
+  |---|---|---|---|
+  | LIBERO-Goal | [-0.66, 0, 0.912] | [-0.66, 0, 0.912] | [-0.555, 0.28, 0.95] |
+  | Kitchen scene 1 | [-0.66, 0, 0.912] | [-0.66, 0, 0.912] | [-0.555, 0.18, 0.95] |
+  | Kitchen scene 2 | [-0.66, 0, 0.912] | [-0.66, 0, 0.912] | [-0.555, 0.255, 0.95] |
+  | Kitchen scene 4 | [-0.66, 0, 0.912] | [-0.66, 0.1, 0.912] | [-0.555, 0.255, 0.95] |
+  | Kitchen scene 5 | [-0.66, 0, 0.912] | [-0.66, 0, 0.912] | [-0.555, 0.105, 0.95] |
+  | Study scene 2 | [-0.75, 0, 0.912] | [-0.9, 0, 0.912] | [-0.795, 0.105, 0.95] |
+
+  In Study scene 2, LIBERO's own Panda pedestal overlaps the study table's base by 11 cm. Both are fixed, so this has no effect on the physics, and it is where the Panda's demos were recorded; it is left as LIBERO has it. The UR5e and GR1 placements are chosen so that no fixed part overlaps anything.
+
+  The UR5e's pedestal stands on the floor at the same height as the Panda's (decided 2026-12-11; the earlier raised base is dropped), so only its forward/back/sideways position was searched.
+- **Home configuration, per scene layout.** Each robot resets to one fixed joint configuration per layout, identical across that layout's tasks, starts and methods. It puts the hand exactly where the Panda's hand is at its LIBERO home, in the same orientation (found by IK, §9.1). For the GR1 the elbow placement was then chosen to make its arm respond more like the Panda's (§6). Stored in `configs/benchmark/robots/<robot>.json` under `scenes`.
+- **Checked** in every task ([`results/robot_checks_20261211T065310Z`](../results/robot_checks_20261211T065310Z/README.md), `scripts/check_robots.py`): the start hand pose matches the Panda's within 1.8 mm and 1.7°; holding still moves the hand less than 0.01 mm in 3 s; the gripper reads 0.95–0.97 open and 0.02–0.04 closed on every robot; no arm part touches the scene at home.
 - Native joint limits, torque limits and collision geometry are kept. Methods MUST NOT edit robot or scene models.
 
 ## 5. Observation interface
@@ -82,7 +101,7 @@ Every `step` and `reset` returns the same dictionary on every robot:
 | Key | Shape / type | Contents |
 |---|---|---|
 | `agentview_rgb` | `uint8 [256, 256, 3]` | fixed world-frame external camera (LIBERO `agentview`), same pose for all robots |
-| `wrist_rgb` | `uint8 [256, 256, 3]` | gripper-mounted camera (`robot0_eye_in_hand`), placed on every robot at the Panda's pose relative to the TCP: 9.7 cm behind it, 5 cm to the side, looking along the fingers **[freeze]** |
+| `wrist_rgb` | `uint8 [256, 256, 3]` | gripper-mounted camera (`robot0_eye_in_hand`), placed on every robot at the Panda's pose relative to the TCP: 9.7 cm behind it, 5 cm to the side, looking along the fingers |
 | `eef_pos` | `float64 [3]` | TCP position (grip site), world frame, metres; equals robosuite's `robot0_eef_pos` on the Panda |
 | `eef_quat` | `float64 [4]` | TCP orientation, world frame, `(x, y, z, w)`, in the Panda's convention: equals robosuite's `robot0_eef_quat` on the Panda (so it matches the demos); on the Robotiq robots the grip frame's 180° turn about the approach axis is undone |
 | `gripper_qpos` | `float64 [2]` | finger opening, normalized to [0, 1] (0 = closed on nothing, 1 = fully open) on every gripper. Robotiq: both slots hold the mean of its two driver joints, scaled so 0.53 rad (where the fingers meet when closing on nothing, measured) is 0 |
@@ -95,7 +114,7 @@ Every `step` and `reset` returns the same dictionary on every robot:
 - Image orientation and channel order MUST be identical for all robots. LIBERO's flipped-image convention is undone in the environment, so every consumer sees upright images.
 - **Privileged state is not part of the observation.** Object poses, contacts and other simulator state are available only through the privileged channel (§7.3) during adaptation, never during evaluation.
 
-**Implemented** (`standard_bench/interface.py`, `BenchEnv`). Checked on all three robots at a bank start: identical keys, shapes and types; images upright; the start pose agrees with the Panda's to 0.0 mm / 0.3° (UR5e) and 1.2 mm / 0.2° (GR1); `gripper_qpos` reads 0.95–0.97 at the start and 0.03–0.05 after closing; holding still moves the hand 0.0 mm in 3 s on every robot.
+**Implemented** (`standard_bench/interface.py`, `BenchEnv`). Checked on all three robots at a bank start: identical keys, shapes and types; images upright; the start pose agrees with the Panda's within 1.8 mm / 1.7° in every task (§4); `gripper_qpos` reads 0.95–0.97 at the start and 0.03–0.05 after closing; holding still moves the hand 0.0 mm in 3 s on every robot.
 
 ## 6. Action interface
 
@@ -117,7 +136,13 @@ Every `step` and `reset` returns the same dictionary on every robot:
   - *UR5e.* Its worst test moves from 35% to 21% off the Panda; it is the z-rotation that differs most.
   - *GR1.* Its worst test only moves from 58% to 45% off, and the best setting makes it follow real demo motions worse (path off the Panda's by 63 mm on average instead of 53 mm).
   - *Cause.* During the "back" and "up" moves the GR1's wrist reaches its joint limits. Its home posture sits close to the wrist limits, so the problem is the posture, not the gains. No gain change is proposed (`controller` entries in the robot settings files stay empty).
-- **Next: GR1 home posture.** The GR1 arm has 7 joints, so the same hand pose can be held with the elbow in different places. A home posture away from the wrist limits is to be found and re-measured against the Panda. This is part of calibration (§9.1).
+- **GR1 home posture** ([`results/gr1_posture_20261211T065111Z`](../results/gr1_posture_20261211T065111Z/README.md), `scripts/choose_gr1_posture.py`).
+  - *Why.* The GR1 arm has 7 joints, so the same hand pose can be held with the elbow in different places, and some places keep the wrist further from its limits.
+  - *Candidates.* Per scene layout, IK to the home hand pose from the default angles and from 60 random starting angles; the 5 postures furthest from the joint limits are tested next to the default.
+  - *Tests.* The 14 test moves (as in the gain tuning) compared with the Panda's in the same layout, the reference teacher (§9.3) on 4 demos per task, joint-limit hits, hold-still drift and arm-scene contact.
+  - *Rule ("adopt if clearly better", agreed 2026-12-11).* A candidate replaces the default only if it is closer to the Panda on both the worst and the mean test move, reaches a joint limit in no more test moves than the default, does not drift or touch the scene, and the teacher does at least as well. ("No joint-limit hit at all" was the first wording, but the default posture itself hits limits in every layout, so it could not be met.)
+  - *Result.* A new posture is adopted in 3 of 6 layouts. Worst test move off the Panda: 58% → 41% (LIBERO-Goal; teacher 1/12 → 10/12), 78% → 46% (Kitchen scene 2), 74% → 29% (Study scene 2). Kitchen scenes 1, 4 and 5 keep the default. Reach is unchanged (it is measured by IK, not from home).
+  - *What remains.* The GR1 still responds less like the Panda than the UR5e does (worst test move 29–78% off). This is the embodiment gap the benchmark measures; it is not tuned away further.
 - **Secondary interface (MAY be offered to methods that need it):** absolute joint-position targets via `JOINT_POSITION` control at 20 Hz. Results using it are labelled `interface=joint` and are reported separately from the primary table.
 - Actions outside the range are clipped by the environment, and the clipping is counted in the episode log.
 - A policy MAY return an action chunk; the evaluator executes it one action per control step. How many actions to execute before re-querying is the method's choice, recorded in its submission.
@@ -128,13 +153,14 @@ Every `step` and `reset` returns the same dictionary on every robot:
 
 | Set | Contents | Source |
 |---|---|---|
-| **Task demos** | 50 successful Panda demonstrations per LIBERO-Goal task (500 demos, 63,728 steps, 6.37 GB) | `yifengzhu-hf/LIBERO-datasets` @ `f13aa24a3da8c43c7225569f28c562979fa0e35a`, `libero_goal/*_demo.hdf5` |
+| **Task demos** | 50 successful Panda demonstrations per benchmark task (§3; 500 demos) | `yifengzhu-hf/LIBERO-datasets` @ `f13aa24a3da8c43c7225569f28c562979fa0e35a`: `libero_goal/<stem>_demo.hdf5` and `libero_90/<stem>_demo.hdf5` |
 
-- **Location:** `/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8/libero_goal/`, linked from the repo as `data/source`. Files are read-only for everyone; folders are readable by every account.
+- **Location:** `/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8/<suite>/`, linked from the repo as `data/source`. All 130 LIBERO tasks are downloaded and verified there; only the 10 benchmark tasks' files are released data (their hashes are in the manifest, §12). Files are read-only for everyone; folders are readable by every account.
 - **Fetch and verify:** `scripts/fetch_libero_goal.py` downloads the files and checks each size and SHA-256 against the values Hugging Face lists. `checksums.sha256` sits next to the data (`sha256sum -c checksums.sha256`).
 - **Manifest:** [`configs/benchmark/datasets/libero_goal_f13aa24a3da8.json`](../configs/benchmark/datasets/libero_goal_f13aa24a3da8.json), written by `scripts/audit_libero_goal.py`. It holds each file's size and SHA-256, demo count, episode lengths, action ranges, instruction and the stored controller and environment settings.
-- **Audit results:** all 10 files have 50 demos, all ending in success, with every field the benchmark reads. Images are 128×128 in the OpenGL (upside-down) convention. One demo is longer than the 300-step horizon (§10): `put_the_wine_bottle_on_the_rack` `demo_0`, 347 steps. The next longest is 299 steps.
-- **No prior corpus in v1.** LIBERO-90 (90 other tasks, 66.7 GB, same repository and revision) is not part of v1. If a later version adds it, it is released to every method and the benchmark version changes.
+- **Audit results (LIBERO-Goal files):** all 10 files have 50 demos, all ending in success, with every field the benchmark reads. Images are 128×128 in the OpenGL (upside-down) convention.
+- **Demo lengths of the benchmark tasks** (from the replay check, §9.3): medians 74–196 steps; the longest demo of any task is 252 steps (T9, open the drawer and put the bowl in it). Every demo of every task fits in the 300-step horizon (§10), so no task needs a longer one.
+- **No prior corpus in v1.** The other 120 LIBERO tasks are on disk (they were needed for the task survey) but are not released data in v1. If a later version adds them, they are released to every method and the benchmark version changes.
 - **Re-rendered views.** LIBERO HDF5 images are 128×128. The benchmark ships a tool that replays each demo's recorded simulator states in the pinned build and re-renders both cameras at 256×256, matching §5. The re-rendered set is released with its own hashes. Methods MAY use either resolution.
 - **Nothing else.** No target-robot demonstrations, no human video, and no other datasets are part of v1. A method that uses outside data (other than a pretrained model's original pretraining data, §7.4) is reported in a separate track and MUST declare it.
 - **Human video is out of scope for v1.** If a v2 adds it, it will be released to every method, not to one baseline.
@@ -142,12 +168,12 @@ Every `step` and `reset` returns the same dictionary on every robot:
 ### 7.2 Target rollouts
 
 - The only way to obtain data from a target robot is an **adaptation rollout**: an episode on that robot started from the **adaptation bank** (§8) through the benchmark's counted entry point.
-- **Budgets:** K ∈ {0, 1, 2, 4, 8, 16} adaptation rollouts per cell. K counts started episodes; an episode counts once it executes its first `env.step`, even if it fails or crashes.
+- **Budgets:** K ∈ {0, 10, 20, …, 100} adaptation rollouts per cell (decided 2026-12-11, matching the sweep in Doyoung's current `docs/BENCHMARK.md`; the earlier draft had {0, 1, 2, 4, 8, 16}). `evaluate.K_VALUES`. K counts started episodes; an episode counts once it executes its first `env.step`, even if it fails or crashes.
 - Rollouts on the source robot (Panda) in simulation are also counted and reported, separately from K.
 - Zero-interaction computation (IK, rendering of recorded states, replay without stepping physics, offline relabeling) is free and uncounted, but MUST NOT step physics on a target robot.
 - Failed target rollouts MAY be used as data in any way the method chooses. Whether they are used as imitation targets is recorded in the submission.
 
-**Implemented** (`standard_bench/adapt.py`, `scripts/adapt.py`). An adaptation run is a folder for one method on one cell at one K. Its `ledger.json` fixes the task, robot, K, method and access level when the folder is first used, and any later call with different values is refused. Each call runs one episode from the chosen adaptation start and saves it to `episodes/<n>.npz`: per-step §5 observations, actions and success, plus object poses, contact count and controller tracking error when the submission declares `privileged`. The episode is written to the ledger *before* it starts, so a crash still counts. Call K+1 is refused. Panda runs take no K and are only counted. Tested: K = 2 refused the third call; a policy crashing at step 5 used up K = 1; changing K on an existing folder was refused.
+**Implemented** (`standard_bench/adapt.py`, `scripts/adapt.py`). An adaptation run is a folder for one method on one cell at one K. Its `ledger.json` fixes the task, robot, K, method and access level when the folder is first used, and any later call with different values is refused. Each call runs one episode from the chosen adaptation start and saves it to `episodes/<n>.npz`: per-step §5 observations, actions and success, plus object poses, contact count and controller tracking error when the submission declares `privileged`. The episode is written to the ledger *before* it starts, so a crash still counts. Call K+1 is refused. Panda runs take no K and are only counted. Tested: K = 2 refused the third call; a policy crashing at step 5 used up K = 1; changing K on an existing folder was refused; with the final budgets, K = 100 refused the 101st call (§10).
 
 ### 7.3 Information access levels
 
@@ -172,8 +198,8 @@ Each cell has two disjoint banks of initial states:
 
 | Bank | Size | Origin | Use |
 |---|---|---|---|
-| **Evaluation** | 50 per task | the official LIBERO-Goal `*.pruned_init` states (object and fixture part) | final scoring only |
-| **Adaptation** | 16 per task | native BDDL placement sampler, fixed seed **[freeze]** | counted adaptation rollouts |
+| **Evaluation** | 50 per task | the official LIBERO `*.pruned_init` states of the task (object and fixture part) | final scoring only |
+| **Adaptation** | 100 per task (one per practice try at the largest budget) | native BDDL placement sampler, seeds 2000–2099 | counted adaptation rollouts |
 
 - A start is applied as (`banks.apply_start`): `env.reset()` (robot at its home configuration, §4), then the stored object and fixture layout, then **10 control steps (0.5 s) holding still** so objects come to rest. LIBERO starts objects a few cm above their support and they drop when physics runs; common LIBERO evaluation scripts wait the same 10 steps. These steps are part of the start, not of the episode. Measured: objects move 0.0 mm in the following second. The Panda-specific robot state stored in the LIBERO init files is discarded.
 - Using the official LIBERO starts for evaluation makes the setup comparable to standard LIBERO evaluation.
@@ -183,16 +209,17 @@ Each cell has two disjoint banks of initial states:
 - The official LIBERO init files contain states only, not fixture placement. For the evaluation bank, start *i* gets the fixture placement of `np.random.seed(1000 + i); env.reset()` and then the official state, which is LIBERO's own evaluation procedure (reset, then set the state) made repeatable. Adaptation start *j* uses `np.random.seed(2000 + j); env.reset()`.
 - There is **no development bank**. Checkpoints are chosen by a rule declared before evaluation (e.g. "last after the declared update schedule"), never by evaluation results.
 
-**Built** (bank version v1, `scripts/build_start_banks.py`, results in [`results/start_banks_20261211T033052Z`](../results/start_banks_20261211T033052Z/README.md)): for the 10 LIBERO-Goal tasks, 50 evaluation + 16 adaptation starts each. Every start is valid for all three robots (Panda, UR5e, GR1): no robot part inside the scene, no fixed part inside the table, objects still after settling, and applying a start twice gives an identical simulator state. No adaptation seed had to be skipped. The closest any start comes to a released demo's first frame is 5–9 mm per task (largest object offset). Bank files: `/mnt/data-hdd/cross_robot_real2sim_data/banks/v1/<task>.json.gz` (read-only, 208 KB total); their SHA-256 values, seeds and per-robot exclusions are in `configs/benchmark/banks/v1.json`, and `banks.load_bank` refuses a file that does not match. Rebuilding gives byte-identical files. If the task list changes (§15), the builder is rerun with `--tasks`.
+**Built** (bank version v2, `scripts/build_start_banks.py`, results in [`results/start_banks_20261211T071110Z`](../results/start_banks_20261211T071110Z/README.md)): for the 10 benchmark tasks, 50 evaluation + 100 adaptation starts each, checked with each robot at its final placement and home. **Every start is valid for all three robots** (no exclusions): no robot part inside the scene, no fixed part of the UR5e or GR1 inside the table, objects still after settling, and applying a start twice gives an identical simulator state. The Panda is exempt from the fixed-part check (it stands where LIBERO put it, §4). The closest any evaluation start comes to a released demo's first frame is 2–11 mm per task (largest object offset). Bank files: `/mnt/data-hdd/cross_robot_real2sim_data/banks/v2/<task>.json.gz` (`/` in a task name becomes `__`; read-only, 336 KB total); SHA-256 values, seeds and exclusions are in `configs/benchmark/banks/v2.json`, and `banks.load_bank` refuses a file that does not match. Bank v1 (the 10 LIBERO-Goal tasks, 16 adaptation starts, `configs/benchmark/banks/v1.json`, [`results/start_banks_20261211T033052Z`](../results/start_banks_20261211T033052Z/README.md)) is kept unchanged for history and is not used.
 
 ## 9. Environment acceptance tests
 
 These run once when the environment is frozen. Every result goes into the manifest. A failure blocks the release.
 
 ### 9.1 Calibration (per target robot)
-- Choose the base pose and OSC gains so that the TCP can reach the reachable workspace of every task: at least the start pose and every demo frame's TCP pose for G1–G10 within 15 mm / 0.15 rad by IK, with joint limits respected and no static collision.
+- Choose the base pose (per scene layout) and OSC gains so that the TCP can reach the reachable workspace of every task: every 10th demo frame's TCP pose of every task within 15 mm / 0.15 rad by IK, with joint limits respected and no static collision.
 - Calibration MAY use the released demos and IK only, and MUST NOT step physics on any evaluation start.
-- Output: base pose, home joint configuration, OSC gains, camera offsets. These are frozen.
+- Output: base pose and home joint configuration per scene layout, OSC gains, camera offsets. These are frozen.
+- **Done** (`scripts/calibrate_scenes.py`, [`results/scene_calibration_20261211T064122Z`](../results/scene_calibration_20261211T064122Z/README.md)). Per robot and layout: a 9×9 grid (UR5e, ±20 cm around the Panda's base) or 5×5 grid (GR1, ±10 cm around the survey's spot) of floor positions, then a 1 cm fine grid; every candidate must pass the body check (no fixed robot part inside the table or fixtures); best = highest worst-task reach, then mean. Home angles: IK to the Panda's home hand pose in that layout, in the exact orientation the interface reports (a two-finger gripper turned 180° grasps the same way, and IK may land on that twin; the first run did so for the UR5e in 5 layouts and was redone). Results in §4 and §9.3. Gains stay at the Panda's (§6).
 
 ### 9.2 Determinism and integrity
 - Same build + same start + same action sequence ⇒ identical physics state trajectory (bitwise on CPU).
@@ -202,15 +229,36 @@ These run once when the environment is frozen. Every result goes into the manife
 
 ### 9.3 Feasibility gate (per cell)
 1. **Source sanity.** Replaying the recorded actions of the 50 demos on Panda in the pinned build reaches native success on at least 40/50 (80%). This checks the build, not any method. Blind replay of recorded actions cannot correct small numerical differences, which grow in contact-heavy tasks, so 50/50 is not expected even from a correct build.
-   **Result** ([`results/source_replay_20261210T175105Z`](../results/source_replay_20261210T175105Z/README.md), `scripts/replay_libero_goal.py`): 471/500 overall; controller config matches the data for all 10 tasks; every replay is bitwise repeatable (also across two separate runs). **All 10 tasks pass:** eight at 47–50/50, G2 open the top drawer and put the bowl inside at 42/50, G3 push the plate at 40/50. Rerunning G2 and G3 on MuJoCo 2.3.7 gave 41/50 and 43/50 with different demos failing, so their lower rates come from replay sensitivity in contact-heavy tasks, not from the build.
+   **Result** ([`results/source_replay_20261211T064122Z`](../results/source_replay_20261211T064122Z/README.md), `scripts/replay_libero_goal.py`): 477/500 overall; controller config matches the data for all 10 tasks; every replay is bitwise repeatable. **All 10 tasks pass:** T1–T8 at 47–50/50, T10 (book) at 44/50, T9 (open the drawer and put the bowl in it) at 41/50. (The earlier LIBERO-Goal run, [`results/source_replay_20261210T175105Z`](../results/source_replay_20261210T175105Z/README.md), gave 471/500.)
 2. **Reachability.** At least 90% of demo-frame TCP poses (§9.1 criteria) are reachable by the target robot.
-3. **Achievability.** A reference teacher — offline IK retargeting of Panda demo TCP poses, executed with the primary OSC interface — succeeds on at least 1 of the 16 adaptation starts.
+   **Result** ([`results/scene_calibration_20261211T064122Z`](../results/scene_calibration_20261211T064122Z/README.md)): **all 20 target cells pass.** UR5e 98–100% on every task; GR1 93–100% (lowest: T10 book 93%, T3 stove knob 96%). Panda control 98–100%.
+3. **Achievability.** A reference teacher, following the Panda demo with the primary 7-D interface, completes the task (held success) at least once in 10 demos.
+   - *Teacher* (`scripts/check_achievability.py`). The demo's object and fixture layout is put into the robot's env, and the robot starts at its own home. Each step the teacher sends the demo's own command for that step (the same command means the same hand motion on every robot, §6) plus a correction toward the demo's hand pose at that step. It stops at the 300-step limit.
+   - *Uses demo scenes, not adaptation starts.* The teacher needs the demo's object layout to follow the demo's hand path, so it runs in the 10 first demo scenes of each task, which are released data. (The draft said "adaptation starts".) Evaluation starts are never touched.
+   - *Earlier teacher versions.* Chasing the demo's hand pose alone (no demo command) trailed the demo by 3–6 cm and failed "open the drawer" even on the Panda; waiting at each demo point ran out of time. Both were dropped (kept in [`results/achievability_20261211T063830Z`](../results/achievability_20261211T063830Z/README.md) only for the swap below).
+   - **Result** ([`results/achievability_20261211T070932Z`](../results/achievability_20261211T070932Z/README.md)): **all 30 cells pass** (held successes out of 10):
 
-A cell that fails any check is excluded from the benchmark and listed with the reason. These checks use only adaptation starts and released data, so they do not touch the evaluation bank.
+     | Task | Panda | UR5e | GR1 |
+     |---|---|---|---|
+     | T1 bowl on the stove | 10 | 10 | 10 |
+     | T2 cream cheese in the bowl | 9 | 9 | 4 |
+     | T3 turn on the stove | 10 | 10 | 10 |
+     | T4 stack the bowls | 8 | 9 | 1 |
+     | T5 bowl on the plate | 9 | 8 | 4 |
+     | T6 open the drawer | 10 | 4 | 6 |
+     | T7 close the drawer | 10 | 10 | 9 |
+     | T8 bowl in the bottom drawer | 10 | 8 | 7 |
+     | T9 open the drawer, bowl in it | 10 | 2 | 2 |
+     | T10 book in the caddy | 9 | 7 | 7 |
+
+   - *Swap.* "Close the microwave" was in the first list and failed here on the GR1 (0/10); it was swapped by the §3 rule.
+   - The teacher's success rate is not a target for methods: it only shows each task can be done on each robot through the benchmark interface. Low teacher numbers (GR1 T4, UR5e/GR1 T9) mark the hardest cells.
+
+A cell that fails any check is excluded from the benchmark and listed with the reason. These checks use only released data, so they do not touch the evaluation bank. **No cell was excluded:** the cell list is all 10 tasks × {Panda, UR5e, GR1}.
 
 ## 10. Evaluation protocol
 
-- **Episode:** horizon 300 control steps (15 s) for every LIBERO-Goal task. This matches the LIBERO-Goal horizon used in LeRobot's LIBERO evaluation. 499 of the 500 human demos finish within it (§7.1).
+- **Episode:** horizon 300 control steps (15 s) for every task. This matches the LIBERO-Goal horizon used in LeRobot's LIBERO evaluation. Every one of the 500 released demos finishes within it (longest 252 steps, §7.1). The rule was: 300, or the smallest multiple of 50 covering 98% of a task's demos if longer; no task needed more.
 - **Primary metric:** *held success* — the native BDDL goal predicate is true for 20 consecutive control steps (1 s) before the horizon ends.
 - **Secondary metrics:** LIBERO-standard success (predicate true at any step), final-step success, episode length to success, arm-environment collision steps, joint-limit violations, action clipping count.
 - **Per cell:** 50 evaluation starts × 3 training seeds, at each budget K. Report success rate and a 95% Wilson interval per seed, plus the mean across seeds.
@@ -225,11 +273,14 @@ A cell that fails any check is excluded from the benchmark and listed with the r
 - `summary.json`: rates and the Wilson interval;
 - optional GIFs.
 
-The inference seed is `1_000_000 × training seed + start index`. Bank files are checked against their hashes before running. The full manifest check (§12) is not built yet, so results are marked `sealed: false`.
+The inference seed is `1_000_000 × training seed + start index`. Before running, the evaluator checks the benchmark manifest (§12) and that (task, robot) is a benchmark cell; on any difference it refuses to run. `--allow-unsealed` lets a development run go on anyway, and its results are marked `sealed: false`; only `sealed: true` results count. `run.json` records the manifest's hash.
 
 Checked:
 - Replaying 50 Panda demos (5 per task) through `BenchEnv` scores 47/50 at any step, the same 94% as the replay check (§9.3), and 44/50 held: three demos reach the goal only briefly.
 - A hold-still policy scores 0% on all three robots, and rerunning gives identical episode logs.
+- With the final setup (2026-12-11), on one new task per robot (Panda T9, UR5e T10, GR1 T4; 5 starts each): every run is `sealed: true`; a rerun of the GR1 run gives identical episode logs.
+- Adding one byte to a robot settings file makes the evaluator refuse ("robot_settings: … ur5e.json changed"); with `--allow-unsealed` the run goes on and is marked `sealed: false`; after restoring the file the check passes again. A task outside the cell list (e.g. the old `put_the_bowl_on_the_plate`) is refused.
+- Practice budget K = 100: 100 counted episodes (each crashing on purpose at the first step) used it up, and the 101st was refused.
 
 ## 11. Method interface
 
@@ -268,62 +319,63 @@ actions_executed_per_query: <int>
 
 ## 12. Benchmark manifest and versioning
 
-The released benchmark is one versioned manifest (`benchmark_manifest.json`) containing:
-- shared environment name (`bench-v1`) and `requirements-bench.lock` hash;
-- hashes of every robot model, scene, BDDL file, controller config, camera config;
-- dataset file hashes (§7.1), including re-rendered views;
-- calibration outputs (§9.1);
-- bank hashes and per-robot excluded starts (§8);
-- acceptance and feasibility-gate results, and the final cell list (§9).
+The released benchmark is one versioned manifest, [`configs/benchmark/benchmark_manifest.json`](../configs/benchmark/benchmark_manifest.json), written by `scripts/build_manifest.py` (`standard_bench/manifest.py`). It holds:
+- versions: robosuite, MuJoCo, dataset and asset revisions, bank version;
+- SHA-256 of `requirements-bench.lock` (the shared environment's exact package set);
+- SHA-256 of the benchmark code (`standard_bench/*.py`);
+- SHA-256 of the robot models (the GR1 source model; robosuite's UR5e, Panda, Robotiq85 and Panda-gripper files) and of the robot settings files (placements, home angles, `configs/benchmark/robots/*.json`);
+- SHA-256 of the 10 task (BDDL) files and of each task's demo file (from the dataset's `checksums.sha256`, itself hashed);
+- SHA-256 of the bank manifest and every bank file (§8; per-robot exclusions are inside the bank manifest);
+- the setup-gate results (§9): source replay, robot placement, GR1 posture, robot checks, start banks, achievability (folder and hash of each `summary.json`);
+- the cell list (§9.3).
 
-Any change to anything in the manifest creates a new version. Results are only comparable within one version; every results file records the version it used.
+`evaluate()` recomputes all of it before every run (about 1 s) and refuses on any difference. Any change to anything in the manifest creates a new version: rerun the gates, then `scripts/build_manifest.py`. Results are only comparable within one version; every results file records the manifest hash it used. `scripts/build_manifest.py --verify` prints the check.
 
-## 13. Gaps in the current harness
+## 13. The earlier harness (not used)
 
-The current fixed-GR1 harness already implements interaction accounting, sealed banks, hash checks and Wilson intervals. To meet this spec it needs:
+The earlier fixed-GR1 harness (`src/cross_robot_real2sim/benchmark/`) is not part of this benchmark: `src/cross_robot_real2sim/standard_bench/` implements this spec from scratch. The earlier harness differed from this spec as follows (kept for reference, for anyone comparing old results):
 
 | Gap | Where |
 |---|---|
-| Task is hard-coded to G3 | `src/cross_robot_real2sim/benchmark/gr1.py:115` |
+| Task is hard-coded to one LIBERO-Goal task (push the plate) | `src/cross_robot_real2sim/benchmark/gr1.py:115` |
 | Only GR1 can be built; UR5e needs an equivalent builder, and both need calibration | `gr1.py:110`, earlier UR5e code under `scripts/` |
 | Rollout, banks and metrics refer to the plate and stove site directly | `src/cross_robot_real2sim/benchmark/environment.py:56-181` |
 | Evaluation bank is sampled, not the official LIBERO init states | `environment.py:56-93` |
 | Method registry and policy (SmolVLA) are coupled to the protocol | `src/cross_robot_real2sim/benchmark/core.py`, `learning.py`, `experiment.py` |
 | Horizon 220 and image/proprio conventions differ from §5 and §10 | `configs/benchmark/*.json`, `scripts/vla_pilot_learning.py` |
-| Benchmark code reads the G3 demo file from a hard-coded path; it should read the 10 files under `data/source` (fetched and verified by `scripts/fetch_libero_goal.py`) | `scripts/vla_pilot_common.py`, `src/cross_robot_real2sim/benchmark/data.py` |
+| Benchmark code reads that task's demo file from a hard-coded path | `scripts/vla_pilot_common.py`, `src/cross_robot_real2sim/benchmark/data.py` |
 | Old harness loads simulator packages from a robosuite 1.4.0 overlay in `runs/vla_readiness_20261113`, not from the shared environment | `scripts/vla_pilot_common.py`, `src/cross_robot_real2sim/benchmark/gr1.py` |
 | Old harness restores states without the recorded scene model, so fixture placement is random | `src/cross_robot_real2sim/benchmark/environment.py` |
 
-## 14. Decisions made in this draft
+## 14. Decisions
 
 | Decision | Chosen | Main reason | Alternative considered |
 |---|---|---|---|
-| Task suite | LIBERO-Goal, all 10 tasks, gated per cell | one scene, one calibration per robot; existing data and assets | LIBERO-10 (longer tasks, more scenes) |
+| Task suite (2026-12-11) | 10 LIBERO tasks, one per skill, highest GR1 reach (§3), gated per cell | the GR1 reaches only 4 of the 10 LIBERO-Goal tasks; one task per skill keeps the set varied | LIBERO-Goal (GR1 on 4 tasks); the 10 highest-reach tasks (three are the same stove knob) |
+| Task swap (2026-12-11) | "close the microwave" → "open the top drawer and put the bowl in it" | GR1 failed achievability (§9.3); no other door task fits the horizon and passes | keep it and report the GR1 cell as excluded |
+| UR5e base (2026-12-11) | pedestal on the floor, same height as the Panda's | physically plausible, no floating pedestal in images; reach still 98–100% | raised base 10 cm |
+| Robot placement | per scene layout (6 layouts) | the tasks come from 6 layouts with different tables and fixtures | one placement for all (impossible across layouts) |
+| GR1 home posture (2026-12-11) | adopt a new elbow placement only if clearly better (rule in §6) | 3 of 6 layouts improved | keep the IK default everywhere |
+| Achievability teacher | demo command plus correction toward the demo hand path, in demo scenes | the only version that completes every task on the Panda (control) | chase the demo hand pose only; wait at each demo point |
+| Panda fixed-part check | exempt | the Panda stands where LIBERO put it and where its demos were recorded | exclude the Panda from the study task |
 | Targets | UR5e, GR1-fixed | the target robots used in the earlier experiments in this repo | adding Kinova3, IIWA, Sawyer or Jaco |
 | Gripper | Robotiq85 on all targets | isolates arm differences between targets | robosuite default grippers |
 | Action space | Cartesian OSC deltas (primary), joint (secondary) | matches the source demos; robot-agnostic | joint-only |
 | Evaluation starts | official LIBERO init states | comparability with standard LIBERO numbers | sampled bank (current harness) |
 | Horizon / success | 300 steps; predicate held 20 steps; LIBERO-standard also reported | LIBERO-Goal convention plus robustness to transient success | 220 steps (current harness) |
-| Prior corpus | none in v1; retrieval methods search the 500 LIBERO-Goal demos | smaller download, one scene, simpler dataset definition | LIBERO-90 for every method |
+| Prior corpus | none in v1; retrieval methods search the 500 released demos of the 10 tasks | simpler dataset definition, same data for every method | all of LIBERO-90 for every method |
 | Human video | out of scope for v1 | no pinned human data for these tasks exists | add for all methods in v2 |
 | Privileged access | allowed during adaptation if declared | our method needs it; transparency instead of a ban | ban it |
 | Seeds | 3 training seeds × 50 starts | needed for intervals that can separate methods | 1 seed (current full config) |
+| Budgets (2026-12-11) | K ∈ {0, 10, …, 100}; 100 adaptation starts per task | matches Doyoung's current sweep | {0, 1, 2, 4, 8, 16} (draft) |
 | Simulator build | robosuite 1.4.0, MuJoCo 3.3.7, shared read-only environment, no container | LIBERO requires robosuite 1.4.0; no Docker access on the shared account | robosuite 1.5.2 (incompatible with LIBERO); container |
-| Source replay pass mark | 40/50 per task | blind replay drifts in contact-heavy tasks; keeps G2 and G3 (G3 is the task the earlier method was built on) | 45/50, which would drop G2 and G3 |
+| Source replay pass mark | 40/50 per task | blind replay drifts in contact-heavy tasks (T9 replays 41/50) | 45/50 |
 
-## 15. Open decisions
+## 15. Background and open items
 
-These need a decision before the target robots (§4) and the cell list (§3) can be frozen. Results referred to below come from the robot calibration run `results/robot_calibration_20261210T184619Z/` (§9.1 method: each robot's base position searched on a grid, no fixed robot part allowed inside the table or kitchen fixtures, reach scored against the Panda's grip poses from all 500 demos, pass = at least 90% per task).
+### 15.1 How the tasks were chosen (GR1 reach)
+This section is the record behind §3. Results below come from the first robot calibration run on LIBERO-Goal (`results/robot_calibration_20261210T184619Z/`) and from the survey of all LIBERO tasks.
 
-### 15.1 UR5e base height
-The chosen UR5e base is 10 cm higher than the Panda's, which leaves its pedestal 5 cm above the floor. With that base it reaches 99–100% on all 10 tasks.
-
-| Option | Effect |
-|---|---|
-| Keep the pedestal on the floor (fix the height, search only forward/back/sideways), as decided for the GR1 | Physically plausible; reach must be re-measured |
-| Keep the raised base | Current result (all tasks pass); the pedestal floats in camera images |
-
-### 15.2 GR1 tasks below 90% reach
 With its feet on the floor (pelvis 0.95 m above the floor, as in Doyoung's setup) and no body part inside the table, the best GR1 position is `[-0.555, 0.28, 0.95]` m, and the GR1 passes 4 of 10 tasks:
 
 | Task | GR1 reach |
@@ -385,7 +437,7 @@ Untested alternatives: a smaller lean (between 1/10 and 4/10 expected), or sligh
 
 *A. The 10 tasks with the highest GR1 reach* (99–100%). Three of them are the same stove-knob skill (turn on/off the stove in Kitchen scenes 3, 8 and 9), spread over 7 scene layouts. Not recommended: reach alone picks the easiest poses, not a varied benchmark.
 
-*B. The highest-reach task for each of 10 different skills* (proposed):
+*B. The highest-reach task for each of 10 different skills* (chosen 2026-12-11; task 9 was later swapped, §3):
 
 | # | Task | Scene | GR1 reach |
 |---|---|---|---|
@@ -405,23 +457,9 @@ Untested alternatives: a smaller lean (between 1/10 and 4/10 expected), or sligh
   - for a two-step task: "turn on the stove and put the frying pan on it" (Kitchen scene 3, 96%) or "open the top drawer and put the bowl in it" (Kitchen scene 1, 98%);
   - to save a placement: a Kitchen scene 10 drawer task instead of the Study scene 2 book.
 
-**The decision:**
+Option B was chosen over keeping LIBERO-Goal (GR1 on 4 tasks) and over using only the 4 LIBERO-Goal tasks the GR1 passes, for both robots.
 
-| Option | GR1 tasks | UR5e tasks | Main aggregate (§3) | Robot placements | Notes |
-|---|---|---|---|---|---|
-| B: 10 mixed tasks (above) | 10 | 10 (to check) | 10 tasks | 6 | Varied; "10 tasks selected from LIBERO by GR1 reach", so the selection rule is stated in the paper |
-| Keep LIBERO-Goal, GR1 on its 4 passing tasks | 4 | 10 | 4 tasks | 1 | Standard, well-known task set; GR1 results on only 4 tasks |
-| Use only the 4 LIBERO-Goal tasks the GR1 passes, for both robots | 4 | 4 | 4 tasks | 1 | Simplest; small benchmark, wide error bars on the aggregate |
-
-**Before any set is final:**
-- the UR5e reach check on the chosen tasks (only the GR1 was surveyed);
-- UR5e and GR1 placement for each new scene layout (the survey already gives the GR1's);
-- demo lengths of the new tasks against the 300-step horizon (§10);
-- start-state banks rebuilt for the chosen tasks (`scripts/build_start_banks.py --tasks ...`, about 5 minutes).
-
-The GR1 posture work (§6) may shift GR1 reach slightly.
-
-### 15.3 Storage for the full project bundle
+### 15.2 Open: storage for the full project bundle
 The full project bundle (datasets, model weights, simulator assets) is to be placed on lab shared storage for use from another server. Pending:
 - which storage: this machine's `/mnt/data-hdd` or storage on the new server;
 - where the bundle files are now, and which are only available from their current owner (the rest can be re-downloaded from their public sources);

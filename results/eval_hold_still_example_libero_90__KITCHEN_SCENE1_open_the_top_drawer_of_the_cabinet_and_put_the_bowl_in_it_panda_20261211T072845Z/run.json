@@ -1,0 +1,40 @@
+{
+  "task": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+  "robot": "panda",
+  "budget": null,
+  "training_seed": 0,
+  "checkpoint": null,
+  "submission": {
+    "method": "hold_still_example",
+    "interface": "cartesian",
+    "access_level": "obs",
+    "pretrained_model": "none",
+    "extra_data": "none",
+    "checkpoint_rule": "last checkpoint after the declared training schedule",
+    "actions_executed_per_query": 1,
+    "entrypoint": "policy:make_policy",
+    "python": "/mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/bin/python",
+    "workdir": "/home/vlakbnn/aditya/Cross_Robot_Real2Sim/examples/benchmark_policy",
+    "path": "/home/vlakbnn/aditya/Cross_Robot_Real2Sim/examples/benchmark_policy/submission.yaml"
+  },
+  "excluded_starts": [],
+  "horizon": 300,
+  "held_success_steps": 20,
+  "started_utc": "20261211T072845Z",
+  "provenance": {
+    "commit": "3bc3e37bf70f702e2cf10cf5bcf5f4e7b3801979",
+    "uncommitted_changes": true,
+    "robosuite": "1.4.0",
+    "mujoco": "3.3.7",
+    "dataset": "f13aa24a3da8c43c7225569f28c562979fa0e35a",
+    "assets": "0b3ea86be5fe169d0fd036ae63d1070ec09e90f6",
+    "bank_version": "v2",
+    "host": "Control-Learning-Beijing"
+  },
+  "manifest": {
+    "sealed": true,
+    "version": "1",
+    "sha256": "e1b4e270e3a9f84351d2deac57352aad5051e738804787d3f03887b255b37111",
+    "differences": []
+  }
+}

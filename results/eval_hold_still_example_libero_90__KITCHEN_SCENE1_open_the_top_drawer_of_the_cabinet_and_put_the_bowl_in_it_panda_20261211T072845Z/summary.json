@@ -1,0 +1,23 @@
+{
+  "task": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+  "robot": "panda",
+  "method": "hold_still_example",
+  "budget": null,
+  "training_seed": 0,
+  "episodes": 5,
+  "held_success_rate": 0.0,
+  "held_success_ci95": [
+    0.0,
+    0.4345
+  ],
+  "success_any_rate": 0.0,
+  "success_final_rate": 0.0,
+  "mean_steps_to_success": null,
+  "collision_steps": 0,
+  "joint_limit_steps": 0,
+  "clipped_steps": 0,
+  "inference_s_mean_per_query": 0.0003,
+  "sealed": true,
+  "manifest_sha256": "e1b4e270e3a9f84351d2deac57352aad5051e738804787d3f03887b255b37111",
+  "out_dir": "/home/vlakbnn/aditya/Cross_Robot_Real2Sim/results/eval_hold_still_example_libero_90__KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it_panda_20261211T072845Z"
+}
