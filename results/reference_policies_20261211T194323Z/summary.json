@@ -1,0 +1,226 @@
+{
+  "sources": {
+    "hold_still": "/mnt/data-hdd/cross_robot_real2sim_data/submissions/hold_still_example/grid_20261211T184652Z",
+    "demo_replay": "/mnt/data-hdd/cross_robot_real2sim_data/submissions/demo_replay/grid_20261211T190055Z",
+    "task_validation": "results/achievability_20261211T070932Z",
+    "out": null
+  },
+  "policies": [
+    {
+      "policy": "Hold still",
+      "robot": "panda",
+      "tasks": 10,
+      "episodes": 500,
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0076
+      ],
+      "per_task": {
+        "put_the_bowl_on_the_stove": 0.0,
+        "put_the_cream_cheese_in_the_bowl": 0.0,
+        "turn_on_the_stove": 0.0,
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 0.0,
+        "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0.0,
+        "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 0.0,
+        "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 0.0,
+        "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 0.0,
+        "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 0.0,
+        "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 0.0
+      },
+      "benchmark_score": true
+    },
+    {
+      "policy": "Hold still",
+      "robot": "ur5e",
+      "tasks": 10,
+      "episodes": 500,
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0076
+      ],
+      "per_task": {
+        "put_the_bowl_on_the_stove": 0.0,
+        "put_the_cream_cheese_in_the_bowl": 0.0,
+        "turn_on_the_stove": 0.0,
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 0.0,
+        "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0.0,
+        "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 0.0,
+        "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 0.0,
+        "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 0.0,
+        "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 0.0,
+        "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 0.0
+      },
+      "benchmark_score": true
+    },
+    {
+      "policy": "Hold still",
+      "robot": "gr1_fixed",
+      "tasks": 10,
+      "episodes": 500,
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0076
+      ],
+      "per_task": {
+        "put_the_bowl_on_the_stove": 0.0,
+        "put_the_cream_cheese_in_the_bowl": 0.0,
+        "turn_on_the_stove": 0.0,
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 0.0,
+        "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0.0,
+        "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 0.0,
+        "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 0.0,
+        "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 0.0,
+        "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 0.0,
+        "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 0.0
+      },
+      "benchmark_score": true
+    },
+    {
+      "policy": "Demo replay",
+      "robot": "panda",
+      "tasks": 10,
+      "episodes": 500,
+      "mean": 0.626,
+      "ci95": [
+        0.5828,
+        0.6673
+      ],
+      "per_task": {
+        "put_the_bowl_on_the_stove": 0.92,
+        "put_the_cream_cheese_in_the_bowl": 0.48,
+        "turn_on_the_stove": 0.96,
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 0.48,
+        "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0.94,
+        "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 0.34,
+        "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 0.26,
+        "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 0.76,
+        "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 0.94,
+        "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 0.18
+      },
+      "benchmark_score": true
+    },
+    {
+      "policy": "Demo replay",
+      "robot": "ur5e",
+      "tasks": 10,
+      "episodes": 500,
+      "mean": 0.538,
+      "ci95": [
+        0.4942,
+        0.5812
+      ],
+      "per_task": {
+        "put_the_bowl_on_the_stove": 0.92,
+        "put_the_cream_cheese_in_the_bowl": 0.38,
+        "turn_on_the_stove": 0.96,
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 0.14,
+        "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0.56,
+        "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 0.2,
+        "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 0.32,
+        "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 0.74,
+        "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 1.0,
+        "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 0.16
+      },
+      "benchmark_score": true
+    },
+    {
+      "policy": "Demo replay",
+      "robot": "gr1_fixed",
+      "tasks": 10,
+      "episodes": 500,
+      "mean": 0.322,
+      "ci95": [
+        0.2825,
+        0.3642
+      ],
+      "per_task": {
+        "put_the_bowl_on_the_stove": 0.96,
+        "put_the_cream_cheese_in_the_bowl": 0.34,
+        "turn_on_the_stove": 0.82,
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 0.06,
+        "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0.08,
+        "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 0.0,
+        "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 0.0,
+        "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 0.0,
+        "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 0.96,
+        "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 0.0
+      },
+      "benchmark_score": true
+    },
+    {
+      "policy": "Demo replay with correction",
+      "robot": "panda",
+      "tasks": 10,
+      "episodes": 100,
+      "mean": 0.95,
+      "ci95": [
+        0.8882,
+        0.9785
+      ],
+      "per_task": {
+        "put_the_bowl_on_the_stove": 1.0,
+        "put_the_cream_cheese_in_the_bowl": 0.9,
+        "turn_on_the_stove": 1.0,
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 1.0,
+        "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 1.0,
+        "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 0.9,
+        "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 0.8,
+        "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 1.0,
+        "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 1.0,
+        "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 0.9
+      },
+      "benchmark_score": false
+    },
+    {
+      "policy": "Demo replay with correction",
+      "robot": "ur5e",
+      "tasks": 10,
+      "episodes": 100,
+      "mean": 0.77,
+      "ci95": [
+        0.6785,
+        0.8416
+      ],
+      "per_task": {
+        "put_the_bowl_on_the_stove": 1.0,
+        "put_the_cream_cheese_in_the_bowl": 0.9,
+        "turn_on_the_stove": 1.0,
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 0.2,
+        "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0.4,
+        "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 0.8,
+        "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 0.9,
+        "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 0.8,
+        "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 1.0,
+        "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 0.7
+      },
+      "benchmark_score": false
+    },
+    {
+      "policy": "Demo replay with correction",
+      "robot": "gr1_fixed",
+      "tasks": 10,
+      "episodes": 100,
+      "mean": 0.6,
+      "ci95": [
+        0.502,
+        0.6906
+      ],
+      "per_task": {
+        "put_the_bowl_on_the_stove": 1.0,
+        "put_the_cream_cheese_in_the_bowl": 0.4,
+        "turn_on_the_stove": 1.0,
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 0.2,
+        "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0.6,
+        "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 0.4,
+        "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 0.1,
+        "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 0.7,
+        "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 0.9,
+        "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 0.7
+      },
+      "benchmark_score": false
+    }
+  ]
+}

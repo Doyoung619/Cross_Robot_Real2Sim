@@ -1,0 +1,235 @@
+{
+  "manifest_version": "1",
+  "bank_version": "v2",
+  "versions": {
+    "robosuite": "1.4.0",
+    "mujoco": "3.3.7"
+  },
+  "dataset_revision": "f13aa24a3da8c43c7225569f28c562979fa0e35a",
+  "assets_revision": "0b3ea86be5fe169d0fd036ae63d1070ec09e90f6",
+  "cells": [
+    {
+      "task": "put_the_bowl_on_the_stove",
+      "robot": "panda"
+    },
+    {
+      "task": "put_the_bowl_on_the_stove",
+      "robot": "ur5e"
+    },
+    {
+      "task": "put_the_bowl_on_the_stove",
+      "robot": "gr1_fixed"
+    },
+    {
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "robot": "panda"
+    },
+    {
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "robot": "ur5e"
+    },
+    {
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "robot": "gr1_fixed"
+    },
+    {
+      "task": "turn_on_the_stove",
+      "robot": "panda"
+    },
+    {
+      "task": "turn_on_the_stove",
+      "robot": "ur5e"
+    },
+    {
+      "task": "turn_on_the_stove",
+      "robot": "gr1_fixed"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+      "robot": "panda"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+      "robot": "ur5e"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+      "robot": "gr1_fixed"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+      "robot": "panda"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+      "robot": "ur5e"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+      "robot": "gr1_fixed"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+      "robot": "panda"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+      "robot": "ur5e"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+      "robot": "gr1_fixed"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+      "robot": "panda"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+      "robot": "ur5e"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+      "robot": "gr1_fixed"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+      "robot": "panda"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+      "robot": "ur5e"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+      "robot": "gr1_fixed"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+      "robot": "panda"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+      "robot": "ur5e"
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+      "robot": "gr1_fixed"
+    },
+    {
+      "task": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+      "robot": "panda"
+    },
+    {
+      "task": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+      "robot": "ur5e"
+    },
+    {
+      "task": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+      "robot": "gr1_fixed"
+    }
+  ],
+  "files": {
+    "packages": {
+      "repo:requirements-bench.lock": "503e74935502dc61c853907eb7fa7fefa0843c3d5b66e2b878066dc38d6a8962"
+    },
+    "code": {
+      "repo:src/cross_robot_real2sim/standard_bench/__init__.py": "9c74d79595f73fcd1d61e60ea5466fc464a42e49047dee4c316473917f245e67",
+      "repo:src/cross_robot_real2sim/standard_bench/adapt.py": "a1501d9dcc7e5cfa3f2c2011f8fe0105feb6363868122bd1429e290645a360a5",
+      "repo:src/cross_robot_real2sim/standard_bench/banks.py": "c65745c6d8e8bc49bd6954899d1f31d485d9fa496792d14e0f4adbdc56436e12",
+      "repo:src/cross_robot_real2sim/standard_bench/episode.py": "e3e857c29ad815d750dd768db9f9f086620f9df24b50aebe8d827a7eed1734c1",
+      "repo:src/cross_robot_real2sim/standard_bench/evaluate.py": "47f6bf7557f9850c8dc5929832a34798ff116c2837fe8b281b3c3194d3797681",
+      "repo:src/cross_robot_real2sim/standard_bench/interface.py": "bf98c0003ccf910a7bc8225561f94511a74fdc93440a659f2a7baffd92f0a904",
+      "repo:src/cross_robot_real2sim/standard_bench/kinematics.py": "3eb6be7cbf44283730289462b3ab6c5640bdd4fdaac00c1eab68e4d9fb455fb9",
+      "repo:src/cross_robot_real2sim/standard_bench/manifest.py": "1c3401d23dcbbb21e3e8ca86f3be03f2a45788196bd63dba3b54bd4b597292b1",
+      "repo:src/cross_robot_real2sim/standard_bench/policy_io.py": "f8f49f328f0966ded1feb8f5651eb3151581285bd60b68dd0d3ec951e565114b",
+      "repo:src/cross_robot_real2sim/standard_bench/robots.py": "c12bbffb07d03c7cef21ffca4d0636adb3f8ef142a7fecbe87c11637fe326137",
+      "repo:src/cross_robot_real2sim/standard_bench/runtime.py": "16cfae489ffd0737c6dc2f6b86ba3334a7a2051b986012d7f2b42eb1bb310a3f"
+    },
+    "robot_models": {
+      "data:robot_assets/robosuite-1.5.2/gr1/robot.xml": "c2806641a8e41f10d1daba7b56e2409da37496720deb5a27420b6195bc8fc60d",
+      "data:envs/bench-v1/lib/python3.10/site-packages/robosuite/models/assets/grippers/panda_gripper.xml": "d9d68123909d6910488310d0fae4e358ed4ac831c6d0957f3e30893a5412baac",
+      "data:envs/bench-v1/lib/python3.10/site-packages/robosuite/models/assets/grippers/robotiq_gripper_85.xml": "c6149c3322a1eef4ed4eef1002500f7949887a2c6f0b569156766d0b6cdbdf18",
+      "data:envs/bench-v1/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/no_texture_robot.xml": "fad61759cd3e28c958079f69f3d021183d3ad39938d6aedaca4f5ae635df22c3",
+      "data:envs/bench-v1/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/robot.xml": "51e3a4a6d54bcaf77e9d36a27372b871728590eedf53d4fd0e195525950eb988",
+      "data:envs/bench-v1/lib/python3.10/site-packages/robosuite/models/assets/robots/ur5e/no_texture_robot.xml": "f1b9b9418de8315345c08858bf7e7a2c4373a91ab51abf8a596635124d5c6e0d",
+      "data:envs/bench-v1/lib/python3.10/site-packages/robosuite/models/assets/robots/ur5e/robot.xml": "1c9818566a7bbba89a2c848523e6e1eb72db204d91b8a05d0bff5bbb2a4ad316"
+    },
+    "robot_settings": {
+      "repo:configs/benchmark/robots/gr1_fixed.json": "8005a01df79f46d8eece107ac9a119968604730ed64a1d42941f483daafbd0ec",
+      "repo:configs/benchmark/robots/ur5e.json": "684ba288878af8620802efaf2cd9b8335f4485a2dacdb08b00b5598a43b264dc"
+    },
+    "tasks": {
+      "data:envs/bench-v1/lib/python3.10/site-packages/libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_stove.bddl": "c6812d6c988be830412aa6fc4801af04d60f8c4565d2625763b6a0f2b843a87f",
+      "data:envs/bench-v1/lib/python3.10/site-packages/libero/libero/bddl_files/libero_goal/put_the_cream_cheese_in_the_bowl.bddl": "81c54eace32b92466598103b3b6e8435ce90f10996ef18cec4a35fe6c4d31a98",
+      "data:envs/bench-v1/lib/python3.10/site-packages/libero/libero/bddl_files/libero_goal/turn_on_the_stove.bddl": "cbd2a0514d53226c5d09e17af40b22935d4cb6ff8fdaff0d55f555de1adecc13",
+      "data:envs/bench-v1/lib/python3.10/site-packages/libero/libero/bddl_files/libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl.bddl": "5ec3417a41a4a98764a111ac11e10bb1bf36d108d04c16bc2c173ad6e9e8dc6d",
+      "data:envs/bench-v1/lib/python3.10/site-packages/libero/libero/bddl_files/libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate.bddl": "2737aa69961170f8da85c221b5cb4a5d07c83df2c9fa6a96abddf04d4897680b",
+      "data:envs/bench-v1/lib/python3.10/site-packages/libero/libero/bddl_files/libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet.bddl": "f720fe5676043a9f543a02165f656e97ad2f4f82483a576a938d69b4ae404f26",
+      "data:envs/bench-v1/lib/python3.10/site-packages/libero/libero/bddl_files/libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet.bddl": "8a3a63e58724927992d314ce99b7308c4a80401d4f2bf832bbd6fb1b836b162f",
+      "data:envs/bench-v1/lib/python3.10/site-packages/libero/libero/bddl_files/libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet.bddl": "ef4d7e68ed3a7c84141fdc881233d1981b0ddfa0ec35e06ff762e4f161599dc0",
+      "data:envs/bench-v1/lib/python3.10/site-packages/libero/libero/bddl_files/libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it.bddl": "642afeac021a9e8d20256da9fcd8a2f34ca2dd4df89a4d67c90b9facf46e4e97",
+      "data:envs/bench-v1/lib/python3.10/site-packages/libero/libero/bddl_files/libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy.bddl": "36918ffce6dc6365de0e9b1c889f7d62f18709c2b3ab1c15cd83e518291d894f"
+    },
+    "dataset": {
+      "data:libero/f13aa24a3da8/checksums.sha256": "2d25e6c88e9f5bf29a3481f513bc0826e08a223624fd25e3bd92b4f2675c2fa9"
+    },
+    "banks": {
+      "repo:configs/benchmark/banks/v2.json": "7e3b012c21e78e478ed7177d671c7bc5e3eee26f96f033fef5f07ab71bee6d1b",
+      "data:banks/v2/put_the_bowl_on_the_stove.json.gz": "cc63448891509a83a3220bfaf45aeb297f23243bc66abd757ba651a0393116c7",
+      "data:banks/v2/put_the_cream_cheese_in_the_bowl.json.gz": "810dee380eeb0160c5ca165689d90d680116b3531bae98f49678901af1daee7a",
+      "data:banks/v2/turn_on_the_stove.json.gz": "d825b493032358b5b0c8a6166ed1443a928d634784a6ba3952663f31668d1389",
+      "data:banks/v2/libero_90__KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl.json.gz": "4ce1fd543fdbc8d9c790cf3bebd9a96ae05ef19cc3c7e896ddb799136cef2109",
+      "data:banks/v2/libero_90__KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate.json.gz": "0a5177143a56d1c3043be21df8ff21bd8161480f1f0238697f0711064715a5b2",
+      "data:banks/v2/libero_90__KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet.json.gz": "443117664ae888ddf4eb6e80b24469e98de6b205b8d3b803f183cde1643c9d88",
+      "data:banks/v2/libero_90__KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet.json.gz": "6165a7ba8c8d51c5dcca2256b1bbe214f886069481a8c3d3de1744b34ae73a55",
+      "data:banks/v2/libero_90__KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet.json.gz": "a4417c689bbb6bf241d42ea4df0f2915be8d75f86c94f7747084c9b4b72b1f7f",
+      "data:banks/v2/libero_90__KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it.json.gz": "328b1b433a67a0b1cd061bee17606b2a7c48d06115864ca8a8ff9164f8fe96a8",
+      "data:banks/v2/libero_90__STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy.json.gz": "f3f1c054f9f4d19a66e6d68f5d6d1dc72137c5dd1918b8e34d72a80a0eea91ce"
+    }
+  },
+  "demo_files": {
+    "put_the_bowl_on_the_stove": "ff77d3bf0f89a147d423840ecbd842cd63c3c55aeead91f88dbc0917be473e99",
+    "put_the_cream_cheese_in_the_bowl": "ee58a7d72c143a71bf1448674e70940ac7781c1d1bb10a1b0c7a5c69b26abbef",
+    "turn_on_the_stove": "387fc10747696b80dea6ed8d7f2beaa162bf92ae11750b241073cbd33aac73d5",
+    "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": "9f9053c5420a47461db110ade20f6b28973f90d22dfdab53dfe36067415a8871",
+    "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": "0a263eb4d59b5672db9402c9ededf96c990e07b686102257708f10189cfdd7e6",
+    "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": "698899967e52be274e020793814b7ce5a47be9f05d22c8080e2e488022ff7019",
+    "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": "504b27586d2de6b663d1ad1cfd9519bee8761b7fdb568e1444e28158ea4667fe",
+    "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": "0e612a4a83f76b014d65983e4e5fa3969b59a77ab605d78d7b038f66645e849b",
+    "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": "51a73e0c0463ca80246c55a49e3f23bb5ecc13f9a34ffe695379fe97d3f549c6",
+    "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": "5cffae59b652908ca8e430af8d27ad5d20c31e6ea25a0b563fd7a85781a4c162"
+  },
+  "gates": {
+    "source_replay": {
+      "folder": "results/source_replay_20261211T064122Z",
+      "file": "summary.json",
+      "sha256": "d3d22c4141f7d0a057b3753b9c0d74cae4d3bb04cbf364cf8eb926571d2ad360"
+    },
+    "robot_placement": {
+      "folder": "results/scene_calibration_20261211T064122Z",
+      "file": "summary.json",
+      "sha256": "90f8ddc81d8ba3599c4cfa8cb0f58128dd3f31a02862285dc9602f55c1ffdb16"
+    },
+    "gr1_posture": {
+      "folder": "results/gr1_posture_20261211T065111Z",
+      "file": "summary.json",
+      "sha256": "f0f7ad7254af823f50ec9d21efc351018cb9d82420f3d2671a192b69556141ce"
+    },
+    "robot_checks": {
+      "folder": "results/robot_checks_20261211T065310Z",
+      "file": "summary.json",
+      "sha256": "bb9339830e28656d6e8a09483a90138d8e28b453d320e8d651c92a83e9c5c57e"
+    },
+    "start_banks": {
+      "folder": "results/start_banks_20261211T071110Z",
+      "file": "README.md",
+      "sha256": "94f3b09aa0a7b61cb778a9251e1052aa31ed28b4af0d145a4c6b5d1641c42277"
+    },
+    "achievability": {
+      "folder": "results/achievability_20261211T070932Z",
+      "file": "summary.json",
+      "sha256": "989a7fbc6fc93af95017e3bb628f8c061aa2df40e87a84f12270a0e4dc2dad64"
+    }
+  }
+}

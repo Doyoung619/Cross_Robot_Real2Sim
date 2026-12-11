@@ -1,0 +1,10 @@
+# Reference policy: open-loop replay of the released Panda demos (see demo_replay_policy.py).
+method: demo_replay
+interface: cartesian
+access_level: obs
+pretrained_model: none
+extra_data: none
+checkpoint_rule: none (no training; replays the released demos)
+actions_executed_per_query: 1
+entrypoint: demo_replay_policy:make_policy
+python: inprocess                     # numpy + h5py only, runs inside the benchmark's Python

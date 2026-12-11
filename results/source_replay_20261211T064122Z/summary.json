@@ -1,0 +1,243 @@
+{
+  "created_utc": "20261211T064122Z",
+  "pass_mark": ">= 40/50 per task",
+  "all_passed": true,
+  "all_deterministic": true,
+  "total_successes": 477,
+  "total_demos": 500,
+  "versions": {
+    "robosuite": "1.4.0",
+    "mujoco": "3.3.7",
+    "hf-libero": "0.1.3",
+    "numpy": "1.26.4"
+  },
+  "python": "/mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/bin/python",
+  "paths": {
+    "dataset": "/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8",
+    "assets": "/mnt/data-hdd/cross_robot_real2sim_data/libero_assets/0b3ea86be5fe",
+    "bddl_files": "/mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/lib/python3.10/site-packages/libero/libero/bddl_files",
+    "init_files": "/mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/lib/python3.10/site-packages/libero/libero/init_files",
+    "libero_config": null
+  },
+  "tasks": [
+    {
+      "task": "put_the_bowl_on_the_stove",
+      "successes": 49,
+      "demos": 50,
+      "passed": true,
+      "final_step_successes": 48,
+      "recorded_final_states_satisfying_goal": 50,
+      "controller_config_matches_dataset": true,
+      "control_freq_matches_dataset": true,
+      "deterministic_repeat": true,
+      "max_state_deviation_median": 3.015816085423884,
+      "failed_demos": [
+        "demo_34"
+      ],
+      "demo_length": {
+        "max": 123,
+        "p98": 119.07999999999998,
+        "median": 100.0
+      },
+      "seconds": 89.9
+    },
+    {
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "successes": 49,
+      "demos": 50,
+      "passed": true,
+      "final_step_successes": 48,
+      "recorded_final_states_satisfying_goal": 50,
+      "controller_config_matches_dataset": true,
+      "control_freq_matches_dataset": true,
+      "deterministic_repeat": true,
+      "max_state_deviation_median": 4.158607418290172,
+      "failed_demos": [
+        "demo_40"
+      ],
+      "demo_length": {
+        "max": 169,
+        "p98": 152.33999999999992,
+        "median": 104.0
+      },
+      "seconds": 96.9
+    },
+    {
+      "task": "turn_on_the_stove",
+      "successes": 50,
+      "demos": 50,
+      "passed": true,
+      "final_step_successes": 50,
+      "recorded_final_states_satisfying_goal": 50,
+      "controller_config_matches_dataset": true,
+      "control_freq_matches_dataset": true,
+      "deterministic_repeat": true,
+      "max_state_deviation_median": 0.30755252367405655,
+      "failed_demos": [],
+      "demo_length": {
+        "max": 119,
+        "p98": 103.31999999999994,
+        "median": 89.5
+      },
+      "seconds": 90.3
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+      "successes": 50,
+      "demos": 50,
+      "passed": true,
+      "final_step_successes": 44,
+      "recorded_final_states_satisfying_goal": 50,
+      "controller_config_matches_dataset": true,
+      "control_freq_matches_dataset": true,
+      "deterministic_repeat": true,
+      "max_state_deviation_median": 3.967820664832955,
+      "failed_demos": [],
+      "demo_length": {
+        "max": 143,
+        "p98": 137.11999999999998,
+        "median": 116.0
+      },
+      "seconds": 131.2
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+      "successes": 47,
+      "demos": 50,
+      "passed": true,
+      "final_step_successes": 46,
+      "recorded_final_states_satisfying_goal": 50,
+      "controller_config_matches_dataset": true,
+      "control_freq_matches_dataset": true,
+      "deterministic_repeat": true,
+      "max_state_deviation_median": 3.4867618182648004,
+      "failed_demos": [
+        "demo_11",
+        "demo_17",
+        "demo_44"
+      ],
+      "demo_length": {
+        "max": 168,
+        "p98": 151.33999999999992,
+        "median": 107.5
+      },
+      "seconds": 114.1
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+      "successes": 50,
+      "demos": 50,
+      "passed": true,
+      "final_step_successes": 50,
+      "recorded_final_states_satisfying_goal": 50,
+      "controller_config_matches_dataset": true,
+      "control_freq_matches_dataset": true,
+      "deterministic_repeat": true,
+      "max_state_deviation_median": 0.14746681083062826,
+      "failed_demos": [],
+      "demo_length": {
+        "max": 98,
+        "p98": 97.02,
+        "median": 74.0
+      },
+      "seconds": 102.7
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+      "successes": 50,
+      "demos": 50,
+      "passed": true,
+      "final_step_successes": 50,
+      "recorded_final_states_satisfying_goal": 50,
+      "controller_config_matches_dataset": true,
+      "control_freq_matches_dataset": true,
+      "deterministic_repeat": true,
+      "max_state_deviation_median": 0.14345487014627534,
+      "failed_demos": [],
+      "demo_length": {
+        "max": 110,
+        "p98": 90.39999999999992,
+        "median": 73.5
+      },
+      "seconds": 74.9
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+      "successes": 47,
+      "demos": 50,
+      "passed": true,
+      "final_step_successes": 47,
+      "recorded_final_states_satisfying_goal": 50,
+      "controller_config_matches_dataset": true,
+      "control_freq_matches_dataset": true,
+      "deterministic_repeat": true,
+      "max_state_deviation_median": 5.137904497004417,
+      "failed_demos": [
+        "demo_6",
+        "demo_37",
+        "demo_46"
+      ],
+      "demo_length": {
+        "max": 174,
+        "p98": 169.09999999999997,
+        "median": 127.0
+      },
+      "seconds": 108.8
+    },
+    {
+      "task": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+      "successes": 41,
+      "demos": 50,
+      "passed": true,
+      "final_step_successes": 41,
+      "recorded_final_states_satisfying_goal": 50,
+      "controller_config_matches_dataset": true,
+      "control_freq_matches_dataset": true,
+      "deterministic_repeat": true,
+      "max_state_deviation_median": 4.256142913770647,
+      "failed_demos": [
+        "demo_15",
+        "demo_19",
+        "demo_21",
+        "demo_22",
+        "demo_28",
+        "demo_31",
+        "demo_32",
+        "demo_33",
+        "demo_37"
+      ],
+      "demo_length": {
+        "max": 252,
+        "p98": 249.06,
+        "median": 195.5
+      },
+      "seconds": 103.4
+    },
+    {
+      "task": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+      "successes": 44,
+      "demos": 50,
+      "passed": true,
+      "final_step_successes": 44,
+      "recorded_final_states_satisfying_goal": 50,
+      "controller_config_matches_dataset": true,
+      "control_freq_matches_dataset": true,
+      "deterministic_repeat": true,
+      "max_state_deviation_median": 3.6984247738207188,
+      "failed_demos": [
+        "demo_7",
+        "demo_8",
+        "demo_13",
+        "demo_16",
+        "demo_22",
+        "demo_43"
+      ],
+      "demo_length": {
+        "max": 211,
+        "p98": 211.0,
+        "median": 147.0
+      },
+      "seconds": 70.7
+    }
+  ]
+}

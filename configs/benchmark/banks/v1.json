@@ -1,0 +1,143 @@
+{
+  "version": "v1",
+  "tasks": {
+    "open_the_middle_drawer_of_the_cabinet": {
+      "file": "/mnt/data-hdd/cross_robot_real2sim_data/banks/v1/open_the_middle_drawer_of_the_cabinet.json.gz",
+      "file_sha256": "2754a98bc9b452301f6e6b8994bd108b456c2665e5d7d07bfae3e0f2f22a8b0c",
+      "evaluation": 50,
+      "adaptation": 16,
+      "skipped_adaptation_seeds": [],
+      "excluded": {
+        "panda": {},
+        "ur5e": {},
+        "gr1_fixed": {}
+      }
+    },
+    "open_the_top_drawer_and_put_the_bowl_inside": {
+      "file": "/mnt/data-hdd/cross_robot_real2sim_data/banks/v1/open_the_top_drawer_and_put_the_bowl_inside.json.gz",
+      "file_sha256": "3b7d468d5b0b7c5874c62cdecbf87c3f63e3c76d2e44f54899a4661a7f9448ec",
+      "evaluation": 50,
+      "adaptation": 16,
+      "skipped_adaptation_seeds": [],
+      "excluded": {
+        "panda": {},
+        "ur5e": {},
+        "gr1_fixed": {}
+      }
+    },
+    "push_the_plate_to_the_front_of_the_stove": {
+      "file": "/mnt/data-hdd/cross_robot_real2sim_data/banks/v1/push_the_plate_to_the_front_of_the_stove.json.gz",
+      "file_sha256": "b7888a0e8a0bd6a6b45686e4c73443c16826891b1e239b7c2b45e951e1426474",
+      "evaluation": 50,
+      "adaptation": 16,
+      "skipped_adaptation_seeds": [],
+      "excluded": {
+        "panda": {},
+        "ur5e": {},
+        "gr1_fixed": {}
+      }
+    },
+    "put_the_bowl_on_the_plate": {
+      "file": "/mnt/data-hdd/cross_robot_real2sim_data/banks/v1/put_the_bowl_on_the_plate.json.gz",
+      "file_sha256": "b3e49cc904079338fabb681ef2066dfd1a2d6231db40cedc1797892b2d0884f6",
+      "evaluation": 50,
+      "adaptation": 16,
+      "skipped_adaptation_seeds": [],
+      "excluded": {
+        "panda": {},
+        "ur5e": {},
+        "gr1_fixed": {}
+      }
+    },
+    "put_the_bowl_on_the_stove": {
+      "file": "/mnt/data-hdd/cross_robot_real2sim_data/banks/v1/put_the_bowl_on_the_stove.json.gz",
+      "file_sha256": "fd653fb5b3b09f8f987d8758ed1b539cb30a03ad8b913fef93c9d176027cfcd1",
+      "evaluation": 50,
+      "adaptation": 16,
+      "skipped_adaptation_seeds": [],
+      "excluded": {
+        "panda": {},
+        "ur5e": {},
+        "gr1_fixed": {}
+      }
+    },
+    "put_the_bowl_on_top_of_the_cabinet": {
+      "file": "/mnt/data-hdd/cross_robot_real2sim_data/banks/v1/put_the_bowl_on_top_of_the_cabinet.json.gz",
+      "file_sha256": "d86c67e454eedad4f108eb03d3b61579cb202fe905ba6b750573fd39e950f77f",
+      "evaluation": 50,
+      "adaptation": 16,
+      "skipped_adaptation_seeds": [],
+      "excluded": {
+        "panda": {},
+        "ur5e": {},
+        "gr1_fixed": {}
+      }
+    },
+    "put_the_cream_cheese_in_the_bowl": {
+      "file": "/mnt/data-hdd/cross_robot_real2sim_data/banks/v1/put_the_cream_cheese_in_the_bowl.json.gz",
+      "file_sha256": "2f9ffd7fe06cbbdda468854d073d48ad97afffff7796d76dd97f22e9e4377320",
+      "evaluation": 50,
+      "adaptation": 16,
+      "skipped_adaptation_seeds": [],
+      "excluded": {
+        "panda": {},
+        "ur5e": {},
+        "gr1_fixed": {}
+      }
+    },
+    "put_the_wine_bottle_on_the_rack": {
+      "file": "/mnt/data-hdd/cross_robot_real2sim_data/banks/v1/put_the_wine_bottle_on_the_rack.json.gz",
+      "file_sha256": "d40cc9c7ca7e0841f8fe4c2a5d3213d77268a62511a32945a2d0cbe6881fb3dc",
+      "evaluation": 50,
+      "adaptation": 16,
+      "skipped_adaptation_seeds": [],
+      "excluded": {
+        "panda": {},
+        "ur5e": {},
+        "gr1_fixed": {}
+      }
+    },
+    "put_the_wine_bottle_on_top_of_the_cabinet": {
+      "file": "/mnt/data-hdd/cross_robot_real2sim_data/banks/v1/put_the_wine_bottle_on_top_of_the_cabinet.json.gz",
+      "file_sha256": "b6067d0a1321b507269e7a1c3cc94a26ac12a83a27c28016f57ca5e0a6a78594",
+      "evaluation": 50,
+      "adaptation": 16,
+      "skipped_adaptation_seeds": [],
+      "excluded": {
+        "panda": {},
+        "ur5e": {},
+        "gr1_fixed": {}
+      }
+    },
+    "turn_on_the_stove": {
+      "file": "/mnt/data-hdd/cross_robot_real2sim_data/banks/v1/turn_on_the_stove.json.gz",
+      "file_sha256": "2f8068cb887a408fdb8bd057ea9bc9b1f2d4c3f713bbdb062478c34593b56b9a",
+      "evaluation": 50,
+      "adaptation": 16,
+      "skipped_adaptation_seeds": [],
+      "excluded": {
+        "panda": {},
+        "ur5e": {},
+        "gr1_fixed": {}
+      }
+    }
+  },
+  "eval_seed": 1000,
+  "adapt_seed": 2000,
+  "adaptation_starts": 16,
+  "disjoint_m": 1e-05,
+  "hold_steps": 20,
+  "still_m": 0.005,
+  "penetration_m": 0.001,
+  "robots": [
+    "panda",
+    "ur5e",
+    "gr1_fixed"
+  ],
+  "versions": {
+    "robosuite": "1.4.0",
+    "mujoco": "3.3.7",
+    "dataset": "f13aa24a3da8c43c7225569f28c562979fa0e35a",
+    "assets": "0b3ea86be5fe169d0fd036ae63d1070ec09e90f6"
+  }
+}

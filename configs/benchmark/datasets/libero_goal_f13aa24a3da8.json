@@ -1,0 +1,1115 @@
+{
+  "dataset": "LIBERO-Goal Panda demonstrations",
+  "source": {
+    "repo": "yifengzhu-hf/LIBERO-datasets",
+    "revision": "f13aa24a3da8c43c7225569f28c562979fa0e35a",
+    "folder": "libero_goal"
+  },
+  "location": "/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8",
+  "checks": {
+    "demos_per_task": 50,
+    "horizon": 300,
+    "image_shape": [
+      128,
+      128,
+      3
+    ],
+    "required_datasets": [
+      "states",
+      "actions",
+      "rewards",
+      "obs/agentview_rgb",
+      "obs/eye_in_hand_rgb",
+      "obs/ee_pos",
+      "obs/ee_ori",
+      "obs/gripper_states",
+      "attrs/model_file"
+    ]
+  },
+  "passed": true,
+  "problems": {},
+  "tasks": [
+    {
+      "task": "open_the_middle_drawer_of_the_cabinet",
+      "file": "libero_goal/open_the_middle_drawer_of_the_cabinet_demo.hdf5",
+      "bytes": 702223367,
+      "sha256": "20252c7cf98cd7437061f7f200ae7b6cb6219fabbd53b4536dfaa8abda6ab737",
+      "demos": 50,
+      "successful": 50,
+      "length_min": 116,
+      "length_mean": 140.5,
+      "length_max": 196,
+      "demos_over_horizon": [],
+      "action_min": [
+        -0.7634,
+        -0.8786,
+        -0.9375,
+        -0.2486,
+        -0.375,
+        -0.2871,
+        -1.0
+      ],
+      "action_max": [
+        0.8491,
+        0.9375,
+        0.9375,
+        0.3086,
+        0.3471,
+        0.375,
+        -1.0
+      ],
+      "instruction": "open the middle drawer of the cabinet",
+      "env_args": {
+        "type": 1,
+        "env_name": "Libero_Tabletop_Manipulation",
+        "problem_name": "libero_tabletop_manipulation",
+        "bddl_file": "chiliocosm/bddl_files/libero_goal/open_the_middle_layer_of_the_drawer.bddl",
+        "env_kwargs": {
+          "robots": [
+            "Panda"
+          ],
+          "controller_configs": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping_ratio": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_ratio_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "control_delta": true,
+            "interpolation": null,
+            "ramp_ratio": 0.2
+          },
+          "bddl_file_name": "chiliocosm/bddl_files/libero_goal/open_the_middle_layer_of_the_drawer.bddl",
+          "has_renderer": false,
+          "has_offscreen_renderer": true,
+          "ignore_done": true,
+          "use_camera_obs": true,
+          "camera_depths": false,
+          "camera_names": [
+            "robot0_eye_in_hand",
+            "agentview"
+          ],
+          "reward_shaping": true,
+          "control_freq": 20,
+          "camera_heights": 128,
+          "camera_widths": 128,
+          "camera_segmentations": null
+        }
+      },
+      "other_attrs": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "tag": "libero-v1",
+        "total": 7027
+      },
+      "problem_info": {
+        "problem_name": "libero_tabletop_manipulation",
+        "domain_name": "robosuite",
+        "language_instruction": "open the middle drawer of the cabinet"
+      }
+    },
+    {
+      "task": "open_the_top_drawer_and_put_the_bowl_inside",
+      "file": "libero_goal/open_the_top_drawer_and_put_the_bowl_inside_demo.hdf5",
+      "bytes": 1017886342,
+      "sha256": "1b50d99a053a7e4547c9ae9ccd2e3cd762543d27be78f240f13440d7ae487ae8",
+      "demos": 50,
+      "successful": 50,
+      "length_min": 170,
+      "length_mean": 204.2,
+      "length_max": 299,
+      "demos_over_horizon": [],
+      "action_min": [
+        -0.9375,
+        -0.7768,
+        -0.9375,
+        -0.2582,
+        -0.2732,
+        -0.2175,
+        -1.0
+      ],
+      "action_max": [
+        0.9375,
+        0.9375,
+        0.9375,
+        0.2668,
+        0.3589,
+        0.2218,
+        1.0
+      ],
+      "instruction": "open the top drawer and put the bowl inside",
+      "env_args": {
+        "type": 1,
+        "env_name": "Libero_Tabletop_Manipulation",
+        "problem_name": "libero_tabletop_manipulation",
+        "bddl_file": "chiliocosm/bddl_files/libero_goal/open_the_top_layer_of_the_drawer_and_put_the_bowl_inside.bddl",
+        "env_kwargs": {
+          "robots": [
+            "Panda"
+          ],
+          "controller_configs": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping_ratio": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_ratio_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "control_delta": true,
+            "interpolation": null,
+            "ramp_ratio": 0.2
+          },
+          "bddl_file_name": "chiliocosm/bddl_files/libero_goal/open_the_top_layer_of_the_drawer_and_put_the_bowl_inside.bddl",
+          "has_renderer": false,
+          "has_offscreen_renderer": true,
+          "ignore_done": true,
+          "use_camera_obs": true,
+          "camera_depths": false,
+          "camera_names": [
+            "robot0_eye_in_hand",
+            "agentview"
+          ],
+          "reward_shaping": true,
+          "control_freq": 20,
+          "camera_heights": 128,
+          "camera_widths": 128,
+          "camera_segmentations": null
+        }
+      },
+      "other_attrs": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_goal/open_the_top_drawer_and_put_the_bowl_inside.bddl",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "tag": "libero-v1",
+        "total": 10208
+      },
+      "problem_info": {
+        "problem_name": "libero_tabletop_manipulation",
+        "domain_name": "robosuite",
+        "language_instruction": "open the top drawer and put the bowl inside"
+      }
+    },
+    {
+      "task": "push_the_plate_to_the_front_of_the_stove",
+      "file": "libero_goal/push_the_plate_to_the_front_of_the_stove_demo.hdf5",
+      "bytes": 762855139,
+      "sha256": "36b4e1bced49d2f4ff6b2fce6b1596a63978e14199e2513cd0df71e127bf47a6",
+      "demos": 50,
+      "successful": 50,
+      "length_min": 115,
+      "length_mean": 152.8,
+      "length_max": 220,
+      "demos_over_horizon": [],
+      "action_min": [
+        -0.9375,
+        -0.9375,
+        -0.9375,
+        -0.1468,
+        -0.2711,
+        -0.1993,
+        -1.0
+      ],
+      "action_max": [
+        0.9375,
+        0.9375,
+        0.7795,
+        0.1436,
+        0.2239,
+        0.1532,
+        -1.0
+      ],
+      "instruction": "push the plate to the front of the stove",
+      "env_args": {
+        "type": 1,
+        "env_name": "Libero_Tabletop_Manipulation",
+        "problem_name": "libero_tabletop_manipulation",
+        "bddl_file": "chiliocosm/bddl_files/libero_goal/push_the_plate_to_the_front_of_the_stove.bddl",
+        "env_kwargs": {
+          "robots": [
+            "Panda"
+          ],
+          "controller_configs": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping_ratio": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_ratio_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "control_delta": true,
+            "interpolation": null,
+            "ramp_ratio": 0.2
+          },
+          "bddl_file_name": "chiliocosm/bddl_files/libero_goal/push_the_plate_to_the_front_of_the_stove.bddl",
+          "has_renderer": false,
+          "has_offscreen_renderer": true,
+          "ignore_done": true,
+          "use_camera_obs": true,
+          "camera_depths": false,
+          "camera_names": [
+            "robot0_eye_in_hand",
+            "agentview"
+          ],
+          "reward_shaping": true,
+          "control_freq": 20,
+          "camera_heights": 128,
+          "camera_widths": 128,
+          "camera_segmentations": null
+        }
+      },
+      "other_attrs": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_goal/push_the_plate_to_the_front_of_the_stove.bddl",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "tag": "libero-v1",
+        "total": 7638
+      },
+      "problem_info": {
+        "problem_name": "libero_tabletop_manipulation",
+        "domain_name": "robosuite",
+        "language_instruction": "push the plate to the front of the stove"
+      }
+    },
+    {
+      "task": "put_the_bowl_on_the_plate",
+      "file": "libero_goal/put_the_bowl_on_the_plate_demo.hdf5",
+      "bytes": 468246288,
+      "sha256": "e69528b0cf10dfc59b20698e12ec2affc03f3887309034d3eb74cac3ec929406",
+      "demos": 50,
+      "successful": 50,
+      "length_min": 79,
+      "length_mean": 93.4,
+      "length_max": 126,
+      "demos_over_horizon": [],
+      "action_min": [
+        -0.8304,
+        -0.5464,
+        -0.9375,
+        -0.1179,
+        -0.2571,
+        -0.1811,
+        -1.0
+      ],
+      "action_max": [
+        0.9375,
+        0.4795,
+        0.9375,
+        0.1725,
+        0.2046,
+        0.1329,
+        1.0
+      ],
+      "instruction": "put the bowl on the plate",
+      "env_args": {
+        "type": 1,
+        "env_name": "Libero_Tabletop_Manipulation",
+        "problem_name": "libero_tabletop_manipulation",
+        "bddl_file": "chiliocosm/bddl_files/libero_goal/put_the_bowl_on_the_plate.bddl",
+        "env_kwargs": {
+          "robots": [
+            "Panda"
+          ],
+          "controller_configs": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping_ratio": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_ratio_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "control_delta": true,
+            "interpolation": null,
+            "ramp_ratio": 0.2
+          },
+          "bddl_file_name": "chiliocosm/bddl_files/libero_goal/put_the_bowl_on_the_plate.bddl",
+          "has_renderer": false,
+          "has_offscreen_renderer": true,
+          "ignore_done": true,
+          "use_camera_obs": true,
+          "camera_depths": false,
+          "camera_names": [
+            "robot0_eye_in_hand",
+            "agentview"
+          ],
+          "reward_shaping": true,
+          "control_freq": 20,
+          "camera_heights": 128,
+          "camera_widths": 128,
+          "camera_segmentations": null
+        }
+      },
+      "other_attrs": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_plate.bddl",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "tag": "libero-v1",
+        "total": 4669
+      },
+      "problem_info": {
+        "problem_name": "libero_tabletop_manipulation",
+        "domain_name": "robosuite",
+        "language_instruction": "put the bowl on the plate"
+      }
+    },
+    {
+      "task": "put_the_bowl_on_the_stove",
+      "file": "libero_goal/put_the_bowl_on_the_stove_demo.hdf5",
+      "bytes": 509123820,
+      "sha256": "ff77d3bf0f89a147d423840ecbd842cd63c3c55aeead91f88dbc0917be473e99",
+      "demos": 50,
+      "successful": 50,
+      "length_min": 90,
+      "length_mean": 101.6,
+      "length_max": 123,
+      "demos_over_horizon": [],
+      "action_min": [
+        -0.9321,
+        -0.5223,
+        -0.9375,
+        -0.1211,
+        -0.1275,
+        -0.1629,
+        -1.0
+      ],
+      "action_max": [
+        0.9375,
+        0.892,
+        0.9375,
+        0.1468,
+        0.1982,
+        0.1254,
+        1.0
+      ],
+      "instruction": "put the bowl on the stove",
+      "env_args": {
+        "type": 1,
+        "env_name": "Libero_Tabletop_Manipulation",
+        "problem_name": "libero_tabletop_manipulation",
+        "bddl_file": "chiliocosm/bddl_files/libero_goal/put_the_bowl_on_the_stove.bddl",
+        "env_kwargs": {
+          "robots": [
+            "Panda"
+          ],
+          "controller_configs": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping_ratio": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_ratio_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "control_delta": true,
+            "interpolation": null,
+            "ramp_ratio": 0.2
+          },
+          "bddl_file_name": "chiliocosm/bddl_files/libero_goal/put_the_bowl_on_the_stove.bddl",
+          "has_renderer": false,
+          "has_offscreen_renderer": true,
+          "ignore_done": true,
+          "use_camera_obs": true,
+          "camera_depths": false,
+          "camera_names": [
+            "robot0_eye_in_hand",
+            "agentview"
+          ],
+          "reward_shaping": true,
+          "control_freq": 20,
+          "camera_heights": 128,
+          "camera_widths": 128,
+          "camera_segmentations": null
+        }
+      },
+      "other_attrs": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_stove.bddl",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "tag": "libero-v1",
+        "total": 5081
+      },
+      "problem_info": {
+        "problem_name": "libero_tabletop_manipulation",
+        "domain_name": "robosuite",
+        "language_instruction": "put the bowl on the stove"
+      }
+    },
+    {
+      "task": "put_the_bowl_on_top_of_the_cabinet",
+      "file": "libero_goal/put_the_bowl_on_top_of_the_cabinet_demo.hdf5",
+      "bytes": 510414285,
+      "sha256": "e14c84ebc820a13ef9a92ca82a7f04bb299f0ee96dfe9cc907bab71aeb2683b2",
+      "demos": 50,
+      "successful": 50,
+      "length_min": 86,
+      "length_mean": 101.9,
+      "length_max": 148,
+      "demos_over_horizon": [],
+      "action_min": [
+        -0.825,
+        -0.9375,
+        -0.9375,
+        -0.1725,
+        -0.2775,
+        -0.1779,
+        -1.0
+      ],
+      "action_max": [
+        0.9375,
+        0.8571,
+        0.9375,
+        0.1286,
+        0.2646,
+        0.1511,
+        1.0
+      ],
+      "instruction": "put the bowl on top of the cabinet",
+      "env_args": {
+        "type": 1,
+        "env_name": "Libero_Tabletop_Manipulation",
+        "problem_name": "libero_tabletop_manipulation",
+        "bddl_file": "chiliocosm/bddl_files/libero_goal/put_the_bowl_on_the_top_of_the_drawer.bddl",
+        "env_kwargs": {
+          "robots": [
+            "Panda"
+          ],
+          "controller_configs": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping_ratio": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_ratio_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "control_delta": true,
+            "interpolation": null,
+            "ramp_ratio": 0.2
+          },
+          "bddl_file_name": "chiliocosm/bddl_files/libero_goal/put_the_bowl_on_the_top_of_the_drawer.bddl",
+          "has_renderer": false,
+          "has_offscreen_renderer": true,
+          "ignore_done": true,
+          "use_camera_obs": true,
+          "camera_depths": false,
+          "camera_names": [
+            "robot0_eye_in_hand",
+            "agentview"
+          ],
+          "reward_shaping": true,
+          "control_freq": 20,
+          "camera_heights": 128,
+          "camera_widths": 128,
+          "camera_segmentations": null
+        }
+      },
+      "other_attrs": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_goal/put_the_bowl_on_top_of_the_cabinet.bddl",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "tag": "libero-v1",
+        "total": 5094
+      },
+      "problem_info": {
+        "problem_name": "libero_tabletop_manipulation",
+        "domain_name": "robosuite",
+        "language_instruction": "put the bowl on top of the cabinet"
+      }
+    },
+    {
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "file": "libero_goal/put_the_cream_cheese_in_the_bowl_demo.hdf5",
+      "bytes": 535715512,
+      "sha256": "ee58a7d72c143a71bf1448674e70940ac7781c1d1bb10a1b0c7a5c69b26abbef",
+      "demos": 50,
+      "successful": 50,
+      "length_min": 85,
+      "length_mean": 107.0,
+      "length_max": 169,
+      "demos_over_horizon": [],
+      "action_min": [
+        -0.9188,
+        -0.9375,
+        -0.9375,
+        -0.1521,
+        -0.3439,
+        -0.1618,
+        -1.0
+      ],
+      "action_max": [
+        0.9375,
+        0.7982,
+        0.9375,
+        0.1725,
+        0.1886,
+        0.1404,
+        1.0
+      ],
+      "instruction": "put the cream cheese in the bowl",
+      "env_args": {
+        "type": 1,
+        "env_name": "Libero_Tabletop_Manipulation",
+        "problem_name": "libero_tabletop_manipulation",
+        "bddl_file": "chiliocosm/bddl_files/libero_goal/put_the_cream_cheese_on_the_bowl.bddl",
+        "env_kwargs": {
+          "robots": [
+            "Panda"
+          ],
+          "controller_configs": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping_ratio": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_ratio_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "control_delta": true,
+            "interpolation": null,
+            "ramp_ratio": 0.2
+          },
+          "bddl_file_name": "chiliocosm/bddl_files/libero_goal/put_the_cream_cheese_on_the_bowl.bddl",
+          "has_renderer": false,
+          "has_offscreen_renderer": true,
+          "ignore_done": true,
+          "use_camera_obs": true,
+          "camera_depths": false,
+          "camera_names": [
+            "robot0_eye_in_hand",
+            "agentview"
+          ],
+          "reward_shaping": true,
+          "control_freq": 20,
+          "camera_heights": 128,
+          "camera_widths": 128,
+          "camera_segmentations": null
+        }
+      },
+      "other_attrs": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_goal/put_the_cream_cheese_in_the_bowl.bddl",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "tag": "libero-v1",
+        "total": 5349
+      },
+      "problem_info": {
+        "problem_name": "libero_tabletop_manipulation",
+        "domain_name": "robosuite",
+        "language_instruction": "put the cream cheese in the bowl"
+      }
+    },
+    {
+      "task": "put_the_wine_bottle_on_the_rack",
+      "file": "libero_goal/put_the_wine_bottle_on_the_rack_demo.hdf5",
+      "bytes": 878958730,
+      "sha256": "f9092aa70734fc4083e97fc58c3ba25f87c614d18326182ddc7a455f0ab4da2e",
+      "demos": 50,
+      "successful": 50,
+      "length_min": 138,
+      "length_mean": 176.2,
+      "length_max": 347,
+      "demos_over_horizon": [
+        "demo_0"
+      ],
+      "action_min": [
+        -0.6509,
+        -0.7393,
+        -0.7286,
+        -0.2421,
+        -0.375,
+        -0.2775,
+        -1.0
+      ],
+      "action_max": [
+        0.6964,
+        0.8277,
+        0.9375,
+        0.3557,
+        0.375,
+        0.375,
+        1.0
+      ],
+      "instruction": "put the wine bottle on the rack",
+      "env_args": {
+        "type": 1,
+        "env_name": "Libero_Tabletop_Manipulation",
+        "problem_name": "libero_tabletop_manipulation",
+        "bddl_file": "chiliocosm/bddl_files/libero_goal/put_the_wine_bottle_on_the_rack.bddl",
+        "env_kwargs": {
+          "robots": [
+            "Panda"
+          ],
+          "controller_configs": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping_ratio": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_ratio_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "control_delta": true,
+            "interpolation": null,
+            "ramp_ratio": 0.2
+          },
+          "bddl_file_name": "chiliocosm/bddl_files/libero_goal/put_the_wine_bottle_on_the_rack.bddl",
+          "has_renderer": false,
+          "has_offscreen_renderer": true,
+          "ignore_done": true,
+          "use_camera_obs": true,
+          "camera_depths": false,
+          "camera_names": [
+            "robot0_eye_in_hand",
+            "agentview"
+          ],
+          "reward_shaping": true,
+          "control_freq": 20,
+          "camera_heights": 128,
+          "camera_widths": 128,
+          "camera_segmentations": null
+        }
+      },
+      "other_attrs": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_goal/put_the_wine_bottle_on_the_rack.bddl",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "tag": "libero-v1",
+        "total": 8808
+      },
+      "problem_info": {
+        "problem_name": "libero_tabletop_manipulation",
+        "domain_name": "robosuite",
+        "language_instruction": "put the wine bottle on the rack"
+      }
+    },
+    {
+      "task": "put_the_wine_bottle_on_top_of_the_cabinet",
+      "file": "libero_goal/put_the_wine_bottle_on_top_of_the_cabinet_demo.hdf5",
+      "bytes": 540179470,
+      "sha256": "7dc087a7596d5cbbe394f681b21a0be434438b0dca73ac430c293fe4c818404a",
+      "demos": 50,
+      "successful": 50,
+      "length_min": 87,
+      "length_mean": 107.9,
+      "length_max": 146,
+      "demos_over_horizon": [],
+      "action_min": [
+        -0.8625,
+        -0.8438,
+        -0.9,
+        -0.1564,
+        -0.1939,
+        -0.1286,
+        -1.0
+      ],
+      "action_max": [
+        0.8571,
+        0.3429,
+        0.9375,
+        0.2143,
+        0.375,
+        0.1189,
+        1.0
+      ],
+      "instruction": "put the wine bottle on top of the cabinet",
+      "env_args": {
+        "type": 1,
+        "env_name": "Libero_Tabletop_Manipulation",
+        "problem_name": "libero_tabletop_manipulation",
+        "bddl_file": "chiliocosm/bddl_files/libero_goal/put_the_wine_bottle_on_the_top_of_the_drawer.bddl",
+        "env_kwargs": {
+          "robots": [
+            "Panda"
+          ],
+          "controller_configs": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping_ratio": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_ratio_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "control_delta": true,
+            "interpolation": null,
+            "ramp_ratio": 0.2
+          },
+          "bddl_file_name": "chiliocosm/bddl_files/libero_goal/put_the_wine_bottle_on_the_top_of_the_drawer.bddl",
+          "has_renderer": false,
+          "has_offscreen_renderer": true,
+          "ignore_done": true,
+          "use_camera_obs": true,
+          "camera_depths": false,
+          "camera_names": [
+            "robot0_eye_in_hand",
+            "agentview"
+          ],
+          "reward_shaping": true,
+          "control_freq": 20,
+          "camera_heights": 128,
+          "camera_widths": 128,
+          "camera_segmentations": null
+        }
+      },
+      "other_attrs": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_goal/put_the_wine_bottle_on_top_of_the_cabinet.bddl",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "tag": "libero-v1",
+        "total": 5394
+      },
+      "problem_info": {
+        "problem_name": "libero_tabletop_manipulation",
+        "domain_name": "robosuite",
+        "language_instruction": "put the wine bottle on top of the cabinet"
+      }
+    },
+    {
+      "task": "turn_on_the_stove",
+      "file": "libero_goal/turn_on_the_stove_demo.hdf5",
+      "bytes": 447509922,
+      "sha256": "387fc10747696b80dea6ed8d7f2beaa162bf92ae11750b241073cbd33aac73d5",
+      "demos": 50,
+      "successful": 50,
+      "length_min": 75,
+      "length_mean": 89.2,
+      "length_max": 119,
+      "demos_over_horizon": [],
+      "action_min": [
+        -0.8839,
+        -0.3938,
+        -0.9375,
+        -0.1746,
+        -0.1286,
+        -0.1436,
+        -1.0
+      ],
+      "action_max": [
+        0.4607,
+        0.908,
+        0.458,
+        0.1982,
+        0.2454,
+        0.375,
+        1.0
+      ],
+      "instruction": "turn on the stove",
+      "env_args": {
+        "type": 1,
+        "env_name": "Libero_Tabletop_Manipulation",
+        "problem_name": "libero_tabletop_manipulation",
+        "bddl_file": "chiliocosm/bddl_files/libero_goal/turn_on_the_stove.bddl",
+        "env_kwargs": {
+          "robots": [
+            "Panda"
+          ],
+          "controller_configs": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping_ratio": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_ratio_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "control_delta": true,
+            "interpolation": null,
+            "ramp_ratio": 0.2
+          },
+          "bddl_file_name": "chiliocosm/bddl_files/libero_goal/turn_on_the_stove.bddl",
+          "has_renderer": false,
+          "has_offscreen_renderer": true,
+          "ignore_done": true,
+          "use_camera_obs": true,
+          "camera_depths": false,
+          "camera_names": [
+            "robot0_eye_in_hand",
+            "agentview"
+          ],
+          "reward_shaping": true,
+          "control_freq": 20,
+          "camera_heights": 128,
+          "camera_widths": 128,
+          "camera_segmentations": null
+        }
+      },
+      "other_attrs": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_goal/turn_on_the_stove.bddl",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "tag": "libero-v1",
+        "total": 4460
+      },
+      "problem_info": {
+        "problem_name": "libero_tabletop_manipulation",
+        "domain_name": "robosuite",
+        "language_instruction": "turn on the stove"
+      }
+    }
+  ]
+}

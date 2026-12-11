@@ -1,0 +1,1449 @@
+{
+  "created_utc": "20261211T064122Z",
+  "tasks": [
+    "put_the_bowl_on_the_stove",
+    "put_the_cream_cheese_in_the_bowl",
+    "turn_on_the_stove",
+    "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+    "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+    "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+    "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+    "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+    "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+    "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy"
+  ],
+  "scenes": {
+    "libero_goal": [
+      "put_the_bowl_on_the_stove",
+      "put_the_cream_cheese_in_the_bowl",
+      "turn_on_the_stove"
+    ],
+    "KITCHEN_SCENE2": [
+      "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+      "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+      "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet"
+    ],
+    "KITCHEN_SCENE5": [
+      "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet"
+    ],
+    "KITCHEN_SCENE4": [
+      "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet"
+    ],
+    "KITCHEN_SCENE1": [
+      "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it"
+    ],
+    "STUDY_SCENE2": [
+      "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy"
+    ]
+  },
+  "pass_fraction": 0.9,
+  "survey": "results/gr1_reach_survey_20261211T040307Z/summary.json",
+  "robots": {
+    "panda": {
+      "role": "control",
+      "reachability": {
+        "put_the_bowl_on_the_stove": 0.9774859287054409,
+        "put_the_cream_cheese_in_the_bowl": 0.9838998211091234,
+        "turn_on_the_stove": 1.0,
+        "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 1.0,
+        "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 1.0,
+        "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 1.0,
+        "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 1.0,
+        "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 0.9941775836972343,
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 1.0,
+        "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 1.0
+      },
+      "base_by_scene": {
+        "libero_goal": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "KITCHEN_SCENE2": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "KITCHEN_SCENE5": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "KITCHEN_SCENE4": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "KITCHEN_SCENE1": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "STUDY_SCENE2": [
+          -0.75,
+          0.0,
+          0.912
+        ]
+      }
+    },
+    "ur5e": {
+      "libero_goal": {
+        "tasks": [
+          "put_the_bowl_on_the_stove",
+          "put_the_cream_cheese_in_the_bowl",
+          "turn_on_the_stove"
+        ],
+        "base_xpos": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "offset_from_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "search_center": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "coarse_best_offset": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "bases_excluded_by_body_check": {
+          "coarse": 40,
+          "fine": 10
+        },
+        "body_check": {
+          "ok": true,
+          "worst_scene_m": 0.0,
+          "worst_floor_m": -0.0055,
+          "closest_scene_pair": [
+            "mount0_pedestal_col",
+            "table_collision"
+          ]
+        },
+        "reachability": {
+          "put_the_bowl_on_the_stove": 1.0,
+          "put_the_cream_cheese_in_the_bowl": 1.0,
+          "turn_on_the_stove": 1.0
+        },
+        "passing": true,
+        "home_qpos": [
+          -0.292337,
+          -1.661877,
+          1.859376,
+          -1.713947,
+          -1.586923,
+          1.249
+        ],
+        "home_default": {
+          "start": "default",
+          "qpos": [
+            -0.292337,
+            -1.661877,
+            1.859376,
+            -1.713947,
+            -1.586923,
+            1.249
+          ],
+          "limit_margin": 0.2041,
+          "position_error_m": 5e-05,
+          "orientation_error_rad": 0.02941
+        },
+        "home_by_margin": [
+          {
+            "start": "default",
+            "qpos": [
+              -0.292337,
+              -1.661877,
+              1.859376,
+              -1.713947,
+              -1.586923,
+              1.249
+            ],
+            "limit_margin": 0.2041,
+            "position_error_m": 5e-05,
+            "orientation_error_rad": 0.02941
+          }
+        ]
+      },
+      "KITCHEN_SCENE2": {
+        "tasks": [
+          "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+          "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+          "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet"
+        ],
+        "base_xpos": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "offset_from_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "search_center": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "coarse_best_offset": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "bases_excluded_by_body_check": {
+          "coarse": 40,
+          "fine": 10
+        },
+        "body_check": {
+          "ok": true,
+          "worst_scene_m": 0.0,
+          "worst_floor_m": -0.0055,
+          "closest_scene_pair": [
+            "mount0_pedestal_col",
+            "table_collision"
+          ]
+        },
+        "reachability": {
+          "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 1.0,
+          "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 1.0,
+          "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 1.0
+        },
+        "passing": true,
+        "home_qpos": [
+          -0.292337,
+          -1.661877,
+          1.859376,
+          -1.713947,
+          -1.586923,
+          1.249
+        ],
+        "home_default": {
+          "start": "default",
+          "qpos": [
+            -0.292337,
+            -1.661877,
+            1.859376,
+            -1.713947,
+            -1.586923,
+            1.249
+          ],
+          "limit_margin": 0.2041,
+          "position_error_m": 5e-05,
+          "orientation_error_rad": 0.02941
+        },
+        "home_by_margin": [
+          {
+            "start": "default",
+            "qpos": [
+              -0.292337,
+              -1.661877,
+              1.859376,
+              -1.713947,
+              -1.586923,
+              1.249
+            ],
+            "limit_margin": 0.2041,
+            "position_error_m": 5e-05,
+            "orientation_error_rad": 0.02941
+          }
+        ]
+      },
+      "KITCHEN_SCENE5": {
+        "tasks": [
+          "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet"
+        ],
+        "base_xpos": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "offset_from_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "search_center": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "coarse_best_offset": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "bases_excluded_by_body_check": {
+          "coarse": 40,
+          "fine": 10
+        },
+        "body_check": {
+          "ok": true,
+          "worst_scene_m": 0.0,
+          "worst_floor_m": -0.0055,
+          "closest_scene_pair": [
+            "mount0_pedestal_col",
+            "table_collision"
+          ]
+        },
+        "reachability": {
+          "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 1.0
+        },
+        "passing": true,
+        "home_qpos": [
+          -0.292337,
+          -1.661877,
+          1.859376,
+          -1.713947,
+          -1.586923,
+          1.249
+        ],
+        "home_default": {
+          "start": "default",
+          "qpos": [
+            -0.292337,
+            -1.661877,
+            1.859376,
+            -1.713947,
+            -1.586923,
+            1.249
+          ],
+          "limit_margin": 0.2041,
+          "position_error_m": 5e-05,
+          "orientation_error_rad": 0.02941
+        },
+        "home_by_margin": [
+          {
+            "start": "default",
+            "qpos": [
+              -0.292337,
+              -1.661877,
+              1.859376,
+              -1.713947,
+              -1.586923,
+              1.249
+            ],
+            "limit_margin": 0.2041,
+            "position_error_m": 5e-05,
+            "orientation_error_rad": 0.02941
+          }
+        ]
+      },
+      "KITCHEN_SCENE4": {
+        "tasks": [
+          "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet"
+        ],
+        "base_xpos": [
+          -0.66,
+          0.1,
+          0.912
+        ],
+        "offset_from_center": [
+          0.0,
+          0.1,
+          0.0
+        ],
+        "search_center": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "coarse_best_offset": [
+          -0.0,
+          0.1,
+          0.0
+        ],
+        "bases_excluded_by_body_check": {
+          "coarse": 40,
+          "fine": 12
+        },
+        "body_check": {
+          "ok": true,
+          "worst_scene_m": -0.0004,
+          "worst_floor_m": -0.0055,
+          "closest_scene_pair": [
+            "mount0_pedestal_col",
+            "table_collision"
+          ]
+        },
+        "reachability": {
+          "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 0.9782
+        },
+        "passing": true,
+        "home_qpos": [
+          -0.497277,
+          -1.635132,
+          1.836086,
+          -1.721865,
+          -1.597677,
+          1.069
+        ],
+        "home_default": {
+          "start": "default",
+          "qpos": [
+            -0.497277,
+            -1.635132,
+            1.836086,
+            -1.721865,
+            -1.597677,
+            1.069
+          ],
+          "limit_margin": 0.2078,
+          "position_error_m": 4e-05,
+          "orientation_error_rad": 0.00471
+        },
+        "home_by_margin": [
+          {
+            "start": "default",
+            "qpos": [
+              -0.497277,
+              -1.635132,
+              1.836086,
+              -1.721865,
+              -1.597677,
+              1.069
+            ],
+            "limit_margin": 0.2078,
+            "position_error_m": 4e-05,
+            "orientation_error_rad": 0.00471
+          }
+        ]
+      },
+      "KITCHEN_SCENE1": {
+        "tasks": [
+          "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it"
+        ],
+        "base_xpos": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "offset_from_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "search_center": [
+          -0.66,
+          0.0,
+          0.912
+        ],
+        "coarse_best_offset": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "bases_excluded_by_body_check": {
+          "coarse": 40,
+          "fine": 10
+        },
+        "body_check": {
+          "ok": true,
+          "worst_scene_m": 0.0,
+          "worst_floor_m": -0.0055,
+          "closest_scene_pair": [
+            "mount0_pedestal_col",
+            "table_collision"
+          ]
+        },
+        "reachability": {
+          "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 0.9932
+        },
+        "passing": true,
+        "home_qpos": [
+          -0.292337,
+          -1.661877,
+          1.859376,
+          -1.713947,
+          -1.586923,
+          1.249
+        ],
+        "home_default": {
+          "start": "default",
+          "qpos": [
+            -0.292337,
+            -1.661877,
+            1.859376,
+            -1.713947,
+            -1.586923,
+            1.249
+          ],
+          "limit_margin": 0.2041,
+          "position_error_m": 5e-05,
+          "orientation_error_rad": 0.02941
+        },
+        "home_by_margin": [
+          {
+            "start": "default",
+            "qpos": [
+              -0.292337,
+              -1.661877,
+              1.859376,
+              -1.713947,
+              -1.586923,
+              1.249
+            ],
+            "limit_margin": 0.2041,
+            "position_error_m": 5e-05,
+            "orientation_error_rad": 0.02941
+          }
+        ]
+      },
+      "STUDY_SCENE2": {
+        "tasks": [
+          "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy"
+        ],
+        "base_xpos": [
+          -0.9,
+          0.0,
+          0.912
+        ],
+        "offset_from_center": [
+          -0.15,
+          0.0,
+          0.0
+        ],
+        "search_center": [
+          -0.75,
+          0.0,
+          0.912
+        ],
+        "coarse_best_offset": [
+          -0.15,
+          -0.0,
+          0.0
+        ],
+        "bases_excluded_by_body_check": {
+          "coarse": 63,
+          "fine": 5
+        },
+        "body_check": {
+          "ok": true,
+          "worst_scene_m": 0.0406,
+          "worst_floor_m": -0.0055,
+          "closest_scene_pair": [
+            "mount0_pedestal_col",
+            ""
+          ]
+        },
+        "reachability": {
+          "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 1.0
+        },
+        "passing": true,
+        "home_qpos": [
+          -0.219593,
+          -1.299703,
+          1.461248,
+          -1.676913,
+          -1.583072,
+          1.350799
+        ],
+        "home_default": {
+          "start": "default",
+          "qpos": [
+            -0.219593,
+            -1.299703,
+            1.461248,
+            -1.676913,
+            -1.583072,
+            1.350799
+          ],
+          "limit_margin": 0.2674,
+          "position_error_m": 2e-05,
+          "orientation_error_rad": 0.00027
+        },
+        "home_by_margin": [
+          {
+            "start": "default",
+            "qpos": [
+              -0.219593,
+              -1.299703,
+              1.461248,
+              -1.676913,
+              -1.583072,
+              1.350799
+            ],
+            "limit_margin": 0.2674,
+            "position_error_m": 2e-05,
+            "orientation_error_rad": 0.00027
+          }
+        ]
+      }
+    },
+    "gr1_fixed": {
+      "libero_goal": {
+        "tasks": [
+          "put_the_bowl_on_the_stove",
+          "put_the_cream_cheese_in_the_bowl",
+          "turn_on_the_stove"
+        ],
+        "base_xpos": [
+          -0.555,
+          0.28,
+          0.95
+        ],
+        "offset_from_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "search_center": [
+          -0.555,
+          0.28,
+          0.95
+        ],
+        "coarse_best_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bases_excluded_by_body_check": {
+          "coarse": 12,
+          "fine": 14
+        },
+        "body_check": {
+          "ok": true,
+          "worst_scene_m": 0.0,
+          "worst_floor_m": -0.013,
+          "closest_scene_pair": [
+            "robot0_gr1_geom_1",
+            "flat_stove_1_g11"
+          ]
+        },
+        "reachability": {
+          "put_the_bowl_on_the_stove": 1.0,
+          "put_the_cream_cheese_in_the_bowl": 1.0,
+          "turn_on_the_stove": 0.9635
+        },
+        "passing": true,
+        "home_qpos": [
+          0.268724,
+          -1.726747,
+          -0.502933,
+          -2.249867,
+          -1.343046,
+          0.881046,
+          1.213175
+        ],
+        "home_default": {
+          "start": "default",
+          "qpos": [
+            0.268724,
+            -1.726747,
+            -0.502933,
+            -2.249867,
+            -1.343046,
+            0.881046,
+            1.213175
+          ],
+          "limit_margin": 0.0956,
+          "position_error_m": 0.00118,
+          "orientation_error_rad": 0.00336
+        },
+        "home_by_margin": [
+          {
+            "start": "seed_20",
+            "qpos": [
+              -0.278489,
+              -2.280933,
+              0.374457,
+              -2.113271,
+              -1.006422,
+              0.750489,
+              0.402179
+            ],
+            "limit_margin": 0.2397,
+            "position_error_m": 0.00016,
+            "orientation_error_rad": 0.00053
+          },
+          {
+            "start": "seed_39",
+            "qpos": [
+              -0.940273,
+              -1.943896,
+              0.787176,
+              -2.054614,
+              -1.243388,
+              0.85875,
+              0.92361
+            ],
+            "limit_margin": 0.1921,
+            "position_error_m": 0.00013,
+            "orientation_error_rad": 0.00047
+          },
+          {
+            "start": "seed_12",
+            "qpos": [
+              -1.320747,
+              -1.919159,
+              1.115754,
+              -2.024152,
+              -1.320981,
+              0.864522,
+              0.985064
+            ],
+            "limit_margin": 0.1716,
+            "position_error_m": 0.00056,
+            "orientation_error_rad": 0.00089
+          },
+          {
+            "start": "seed_32",
+            "qpos": [
+              1.678931,
+              -1.77874,
+              -1.981397,
+              -2.314314,
+              -1.492439,
+              0.868254,
+              1.004308
+            ],
+            "limit_margin": 0.1652,
+            "position_error_m": 0.00012,
+            "orientation_error_rad": 0.00062
+          },
+          {
+            "start": "seed_18",
+            "qpos": [
+              1.647699,
+              -1.779435,
+              -1.946783,
+              -2.316619,
+              -1.485734,
+              0.867736,
+              1.006124
+            ],
+            "limit_margin": 0.1646,
+            "position_error_m": 0.00022,
+            "orientation_error_rad": 0.00015
+          }
+        ]
+      },
+      "KITCHEN_SCENE2": {
+        "tasks": [
+          "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+          "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+          "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet"
+        ],
+        "base_xpos": [
+          -0.555,
+          0.255,
+          0.95
+        ],
+        "offset_from_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "search_center": [
+          -0.555,
+          0.255,
+          0.95
+        ],
+        "coarse_best_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bases_excluded_by_body_check": {
+          "coarse": 12,
+          "fine": 12
+        },
+        "body_check": {
+          "ok": true,
+          "worst_scene_m": 0.0,
+          "worst_floor_m": -0.013,
+          "closest_scene_pair": [
+            "robot0_gr1_geom_1",
+            "table_collision"
+          ]
+        },
+        "reachability": {
+          "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": 1.0,
+          "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": 0.9948,
+          "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0.9899
+        },
+        "passing": true,
+        "home_qpos": [
+          -0.078356,
+          -1.885622,
+          -0.100826,
+          -2.232407,
+          -1.298777,
+          0.761017,
+          1.06577
+        ],
+        "home_default": {
+          "start": "default",
+          "qpos": [
+            -0.078356,
+            -1.885622,
+            -0.100826,
+            -2.232407,
+            -1.298777,
+            0.761017,
+            1.06577
+          ],
+          "limit_margin": 0.1447,
+          "position_error_m": 0.00049,
+          "orientation_error_rad": 0.00078
+        },
+        "home_by_margin": [
+          {
+            "start": "seed_20",
+            "qpos": [
+              -0.142312,
+              -2.444273,
+              0.260838,
+              -2.169721,
+              -1.082775,
+              0.652938,
+              0.31064
+            ],
+            "limit_margin": 0.1852,
+            "position_error_m": 0.00158,
+            "orientation_error_rad": 0.00636
+          },
+          {
+            "start": "default",
+            "qpos": [
+              -0.078356,
+              -1.885622,
+              -0.100826,
+              -2.232407,
+              -1.298777,
+              0.761017,
+              1.06577
+            ],
+            "limit_margin": 0.1447,
+            "position_error_m": 0.00049,
+            "orientation_error_rad": 0.00078
+          },
+          {
+            "start": "seed_27",
+            "qpos": [
+              -0.115098,
+              -1.875032,
+              -0.069392,
+              -2.228175,
+              -1.297913,
+              0.766413,
+              1.075382
+            ],
+            "limit_margin": 0.1415,
+            "position_error_m": 0.00086,
+            "orientation_error_rad": 0.00461
+          },
+          {
+            "start": "seed_33",
+            "qpos": [
+              0.105474,
+              -1.87268,
+              -0.295404,
+              -2.261657,
+              -1.313396,
+              0.760878,
+              1.086215
+            ],
+            "limit_margin": 0.1379,
+            "position_error_m": 0.00014,
+            "orientation_error_rad": 0.00075
+          },
+          {
+            "start": "seed_19",
+            "qpos": [
+              0.15718,
+              -1.87119,
+              -0.349762,
+              -2.269618,
+              -1.318915,
+              0.760132,
+              1.089907
+            ],
+            "limit_margin": 0.1367,
+            "position_error_m": 9e-05,
+            "orientation_error_rad": 0.00022
+          }
+        ]
+      },
+      "KITCHEN_SCENE5": {
+        "tasks": [
+          "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet"
+        ],
+        "base_xpos": [
+          -0.555,
+          0.105,
+          0.95
+        ],
+        "offset_from_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "search_center": [
+          -0.555,
+          0.10500000000000001,
+          0.95
+        ],
+        "coarse_best_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bases_excluded_by_body_check": {
+          "coarse": 10,
+          "fine": 10
+        },
+        "body_check": {
+          "ok": true,
+          "worst_scene_m": 0.0,
+          "worst_floor_m": -0.013,
+          "closest_scene_pair": [
+            "robot0_gr1_geom_52",
+            "table_collision"
+          ]
+        },
+        "reachability": {
+          "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 1.0
+        },
+        "passing": true,
+        "home_qpos": [
+          -1.745754,
+          -1.129505,
+          1.136371,
+          -2.038004,
+          -1.615087,
+          0.087199,
+          1.498
+        ],
+        "home_default": {
+          "start": "default",
+          "qpos": [
+            -1.745754,
+            -1.129505,
+            1.136371,
+            -2.038004,
+            -1.615087,
+            0.087199,
+            1.498
+          ],
+          "limit_margin": 0.0007,
+          "position_error_m": 0.00177,
+          "orientation_error_rad": 0.01227
+        },
+        "home_by_margin": [
+          {
+            "start": "seed_49",
+            "qpos": [
+              0.574959,
+              -2.557211,
+              -1.047791,
+              -2.326084,
+              -1.788079,
+              0.208906,
+              0.970593
+            ],
+            "limit_margin": 0.1476,
+            "position_error_m": 0.00019,
+            "orientation_error_rad": 0.00235
+          },
+          {
+            "start": "seed_8",
+            "qpos": [
+              0.469011,
+              -2.597518,
+              -0.916356,
+              -2.313308,
+              -1.794601,
+              0.235912,
+              0.896111
+            ],
+            "limit_margin": 0.1342,
+            "position_error_m": 0.00119,
+            "orientation_error_rad": 0.0017
+          },
+          {
+            "start": "seed_54",
+            "qpos": [
+              0.461843,
+              -2.600846,
+              -0.906573,
+              -2.312403,
+              -1.794332,
+              0.238107,
+              0.889746
+            ],
+            "limit_margin": 0.1331,
+            "position_error_m": 0.00115,
+            "orientation_error_rad": 0.0017
+          },
+          {
+            "start": "seed_0",
+            "qpos": [
+              0.441752,
+              -2.610268,
+              -0.88201,
+              -2.310272,
+              -1.79622,
+              0.243054,
+              0.874762
+            ],
+            "limit_margin": 0.1299,
+            "position_error_m": 0.00139,
+            "orientation_error_rad": 0.00193
+          },
+          {
+            "start": "seed_38",
+            "qpos": [
+              0.800992,
+              -2.507944,
+              -1.341962,
+              -2.340613,
+              -1.796352,
+              0.164416,
+              1.125403
+            ],
+            "limit_margin": 0.1249,
+            "position_error_m": 0.00018,
+            "orientation_error_rad": 0.00035
+          }
+        ]
+      },
+      "KITCHEN_SCENE4": {
+        "tasks": [
+          "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet"
+        ],
+        "base_xpos": [
+          -0.555,
+          0.255,
+          0.95
+        ],
+        "offset_from_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "search_center": [
+          -0.555,
+          0.255,
+          0.95
+        ],
+        "coarse_best_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bases_excluded_by_body_check": {
+          "coarse": 12,
+          "fine": 12
+        },
+        "body_check": {
+          "ok": true,
+          "worst_scene_m": 0.0,
+          "worst_floor_m": -0.013,
+          "closest_scene_pair": [
+            "robot0_gr1_geom_1",
+            "table_collision"
+          ]
+        },
+        "reachability": {
+          "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": 0.9927
+        },
+        "passing": true,
+        "home_qpos": [
+          -0.078356,
+          -1.885622,
+          -0.100826,
+          -2.232407,
+          -1.298777,
+          0.761017,
+          1.06577
+        ],
+        "home_default": {
+          "start": "default",
+          "qpos": [
+            -0.078356,
+            -1.885622,
+            -0.100826,
+            -2.232407,
+            -1.298777,
+            0.761017,
+            1.06577
+          ],
+          "limit_margin": 0.1447,
+          "position_error_m": 0.00049,
+          "orientation_error_rad": 0.00078
+        },
+        "home_by_margin": [
+          {
+            "start": "seed_20",
+            "qpos": [
+              -0.142312,
+              -2.444273,
+              0.260838,
+              -2.169721,
+              -1.082775,
+              0.652938,
+              0.31064
+            ],
+            "limit_margin": 0.1852,
+            "position_error_m": 0.00158,
+            "orientation_error_rad": 0.00636
+          },
+          {
+            "start": "default",
+            "qpos": [
+              -0.078356,
+              -1.885622,
+              -0.100826,
+              -2.232407,
+              -1.298777,
+              0.761017,
+              1.06577
+            ],
+            "limit_margin": 0.1447,
+            "position_error_m": 0.00049,
+            "orientation_error_rad": 0.00078
+          },
+          {
+            "start": "seed_27",
+            "qpos": [
+              -0.115098,
+              -1.875032,
+              -0.069392,
+              -2.228175,
+              -1.297913,
+              0.766413,
+              1.075382
+            ],
+            "limit_margin": 0.1415,
+            "position_error_m": 0.00086,
+            "orientation_error_rad": 0.00461
+          },
+          {
+            "start": "seed_33",
+            "qpos": [
+              0.105474,
+              -1.87268,
+              -0.295404,
+              -2.261657,
+              -1.313396,
+              0.760878,
+              1.086215
+            ],
+            "limit_margin": 0.1379,
+            "position_error_m": 0.00014,
+            "orientation_error_rad": 0.00075
+          },
+          {
+            "start": "seed_19",
+            "qpos": [
+              0.15718,
+              -1.87119,
+              -0.349762,
+              -2.269618,
+              -1.318915,
+              0.760132,
+              1.089907
+            ],
+            "limit_margin": 0.1367,
+            "position_error_m": 9e-05,
+            "orientation_error_rad": 0.00022
+          }
+        ]
+      },
+      "KITCHEN_SCENE1": {
+        "tasks": [
+          "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it"
+        ],
+        "base_xpos": [
+          -0.555,
+          0.18,
+          0.95
+        ],
+        "offset_from_center": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "search_center": [
+          -0.555,
+          0.22999999999999998,
+          0.95
+        ],
+        "coarse_best_offset": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "bases_excluded_by_body_check": {
+          "coarse": 11,
+          "fine": 10
+        },
+        "body_check": {
+          "ok": true,
+          "worst_scene_m": 0.0,
+          "worst_floor_m": -0.013,
+          "closest_scene_pair": [
+            "robot0_gr1_geom_39",
+            "table_collision"
+          ]
+        },
+        "reachability": {
+          "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 0.9824
+        },
+        "passing": true,
+        "home_qpos": [
+          -1.352881,
+          -1.437839,
+          0.872848,
+          -2.133186,
+          -1.547743,
+          0.387469,
+          1.498
+        ],
+        "home_default": {
+          "start": "default",
+          "qpos": [
+            -1.352881,
+            -1.437839,
+            0.872848,
+            -2.133186,
+            -1.547743,
+            0.387469,
+            1.498
+          ],
+          "limit_margin": 0.0007,
+          "position_error_m": 0.00179,
+          "orientation_error_rad": 0.01245
+        },
+        "home_by_margin": [
+          {
+            "start": "seed_33",
+            "qpos": [
+              0.25461,
+              -2.3399,
+              -0.466832,
+              -2.335692,
+              -1.484988,
+              0.465726,
+              0.811053
+            ],
+            "limit_margin": 0.22,
+            "position_error_m": 0.00087,
+            "orientation_error_rad": 0.0101
+          },
+          {
+            "start": "seed_59",
+            "qpos": [
+              0.362354,
+              -2.274046,
+              -0.613592,
+              -2.356488,
+              -1.511133,
+              0.445652,
+              0.907363
+            ],
+            "limit_margin": 0.1975,
+            "position_error_m": 0.00073,
+            "orientation_error_rad": 0.00448
+          },
+          {
+            "start": "seed_27",
+            "qpos": [
+              0.155227,
+              -2.421679,
+              -0.328839,
+              -2.312455,
+              -1.474546,
+              0.476862,
+              0.702958
+            ],
+            "limit_margin": 0.1928,
+            "position_error_m": 0.00178,
+            "orientation_error_rad": 0.00565
+          },
+          {
+            "start": "seed_15",
+            "qpos": [
+              0.144498,
+              -2.429597,
+              -0.306686,
+              -2.321902,
+              -1.469451,
+              0.46281,
+              0.693326
+            ],
+            "limit_margin": 0.1901,
+            "position_error_m": 0.00196,
+            "orientation_error_rad": 0.00342
+          },
+          {
+            "start": "seed_16",
+            "qpos": [
+              0.147735,
+              -2.438705,
+              -0.309905,
+              -2.311326,
+              -1.472561,
+              0.470927,
+              0.686543
+            ],
+            "limit_margin": 0.1871,
+            "position_error_m": 0.00055,
+            "orientation_error_rad": 0.00128
+          }
+        ]
+      },
+      "STUDY_SCENE2": {
+        "tasks": [
+          "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy"
+        ],
+        "base_xpos": [
+          -0.795,
+          0.105,
+          0.95
+        ],
+        "offset_from_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "search_center": [
+          -0.795,
+          0.10500000000000001,
+          0.95
+        ],
+        "coarse_best_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bases_excluded_by_body_check": {
+          "coarse": 10,
+          "fine": 10
+        },
+        "body_check": {
+          "ok": true,
+          "worst_scene_m": 0.0,
+          "worst_floor_m": -0.013,
+          "closest_scene_pair": [
+            "robot0_gr1_geom_54",
+            ""
+          ]
+        },
+        "reachability": {
+          "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": 0.9321
+        },
+        "passing": true,
+        "home_qpos": [
+          -1.894607,
+          -0.942094,
+          1.252306,
+          -1.280389,
+          -1.65938,
+          0.626599,
+          1.498
+        ],
+        "home_default": {
+          "start": "default",
+          "qpos": [
+            -1.894607,
+            -0.942094,
+            1.252306,
+            -1.280389,
+            -1.65938,
+            0.626599,
+            1.498
+          ],
+          "limit_margin": 0.0007,
+          "position_error_m": 0.0018,
+          "orientation_error_rad": 0.01248
+        },
+        "home_by_margin": [
+          {
+            "start": "seed_3",
+            "qpos": [
+              -2.206343,
+              -0.962242,
+              1.754547,
+              -1.281309,
+              -1.82823,
+              0.671556,
+              1.194678
+            ],
+            "limit_margin": 0.1018,
+            "position_error_m": 0.00058,
+            "orientation_error_rad": 0.00392
+          },
+          {
+            "start": "seed_28",
+            "qpos": [
+              -2.418622,
+              -0.897018,
+              2.106228,
+              -1.294688,
+              -1.944212,
+              0.721492,
+              0.967456
+            ],
+            "limit_margin": 0.0969,
+            "position_error_m": 6e-05,
+            "orientation_error_rad": 0.00022
+          },
+          {
+            "start": "seed_26",
+            "qpos": [
+              -2.4239,
+              -0.894561,
+              2.113321,
+              -1.293844,
+              -1.949103,
+              0.723118,
+              0.965305
+            ],
+            "limit_margin": 0.096,
+            "position_error_m": 0.0006,
+            "orientation_error_rad": 0.00102
+          },
+          {
+            "start": "seed_38",
+            "qpos": [
+              0.849209,
+              -2.750455,
+              -1.261319,
+              -1.587289,
+              -1.778696,
+              0.690728,
+              1.111521
+            ],
+            "limit_margin": 0.0832,
+            "position_error_m": 3e-05,
+            "orientation_error_rad": 9e-05
+          },
+          {
+            "start": "seed_15",
+            "qpos": [
+              -2.521808,
+              -0.839142,
+              2.289715,
+              -1.312342,
+              -1.994356,
+              0.75391,
+              0.829733
+            ],
+            "limit_margin": 0.0797,
+            "position_error_m": 0.00045,
+            "orientation_error_rad": 0.00081
+          }
+        ]
+      }
+    }
+  },
+  "seconds": 588.3
+}

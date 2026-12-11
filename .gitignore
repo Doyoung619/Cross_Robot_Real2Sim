@@ -8,6 +8,7 @@ __pycache__/
 .runs.lock
 runs/
 data/source/
+data/source
 data/human/*
 !data/human/README.md
 *.hdf5

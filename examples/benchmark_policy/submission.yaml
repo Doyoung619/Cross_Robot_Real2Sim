@@ -1,0 +1,12 @@
+# Declaration for one method (spec §11). Every key is required.
+method: hold_still_example
+interface: cartesian                  # only cartesian for now
+access_level: obs                     # obs | privileged (what practice episodes may read, spec §7.3)
+pretrained_model: none                # e.g. lerobot/smolvla_libero@<revision>
+extra_data: none                      # anything beyond the LIBERO Panda demos -> separate track
+checkpoint_rule: last checkpoint after the declared training schedule
+actions_executed_per_query: 1         # with action chunks: how many to run before asking again
+entrypoint: policy:make_policy        # module:function returning an object with reset() and act()
+# The Python that runs your policy (your own environment, e.g. with PyTorch). It needs only numpy
+# on top of your packages. "inprocess" runs it inside the benchmark's Python (numpy-only policies).
+python: /mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/bin/python

@@ -1,0 +1,2049 @@
+{
+  "created_utc": "20261211T070932Z",
+  "demos_per_cell": 10,
+  "pass_rule": ">= 1 held success",
+  "cells": [
+    {
+      "robot": "panda",
+      "task": "put_the_bowl_on_the_stove",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 102,
+          "worst_tracking_m": 0.0108
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 112,
+          "worst_tracking_m": 0.0098
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 110,
+          "worst_tracking_m": 0.0168
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 104,
+          "worst_tracking_m": 0.0176
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 111,
+          "worst_tracking_m": 0.0126
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 108,
+          "worst_tracking_m": 0.0114
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 120,
+          "worst_tracking_m": 0.0153
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 100,
+          "worst_tracking_m": 0.0193
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 110,
+          "worst_tracking_m": 0.0252
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 102,
+          "worst_tracking_m": 0.0214
+        }
+      ],
+      "successes": 10,
+      "passed": true
+    },
+    {
+      "robot": "ur5e",
+      "task": "put_the_bowl_on_the_stove",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 101,
+          "worst_tracking_m": 0.0177
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 107,
+          "worst_tracking_m": 0.0162
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 111,
+          "worst_tracking_m": 0.021
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 103,
+          "worst_tracking_m": 0.0176
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 101,
+          "worst_tracking_m": 0.0155
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 107,
+          "worst_tracking_m": 0.0142
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 119,
+          "worst_tracking_m": 0.0177
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 102,
+          "worst_tracking_m": 0.0194
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 107,
+          "worst_tracking_m": 0.0252
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 104,
+          "worst_tracking_m": 0.0214
+        }
+      ],
+      "successes": 10,
+      "passed": true
+    },
+    {
+      "robot": "gr1_fixed",
+      "task": "put_the_bowl_on_the_stove",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 104,
+          "worst_tracking_m": 0.0214
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 108,
+          "worst_tracking_m": 0.0367
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 117,
+          "worst_tracking_m": 0.025
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 104,
+          "worst_tracking_m": 0.0177
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 109,
+          "worst_tracking_m": 0.0219
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 107,
+          "worst_tracking_m": 0.0204
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 110,
+          "worst_tracking_m": 0.0177
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 100,
+          "worst_tracking_m": 0.0247
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 109,
+          "worst_tracking_m": 0.0251
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 101,
+          "worst_tracking_m": 0.0214
+        }
+      ],
+      "successes": 10,
+      "passed": true
+    },
+    {
+      "robot": "panda",
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 100,
+          "worst_tracking_m": 0.0141
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 121,
+          "worst_tracking_m": 0.0219
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 111,
+          "worst_tracking_m": 0.0053
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 112,
+          "worst_tracking_m": 0.0084
+        },
+        {
+          "demo": "demo_4",
+          "held_success": false,
+          "steps": 155,
+          "worst_tracking_m": 0.0209
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 100,
+          "worst_tracking_m": 0.0118
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 118,
+          "worst_tracking_m": 0.0167
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 102,
+          "worst_tracking_m": 0.0188
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 107,
+          "worst_tracking_m": 0.0273
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 103,
+          "worst_tracking_m": 0.0129
+        }
+      ],
+      "successes": 9,
+      "passed": true
+    },
+    {
+      "robot": "ur5e",
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 97,
+          "worst_tracking_m": 0.0249
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 118,
+          "worst_tracking_m": 0.0219
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 108,
+          "worst_tracking_m": 0.0119
+        },
+        {
+          "demo": "demo_3",
+          "held_success": false,
+          "steps": 165,
+          "worst_tracking_m": 0.016
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 97,
+          "worst_tracking_m": 0.0263
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 96,
+          "worst_tracking_m": 0.0209
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 125,
+          "worst_tracking_m": 0.0167
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 98,
+          "worst_tracking_m": 0.0254
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 104,
+          "worst_tracking_m": 0.0273
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 101,
+          "worst_tracking_m": 0.0325
+        }
+      ],
+      "successes": 9,
+      "passed": true
+    },
+    {
+      "robot": "gr1_fixed",
+      "task": "put_the_cream_cheese_in_the_bowl",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 97,
+          "worst_tracking_m": 0.022
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 118,
+          "worst_tracking_m": 0.0452
+        },
+        {
+          "demo": "demo_2",
+          "held_success": false,
+          "steps": 164,
+          "worst_tracking_m": 0.0327
+        },
+        {
+          "demo": "demo_3",
+          "held_success": false,
+          "steps": 165,
+          "worst_tracking_m": 0.0345
+        },
+        {
+          "demo": "demo_4",
+          "held_success": false,
+          "steps": 155,
+          "worst_tracking_m": 0.0588
+        },
+        {
+          "demo": "demo_5",
+          "held_success": false,
+          "steps": 153,
+          "worst_tracking_m": 0.0285
+        },
+        {
+          "demo": "demo_6",
+          "held_success": false,
+          "steps": 171,
+          "worst_tracking_m": 0.0211
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 92,
+          "worst_tracking_m": 0.0236
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 104,
+          "worst_tracking_m": 0.0322
+        },
+        {
+          "demo": "demo_9",
+          "held_success": false,
+          "steps": 156,
+          "worst_tracking_m": 0.0396
+        }
+      ],
+      "successes": 4,
+      "passed": true
+    },
+    {
+      "robot": "panda",
+      "task": "turn_on_the_stove",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 88,
+          "worst_tracking_m": 0.0167
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 104,
+          "worst_tracking_m": 0.0166
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 97,
+          "worst_tracking_m": 0.0063
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 94,
+          "worst_tracking_m": 0.0213
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 101,
+          "worst_tracking_m": 0.0179
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 100,
+          "worst_tracking_m": 0.0047
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 100,
+          "worst_tracking_m": 0.0117
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 104,
+          "worst_tracking_m": 0.0197
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 94,
+          "worst_tracking_m": 0.0145
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 85,
+          "worst_tracking_m": 0.0095
+        }
+      ],
+      "successes": 10,
+      "passed": true
+    },
+    {
+      "robot": "ur5e",
+      "task": "turn_on_the_stove",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 85,
+          "worst_tracking_m": 0.0253
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 103,
+          "worst_tracking_m": 0.0197
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 95,
+          "worst_tracking_m": 0.0132
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 93,
+          "worst_tracking_m": 0.0214
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 102,
+          "worst_tracking_m": 0.0179
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 94,
+          "worst_tracking_m": 0.0134
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 99,
+          "worst_tracking_m": 0.0117
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 97,
+          "worst_tracking_m": 0.0287
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 90,
+          "worst_tracking_m": 0.0156
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 85,
+          "worst_tracking_m": 0.0119
+        }
+      ],
+      "successes": 10,
+      "passed": true
+    },
+    {
+      "robot": "gr1_fixed",
+      "task": "turn_on_the_stove",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 85,
+          "worst_tracking_m": 0.0347
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 108,
+          "worst_tracking_m": 0.0225
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 93,
+          "worst_tracking_m": 0.0323
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 96,
+          "worst_tracking_m": 0.0281
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 104,
+          "worst_tracking_m": 0.018
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 94,
+          "worst_tracking_m": 0.0217
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 102,
+          "worst_tracking_m": 0.0306
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 96,
+          "worst_tracking_m": 0.0332
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 100,
+          "worst_tracking_m": 0.0222
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 85,
+          "worst_tracking_m": 0.0318
+        }
+      ],
+      "successes": 10,
+      "passed": true
+    },
+    {
+      "robot": "panda",
+      "task": "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 146,
+          "worst_tracking_m": 0.0267
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 129,
+          "worst_tracking_m": 0.0106
+        },
+        {
+          "demo": "demo_2",
+          "held_success": false,
+          "steps": 183,
+          "worst_tracking_m": 0.0175
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 117,
+          "worst_tracking_m": 0.0327
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 117,
+          "worst_tracking_m": 0.0096
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 127,
+          "worst_tracking_m": 0.0167
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 110,
+          "worst_tracking_m": 0.0185
+        },
+        {
+          "demo": "demo_7",
+          "held_success": false,
+          "steps": 180,
+          "worst_tracking_m": 0.0166
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 123,
+          "worst_tracking_m": 0.0171
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 131,
+          "worst_tracking_m": 0.0104
+        }
+      ],
+      "successes": 8,
+      "passed": true
+    },
+    {
+      "robot": "ur5e",
+      "task": "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 136,
+          "worst_tracking_m": 0.0267
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 122,
+          "worst_tracking_m": 0.0106
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 120,
+          "worst_tracking_m": 0.014
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 118,
+          "worst_tracking_m": 0.0328
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 122,
+          "worst_tracking_m": 0.0175
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 130,
+          "worst_tracking_m": 0.0165
+        },
+        {
+          "demo": "demo_6",
+          "held_success": false,
+          "steps": 167,
+          "worst_tracking_m": 0.0185
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 92,
+          "worst_tracking_m": 0.0217
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 122,
+          "worst_tracking_m": 0.0167
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 130,
+          "worst_tracking_m": 0.019
+        }
+      ],
+      "successes": 9,
+      "passed": true
+    },
+    {
+      "robot": "gr1_fixed",
+      "task": "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": false,
+          "steps": 198,
+          "worst_tracking_m": 0.0875
+        },
+        {
+          "demo": "demo_1",
+          "held_success": false,
+          "steps": 182,
+          "worst_tracking_m": 0.0798
+        },
+        {
+          "demo": "demo_2",
+          "held_success": false,
+          "steps": 183,
+          "worst_tracking_m": 0.1001
+        },
+        {
+          "demo": "demo_3",
+          "held_success": false,
+          "steps": 170,
+          "worst_tracking_m": 0.1225
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 110,
+          "worst_tracking_m": 0.0587
+        },
+        {
+          "demo": "demo_5",
+          "held_success": false,
+          "steps": 173,
+          "worst_tracking_m": 0.1127
+        },
+        {
+          "demo": "demo_6",
+          "held_success": false,
+          "steps": 167,
+          "worst_tracking_m": 0.0821
+        },
+        {
+          "demo": "demo_7",
+          "held_success": false,
+          "steps": 180,
+          "worst_tracking_m": 0.0951
+        },
+        {
+          "demo": "demo_8",
+          "held_success": false,
+          "steps": 174,
+          "worst_tracking_m": 0.1057
+        },
+        {
+          "demo": "demo_9",
+          "held_success": false,
+          "steps": 183,
+          "worst_tracking_m": 0.1024
+        }
+      ],
+      "successes": 1,
+      "passed": true
+    },
+    {
+      "robot": "panda",
+      "task": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 116,
+          "worst_tracking_m": 0.0083
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 118,
+          "worst_tracking_m": 0.0235
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 133,
+          "worst_tracking_m": 0.0145
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 118,
+          "worst_tracking_m": 0.007
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 159,
+          "worst_tracking_m": 0.025
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 130,
+          "worst_tracking_m": 0.0126
+        },
+        {
+          "demo": "demo_6",
+          "held_success": false,
+          "steps": 163,
+          "worst_tracking_m": 0.0158
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 107,
+          "worst_tracking_m": 0.0226
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 122,
+          "worst_tracking_m": 0.0131
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 107,
+          "worst_tracking_m": 0.0209
+        }
+      ],
+      "successes": 9,
+      "passed": true
+    },
+    {
+      "robot": "ur5e",
+      "task": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 120,
+          "worst_tracking_m": 0.0187
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 120,
+          "worst_tracking_m": 0.0238
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 134,
+          "worst_tracking_m": 0.0162
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 123,
+          "worst_tracking_m": 0.0072
+        },
+        {
+          "demo": "demo_4",
+          "held_success": false,
+          "steps": 212,
+          "worst_tracking_m": 0.025
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 126,
+          "worst_tracking_m": 0.0163
+        },
+        {
+          "demo": "demo_6",
+          "held_success": false,
+          "steps": 163,
+          "worst_tracking_m": 0.018
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 116,
+          "worst_tracking_m": 0.0252
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 123,
+          "worst_tracking_m": 0.0155
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 105,
+          "worst_tracking_m": 0.0209
+        }
+      ],
+      "successes": 8,
+      "passed": true
+    },
+    {
+      "robot": "gr1_fixed",
+      "task": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 121,
+          "worst_tracking_m": 0.1359
+        },
+        {
+          "demo": "demo_1",
+          "held_success": false,
+          "steps": 171,
+          "worst_tracking_m": 0.053
+        },
+        {
+          "demo": "demo_2",
+          "held_success": false,
+          "steps": 176,
+          "worst_tracking_m": 0.1495
+        },
+        {
+          "demo": "demo_3",
+          "held_success": false,
+          "steps": 168,
+          "worst_tracking_m": 0.1486
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 159,
+          "worst_tracking_m": 0.0309
+        },
+        {
+          "demo": "demo_5",
+          "held_success": false,
+          "steps": 182,
+          "worst_tracking_m": 0.076
+        },
+        {
+          "demo": "demo_6",
+          "held_success": false,
+          "steps": 163,
+          "worst_tracking_m": 0.1733
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 113,
+          "worst_tracking_m": 0.0229
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 123,
+          "worst_tracking_m": 0.0925
+        },
+        {
+          "demo": "demo_9",
+          "held_success": false,
+          "steps": 159,
+          "worst_tracking_m": 0.236
+        }
+      ],
+      "successes": 4,
+      "passed": true
+    },
+    {
+      "robot": "panda",
+      "task": "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 72,
+          "worst_tracking_m": 0.0182
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 82,
+          "worst_tracking_m": 0.0137
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 81,
+          "worst_tracking_m": 0.0153
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 79,
+          "worst_tracking_m": 0.0204
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 75,
+          "worst_tracking_m": 0.024
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 86,
+          "worst_tracking_m": 0.0238
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 78,
+          "worst_tracking_m": 0.02
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 78,
+          "worst_tracking_m": 0.0143
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 78,
+          "worst_tracking_m": 0.0216
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 80,
+          "worst_tracking_m": 0.0137
+        }
+      ],
+      "successes": 10,
+      "passed": true
+    },
+    {
+      "robot": "ur5e",
+      "task": "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": false,
+          "steps": 125,
+          "worst_tracking_m": 0.0538
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 82,
+          "worst_tracking_m": 0.0269
+        },
+        {
+          "demo": "demo_2",
+          "held_success": false,
+          "steps": 134,
+          "worst_tracking_m": 0.0424
+        },
+        {
+          "demo": "demo_3",
+          "held_success": false,
+          "steps": 132,
+          "worst_tracking_m": 0.0534
+        },
+        {
+          "demo": "demo_4",
+          "held_success": false,
+          "steps": 128,
+          "worst_tracking_m": 0.0555
+        },
+        {
+          "demo": "demo_5",
+          "held_success": false,
+          "steps": 139,
+          "worst_tracking_m": 0.0508
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 79,
+          "worst_tracking_m": 0.0272
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 79,
+          "worst_tracking_m": 0.024
+        },
+        {
+          "demo": "demo_8",
+          "held_success": false,
+          "steps": 131,
+          "worst_tracking_m": 0.0519
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 77,
+          "worst_tracking_m": 0.0301
+        }
+      ],
+      "successes": 4,
+      "passed": true
+    },
+    {
+      "robot": "gr1_fixed",
+      "task": "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 83,
+          "worst_tracking_m": 0.076
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 87,
+          "worst_tracking_m": 0.0343
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 85,
+          "worst_tracking_m": 0.0308
+        },
+        {
+          "demo": "demo_3",
+          "held_success": false,
+          "steps": 132,
+          "worst_tracking_m": 0.1844
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 84,
+          "worst_tracking_m": 0.0587
+        },
+        {
+          "demo": "demo_5",
+          "held_success": false,
+          "steps": 139,
+          "worst_tracking_m": 0.1645
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 106,
+          "worst_tracking_m": 0.1945
+        },
+        {
+          "demo": "demo_7",
+          "held_success": false,
+          "steps": 131,
+          "worst_tracking_m": 0.0948
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 84,
+          "worst_tracking_m": 0.0432
+        },
+        {
+          "demo": "demo_9",
+          "held_success": false,
+          "steps": 133,
+          "worst_tracking_m": 0.0813
+        }
+      ],
+      "successes": 6,
+      "passed": true
+    },
+    {
+      "robot": "panda",
+      "task": "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 73,
+          "worst_tracking_m": 0.0148
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 96,
+          "worst_tracking_m": 0.0097
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 82,
+          "worst_tracking_m": 0.011
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 89,
+          "worst_tracking_m": 0.0056
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 75,
+          "worst_tracking_m": 0.0153
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 87,
+          "worst_tracking_m": 0.0037
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 98,
+          "worst_tracking_m": 0.0273
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 81,
+          "worst_tracking_m": 0.0133
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 73,
+          "worst_tracking_m": 0.0111
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 94,
+          "worst_tracking_m": 0.0245
+        }
+      ],
+      "successes": 10,
+      "passed": true
+    },
+    {
+      "robot": "ur5e",
+      "task": "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 77,
+          "worst_tracking_m": 0.0299
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 99,
+          "worst_tracking_m": 0.0264
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 87,
+          "worst_tracking_m": 0.0334
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 89,
+          "worst_tracking_m": 0.0147
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 78,
+          "worst_tracking_m": 0.0274
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 92,
+          "worst_tracking_m": 0.0283
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 85,
+          "worst_tracking_m": 0.0272
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 81,
+          "worst_tracking_m": 0.0133
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 80,
+          "worst_tracking_m": 0.0285
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 97,
+          "worst_tracking_m": 0.0263
+        }
+      ],
+      "successes": 10,
+      "passed": true
+    },
+    {
+      "robot": "gr1_fixed",
+      "task": "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": false,
+          "steps": 126,
+          "worst_tracking_m": 0.0296
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 99,
+          "worst_tracking_m": 0.0269
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 88,
+          "worst_tracking_m": 0.0323
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 89,
+          "worst_tracking_m": 0.0215
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 78,
+          "worst_tracking_m": 0.0299
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 92,
+          "worst_tracking_m": 0.0278
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 85,
+          "worst_tracking_m": 0.0288
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 81,
+          "worst_tracking_m": 0.0155
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 78,
+          "worst_tracking_m": 0.0301
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 98,
+          "worst_tracking_m": 0.0262
+        }
+      ],
+      "successes": 9,
+      "passed": true
+    },
+    {
+      "robot": "panda",
+      "task": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 174,
+          "worst_tracking_m": 0.0214
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 130,
+          "worst_tracking_m": 0.0183
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 144,
+          "worst_tracking_m": 0.0087
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 146,
+          "worst_tracking_m": 0.0111
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 137,
+          "worst_tracking_m": 0.0199
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 133,
+          "worst_tracking_m": 0.0182
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 183,
+          "worst_tracking_m": 0.028
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 135,
+          "worst_tracking_m": 0.0155
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 133,
+          "worst_tracking_m": 0.016
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 154,
+          "worst_tracking_m": 0.011
+        }
+      ],
+      "successes": 10,
+      "passed": true
+    },
+    {
+      "robot": "ur5e",
+      "task": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": false,
+          "steps": 227,
+          "worst_tracking_m": 0.0347
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 129,
+          "worst_tracking_m": 0.0183
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 142,
+          "worst_tracking_m": 0.0253
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 147,
+          "worst_tracking_m": 0.0254
+        },
+        {
+          "demo": "demo_4",
+          "held_success": false,
+          "steps": 188,
+          "worst_tracking_m": 0.026
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 133,
+          "worst_tracking_m": 0.0187
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 183,
+          "worst_tracking_m": 0.028
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 131,
+          "worst_tracking_m": 0.0246
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 134,
+          "worst_tracking_m": 0.017
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 151,
+          "worst_tracking_m": 0.011
+        }
+      ],
+      "successes": 8,
+      "passed": true
+    },
+    {
+      "robot": "gr1_fixed",
+      "task": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 183,
+          "worst_tracking_m": 0.05
+        },
+        {
+          "demo": "demo_1",
+          "held_success": false,
+          "steps": 183,
+          "worst_tracking_m": 0.1759
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 156,
+          "worst_tracking_m": 0.0645
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 160,
+          "worst_tracking_m": 0.0596
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 143,
+          "worst_tracking_m": 0.0705
+        },
+        {
+          "demo": "demo_5",
+          "held_success": false,
+          "steps": 186,
+          "worst_tracking_m": 0.064
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 191,
+          "worst_tracking_m": 0.076
+        },
+        {
+          "demo": "demo_7",
+          "held_success": false,
+          "steps": 188,
+          "worst_tracking_m": 0.0692
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 132,
+          "worst_tracking_m": 0.0975
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 152,
+          "worst_tracking_m": 0.0804
+        }
+      ],
+      "successes": 7,
+      "passed": true
+    },
+    {
+      "robot": "panda",
+      "task": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 197,
+          "worst_tracking_m": 0.0102
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 193,
+          "worst_tracking_m": 0.0186
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 210,
+          "worst_tracking_m": 0.0146
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 192,
+          "worst_tracking_m": 0.0262
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 183,
+          "worst_tracking_m": 0.013
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 203,
+          "worst_tracking_m": 0.0135
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 194,
+          "worst_tracking_m": 0.0352
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 196,
+          "worst_tracking_m": 0.0124
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 205,
+          "worst_tracking_m": 0.0169
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 197,
+          "worst_tracking_m": 0.0239
+        }
+      ],
+      "successes": 10,
+      "passed": true
+    },
+    {
+      "robot": "ur5e",
+      "task": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": false,
+          "steps": 250,
+          "worst_tracking_m": 0.031
+        },
+        {
+          "demo": "demo_1",
+          "held_success": false,
+          "steps": 245,
+          "worst_tracking_m": 0.0326
+        },
+        {
+          "demo": "demo_2",
+          "held_success": false,
+          "steps": 257,
+          "worst_tracking_m": 0.038
+        },
+        {
+          "demo": "demo_3",
+          "held_success": false,
+          "steps": 245,
+          "worst_tracking_m": 0.0276
+        },
+        {
+          "demo": "demo_4",
+          "held_success": false,
+          "steps": 236,
+          "worst_tracking_m": 0.0323
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 205,
+          "worst_tracking_m": 0.0368
+        },
+        {
+          "demo": "demo_6",
+          "held_success": true,
+          "steps": 189,
+          "worst_tracking_m": 0.0352
+        },
+        {
+          "demo": "demo_7",
+          "held_success": false,
+          "steps": 249,
+          "worst_tracking_m": 0.0487
+        },
+        {
+          "demo": "demo_8",
+          "held_success": false,
+          "steps": 256,
+          "worst_tracking_m": 0.0238
+        },
+        {
+          "demo": "demo_9",
+          "held_success": false,
+          "steps": 249,
+          "worst_tracking_m": 0.0255
+        }
+      ],
+      "successes": 2,
+      "passed": true
+    },
+    {
+      "robot": "gr1_fixed",
+      "task": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": false,
+          "steps": 250,
+          "worst_tracking_m": 0.0912
+        },
+        {
+          "demo": "demo_1",
+          "held_success": false,
+          "steps": 245,
+          "worst_tracking_m": 0.0982
+        },
+        {
+          "demo": "demo_2",
+          "held_success": false,
+          "steps": 257,
+          "worst_tracking_m": 0.0978
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 197,
+          "worst_tracking_m": 0.0796
+        },
+        {
+          "demo": "demo_4",
+          "held_success": false,
+          "steps": 236,
+          "worst_tracking_m": 0.1611
+        },
+        {
+          "demo": "demo_5",
+          "held_success": false,
+          "steps": 256,
+          "worst_tracking_m": 0.0379
+        },
+        {
+          "demo": "demo_6",
+          "held_success": false,
+          "steps": 248,
+          "worst_tracking_m": 0.058
+        },
+        {
+          "demo": "demo_7",
+          "held_success": false,
+          "steps": 249,
+          "worst_tracking_m": 0.0497
+        },
+        {
+          "demo": "demo_8",
+          "held_success": false,
+          "steps": 256,
+          "worst_tracking_m": 0.0824
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 194,
+          "worst_tracking_m": 0.0665
+        }
+      ],
+      "successes": 2,
+      "passed": true
+    },
+    {
+      "robot": "panda",
+      "task": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 141,
+          "worst_tracking_m": 0.0128
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 186,
+          "worst_tracking_m": 0.0259
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 174,
+          "worst_tracking_m": 0.0201
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 164,
+          "worst_tracking_m": 0.0277
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 156,
+          "worst_tracking_m": 0.0085
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 157,
+          "worst_tracking_m": 0.012
+        },
+        {
+          "demo": "demo_6",
+          "held_success": false,
+          "steps": 195,
+          "worst_tracking_m": 0.0625
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 158,
+          "worst_tracking_m": 0.033
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 175,
+          "worst_tracking_m": 0.0171
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 153,
+          "worst_tracking_m": 0.0166
+        }
+      ],
+      "successes": 9,
+      "passed": true
+    },
+    {
+      "robot": "ur5e",
+      "task": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 147,
+          "worst_tracking_m": 0.0199
+        },
+        {
+          "demo": "demo_1",
+          "held_success": true,
+          "steps": 190,
+          "worst_tracking_m": 0.0414
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 173,
+          "worst_tracking_m": 0.0195
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 164,
+          "worst_tracking_m": 0.0274
+        },
+        {
+          "demo": "demo_4",
+          "held_success": true,
+          "steps": 157,
+          "worst_tracking_m": 0.0128
+        },
+        {
+          "demo": "demo_5",
+          "held_success": false,
+          "steps": 209,
+          "worst_tracking_m": 0.0625
+        },
+        {
+          "demo": "demo_6",
+          "held_success": false,
+          "steps": 195,
+          "worst_tracking_m": 0.0329
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 159,
+          "worst_tracking_m": 0.033
+        },
+        {
+          "demo": "demo_8",
+          "held_success": false,
+          "steps": 228,
+          "worst_tracking_m": 0.0506
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 154,
+          "worst_tracking_m": 0.0192
+        }
+      ],
+      "successes": 7,
+      "passed": true
+    },
+    {
+      "robot": "gr1_fixed",
+      "task": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+      "demos": [
+        {
+          "demo": "demo_0",
+          "held_success": true,
+          "steps": 141,
+          "worst_tracking_m": 0.0292
+        },
+        {
+          "demo": "demo_1",
+          "held_success": false,
+          "steps": 239,
+          "worst_tracking_m": 0.077
+        },
+        {
+          "demo": "demo_2",
+          "held_success": true,
+          "steps": 177,
+          "worst_tracking_m": 0.0612
+        },
+        {
+          "demo": "demo_3",
+          "held_success": true,
+          "steps": 163,
+          "worst_tracking_m": 0.0465
+        },
+        {
+          "demo": "demo_4",
+          "held_success": false,
+          "steps": 209,
+          "worst_tracking_m": 0.0517
+        },
+        {
+          "demo": "demo_5",
+          "held_success": true,
+          "steps": 158,
+          "worst_tracking_m": 0.0794
+        },
+        {
+          "demo": "demo_6",
+          "held_success": false,
+          "steps": 195,
+          "worst_tracking_m": 0.0296
+        },
+        {
+          "demo": "demo_7",
+          "held_success": true,
+          "steps": 160,
+          "worst_tracking_m": 0.033
+        },
+        {
+          "demo": "demo_8",
+          "held_success": true,
+          "steps": 176,
+          "worst_tracking_m": 0.0462
+        },
+        {
+          "demo": "demo_9",
+          "held_success": true,
+          "steps": 154,
+          "worst_tracking_m": 0.0333
+        }
+      ],
+      "successes": 7,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "seconds": 76.6
+}
