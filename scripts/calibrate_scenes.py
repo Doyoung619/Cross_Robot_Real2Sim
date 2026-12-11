@@ -9,7 +9,8 @@ Per robot and layout:
   the spot the GR1 survey found for that layout (results/gr1_reach_survey_*);
 - every candidate first passes the body check (no fixed robot part inside the table or fixtures);
 - score: worst reach over the layout's tasks, then mean (scripts/calibrate_robots.py rules, reused);
-- home angles: IK to the Panda's home grip pose in that layout, from the robot's default angles. For the
+- home angles: IK to the Panda's home grip pose in that layout (the exact orientation the interface reports
+  as the Panda's, not its 180-degree twin), from the robot's default angles. For the
   GR1, IK is also run from many random starting angles and the postures furthest from the joint limits
   are recorded for scripts/choose_gr1_posture.py.
 Panda (the reference) reaching its own poses is the control.
@@ -73,11 +74,13 @@ def home_candidates(job: tuple) -> dict:
     _, _, joints = kin.arm_joint_ids(env)
     lo, hi = model.jnt_range[joints].T
     default = np.asarray(env.robots[0].init_qpos, dtype=float)
+    # The exact twin the interface expects: Robotiq grip frame = Panda's turned 180 deg about z (spec §5).
+    target = np.asarray(grip_rot) @ (kin.FLIP_Z if robot != "panda" else np.eye(3))
     rng = np.random.default_rng(0)
     starts = [("default", default)] + [(f"seed_{i}", rng.uniform(lo, hi)) for i in range(n_seeds)]
     found = []
     for name, q0 in starts:
-        r = kin.reach(env, np.asarray(grip_pos), np.asarray(grip_rot), q0, iterations=200)
+        r = kin.reach(env, np.asarray(grip_pos), target, q0, iterations=200, twins=False)
         if not r["reachable"] or r["arm_scene_contacts"]:
             continue
         q = np.asarray(r["qpos"])

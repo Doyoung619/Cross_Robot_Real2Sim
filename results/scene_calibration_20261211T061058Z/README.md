@@ -1,4 +1,4 @@
-# Robot placement per scene layout (20261211T055527Z)
+# Robot placement per scene layout (20261211T061058Z)
 
 Reach = share of the Panda's demo grip poses (every 10th frame, recorded scenes) the robot can reach by IK (15 mm / 0.15 rad, joint limits, no arm in the scene). Pass: at least 90%. UR5e pedestal and GR1 feet on the floor; no fixed robot part inside the table or fixtures. Script: `scripts/calibrate_scenes.py`.
 

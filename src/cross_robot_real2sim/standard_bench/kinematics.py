@@ -181,10 +181,12 @@ def _solve(env, position, orientation, q0, iterations):
     return ep, er, data.qpos[qids].copy()
 
 
-def reach(env, position, orientation, q0, iterations: int = 100) -> dict:
-    """IK to a grip pose (also trying the 180-degree twin); judge reachability. Leaves the arm at the solution."""
+def reach(env, position, orientation, q0, iterations: int = 100, twins: bool = True) -> dict:
+    """IK to a grip pose (also trying the 180-degree twin unless twins=False); judge reachability. Leaves the
+    arm at the solution. Home poses use twins=False with the exact target, so the hand's reported orientation
+    (Panda convention, spec §5) matches the Panda's at the start."""
     best = None
-    for target in (orientation, orientation @ FLIP_Z):
+    for target in ((orientation, orientation @ FLIP_Z) if twins else (orientation,)):
         ep, er, q = _solve(env, position, target, q0, iterations)
         score = ep / POS_TOL_M + er / ORI_TOL_RAD
         if best is None or score < best[0]:

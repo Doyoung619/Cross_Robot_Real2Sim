@@ -57,8 +57,11 @@ def _gripper_spec(model, gripper) -> tuple[list[int], tuple[float, float], bool]
 class BenchEnv:
     """One (task, robot) cell. `start(entry)` puts a bank start in; `step(action)` runs one control step."""
 
-    def __init__(self, task: str, robot: str, image_size: int = IMAGE_SIZE):
+    def __init__(self, task: str, robot: str, image_size: int | None = IMAGE_SIZE):
+        """image_size=None: no cameras (faster; observations then lack the two image keys, for internal
+        tools only: methods always get images)."""
         self.task, self.robot = task, robot
+        self.cameras = image_size is not None
         self.env = rt.make_task_env(task, robot, camera_size=image_size)
         self.instruction = self.env.language_instruction
         gripper = self.env.robots[0].gripper
@@ -109,7 +112,7 @@ class BenchEnv:
         return pos, R @ HAND_IN_GRIP
 
     def observe(self) -> dict:
-        raw = self.env.env._get_observations(force_update=True)
+        raw = self.env.env._get_observations(force_update=True) if self.cameras else {}
         pos, R = self.eef_pose()
         qpos = self.data.qpos
         fingers = np.abs(qpos[self.finger_addr])  # the Panda's second finger moves along -y
@@ -117,9 +120,12 @@ class BenchEnv:
             fingers = np.full(2, fingers.mean())
         opened, closed = self.finger_open_closed
         opening = (fingers - closed) / (opened - closed)
+        images = {}
+        if self.cameras:
+            images = {"agentview_rgb": np.ascontiguousarray(raw["agentview_image"][::-1]),
+                      "wrist_rgb": np.ascontiguousarray(raw[f"{WRIST_CAMERA}_image"][::-1])}
         return {
-            "agentview_rgb": np.ascontiguousarray(raw["agentview_image"][::-1]),
-            "wrist_rgb": np.ascontiguousarray(raw[f"{WRIST_CAMERA}_image"][::-1]),
+            **images,
             "eef_pos": pos.astype(np.float64),
             "eef_quat": Rotation.from_matrix(R).as_quat().astype(np.float64),  # x, y, z, w
             "gripper_qpos": np.clip(opening, 0.0, 1.0).astype(np.float64),
