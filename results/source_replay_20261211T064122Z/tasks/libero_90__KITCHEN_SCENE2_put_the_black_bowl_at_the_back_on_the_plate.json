@@ -1,9 +1,9 @@
 {
-  "task": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+  "task": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
   "demos": 50,
   "successes": 47,
   "passed": true,
-  "final_step_successes": 47,
+  "final_step_successes": 46,
   "recorded_final_states_satisfying_goal": 50,
   "controller_config_matches_dataset": true,
   "control_freq_matches_dataset": true,
@@ -46,467 +46,467 @@
     "ramp_ratio": 0.2
   },
   "deterministic_repeat": true,
-  "max_state_deviation_median": 5.137904497004417,
+  "max_state_deviation_median": 3.4867618182648004,
   "failed_demos": [
-    "demo_6",
-    "demo_37",
-    "demo_46"
+    "demo_11",
+    "demo_17",
+    "demo_44"
   ],
   "demo_length": {
-    "max": 174,
-    "p98": 169.09999999999997,
-    "median": 127.0
+    "max": 168,
+    "p98": 151.33999999999992,
+    "median": 107.5
   },
-  "seconds": 87.9,
+  "seconds": 114.1,
   "per_demo": [
     {
       "demo": "demo_0",
-      "steps": 166,
+      "steps": 108,
       "success": true,
-      "first_success_step": 154,
+      "first_success_step": 90,
       "final_step_success": true,
-      "max_state_deviation": 5.799349985070416,
+      "max_state_deviation": 3.3436898171505938,
       "recorded_final_state_satisfies_goal": true
     },
     {
       "demo": "demo_1",
-      "steps": 122,
+      "steps": 110,
       "success": true,
-      "first_success_step": 111,
+      "first_success_step": 90,
       "final_step_success": true,
-      "max_state_deviation": 5.528457941488705,
+      "max_state_deviation": 1.8842881275307375,
       "recorded_final_state_satisfies_goal": true
     },
     {
       "demo": "demo_2",
-      "steps": 137,
+      "steps": 115,
       "success": true,
-      "first_success_step": 125,
+      "first_success_step": 102,
       "final_step_success": true,
-      "max_state_deviation": 5.173347136061847,
+      "max_state_deviation": 4.022055436887529,
       "recorded_final_state_satisfies_goal": true
     },
     {
       "demo": "demo_3",
-      "steps": 138,
-      "success": true,
-      "first_success_step": 127,
-      "final_step_success": true,
-      "max_state_deviation": 1.9926898517596965,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_4",
-      "steps": 127,
-      "success": true,
-      "first_success_step": 116,
-      "final_step_success": true,
-      "max_state_deviation": 7.016111366260235,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_5",
-      "steps": 125,
-      "success": true,
-      "first_success_step": 114,
-      "final_step_success": true,
-      "max_state_deviation": 5.778044656548768,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_6",
-      "steps": 174,
-      "success": false,
-      "first_success_step": null,
-      "final_step_success": false,
-      "max_state_deviation": 8.309782757212766,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_7",
-      "steps": 127,
-      "success": true,
-      "first_success_step": 118,
-      "final_step_success": true,
-      "max_state_deviation": 2.853845511995935,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_8",
-      "steps": 125,
-      "success": true,
-      "first_success_step": 112,
-      "final_step_success": true,
-      "max_state_deviation": 10.86944634296845,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_9",
-      "steps": 145,
-      "success": true,
-      "first_success_step": 134,
-      "final_step_success": true,
-      "max_state_deviation": 5.130769496812156,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_10",
-      "steps": 133,
-      "success": true,
-      "first_success_step": 122,
-      "final_step_success": true,
-      "max_state_deviation": 4.000171618367775,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_11",
-      "steps": 123,
-      "success": true,
-      "first_success_step": 110,
-      "final_step_success": true,
-      "max_state_deviation": 6.825189447193776,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_12",
-      "steps": 119,
-      "success": true,
-      "first_success_step": 108,
-      "final_step_success": true,
-      "max_state_deviation": 3.757142595072453,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_13",
-      "steps": 134,
-      "success": true,
-      "first_success_step": 122,
-      "final_step_success": true,
-      "max_state_deviation": 7.271063901837955,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_14",
-      "steps": 132,
-      "success": true,
-      "first_success_step": 121,
-      "final_step_success": true,
-      "max_state_deviation": 0.7311334613661964,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_15",
-      "steps": 169,
-      "success": true,
-      "first_success_step": 157,
-      "final_step_success": true,
-      "max_state_deviation": 6.018784055206902,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_16",
-      "steps": 118,
-      "success": true,
-      "first_success_step": 107,
-      "final_step_success": true,
-      "max_state_deviation": 5.401377095914781,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_17",
-      "steps": 121,
-      "success": true,
-      "first_success_step": 110,
-      "final_step_success": true,
-      "max_state_deviation": 8.477523553951102,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_18",
-      "steps": 125,
-      "success": true,
-      "first_success_step": 114,
-      "final_step_success": true,
-      "max_state_deviation": 10.140156972002506,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_19",
-      "steps": 111,
-      "success": true,
-      "first_success_step": 100,
-      "final_step_success": true,
-      "max_state_deviation": 3.7436901083302936,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_20",
-      "steps": 121,
-      "success": true,
-      "first_success_step": 110,
-      "final_step_success": true,
-      "max_state_deviation": 1.8557198007025288,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_21",
-      "steps": 139,
-      "success": true,
-      "first_success_step": 128,
-      "final_step_success": true,
-      "max_state_deviation": 4.786251952227326,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_22",
-      "steps": 127,
-      "success": true,
-      "first_success_step": 116,
-      "final_step_success": true,
-      "max_state_deviation": 1.9496913230749504,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_23",
-      "steps": 124,
-      "success": true,
-      "first_success_step": 112,
-      "final_step_success": true,
-      "max_state_deviation": 3.873624204149496,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_24",
-      "steps": 134,
-      "success": true,
-      "first_success_step": 123,
-      "final_step_success": true,
-      "max_state_deviation": 3.8058283841446787,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_25",
-      "steps": 156,
-      "success": true,
-      "first_success_step": 144,
-      "final_step_success": true,
-      "max_state_deviation": 8.159322414086386,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_26",
-      "steps": 125,
-      "success": true,
-      "first_success_step": 113,
-      "final_step_success": true,
-      "max_state_deviation": 12.297454316011564,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_27",
-      "steps": 125,
-      "success": true,
-      "first_success_step": 116,
-      "final_step_success": true,
-      "max_state_deviation": 6.5401408505568,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_28",
-      "steps": 133,
-      "success": true,
-      "first_success_step": 122,
-      "final_step_success": true,
-      "max_state_deviation": 5.145039497196678,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_29",
-      "steps": 140,
-      "success": true,
-      "first_success_step": 125,
-      "final_step_success": true,
-      "max_state_deviation": 6.428144194280062,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_30",
-      "steps": 169,
-      "success": true,
-      "first_success_step": 158,
-      "final_step_success": true,
-      "max_state_deviation": 4.344694932035483,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_31",
-      "steps": 114,
-      "success": true,
-      "first_success_step": 101,
-      "final_step_success": true,
-      "max_state_deviation": 5.854902496554411,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_32",
-      "steps": 120,
-      "success": true,
-      "first_success_step": 109,
-      "final_step_success": true,
-      "max_state_deviation": 4.686453974139283,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_33",
-      "steps": 159,
-      "success": true,
-      "first_success_step": 155,
-      "final_step_success": true,
-      "max_state_deviation": 6.0627693740265824,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_34",
-      "steps": 120,
-      "success": true,
-      "first_success_step": 108,
-      "final_step_success": true,
-      "max_state_deviation": 2.9421731647414737,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_35",
-      "steps": 122,
-      "success": true,
-      "first_success_step": 111,
-      "final_step_success": true,
-      "max_state_deviation": 2.987167168743289,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_36",
       "steps": 107,
       "success": true,
       "first_success_step": 96,
       "final_step_success": true,
-      "max_state_deviation": 6.300814982052187,
+      "max_state_deviation": 0.5466895024748046,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_4",
+      "steps": 151,
+      "success": true,
+      "first_success_step": 139,
+      "final_step_success": true,
+      "max_state_deviation": 9.78571240525656,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_5",
+      "steps": 121,
+      "success": true,
+      "first_success_step": 110,
+      "final_step_success": true,
+      "max_state_deviation": 1.8809774617699606,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_6",
+      "steps": 102,
+      "success": true,
+      "first_success_step": 91,
+      "final_step_success": true,
+      "max_state_deviation": 1.962663708664894,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_7",
+      "steps": 107,
+      "success": true,
+      "first_success_step": 88,
+      "final_step_success": true,
+      "max_state_deviation": 3.903590216331199,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_8",
+      "steps": 114,
+      "success": true,
+      "first_success_step": 102,
+      "final_step_success": true,
+      "max_state_deviation": 1.9599698678921176,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_9",
+      "steps": 98,
+      "success": true,
+      "first_success_step": 81,
+      "final_step_success": true,
+      "max_state_deviation": 4.246080962409767,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_10",
+      "steps": 104,
+      "success": true,
+      "first_success_step": 86,
+      "final_step_success": true,
+      "max_state_deviation": 3.593523909728513,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_11",
+      "steps": 100,
+      "success": false,
+      "first_success_step": null,
+      "final_step_success": false,
+      "max_state_deviation": 12.640009662368719,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_12",
+      "steps": 110,
+      "success": true,
+      "first_success_step": 95,
+      "final_step_success": true,
+      "max_state_deviation": 4.412924377284273,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_13",
+      "steps": 111,
+      "success": true,
+      "first_success_step": 93,
+      "final_step_success": true,
+      "max_state_deviation": 8.226792874251702,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_14",
+      "steps": 105,
+      "success": true,
+      "first_success_step": 89,
+      "final_step_success": true,
+      "max_state_deviation": 5.537180366411632,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_15",
+      "steps": 108,
+      "success": true,
+      "first_success_step": 90,
+      "final_step_success": true,
+      "max_state_deviation": 4.064538791512655,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_16",
+      "steps": 115,
+      "success": true,
+      "first_success_step": 105,
+      "final_step_success": true,
+      "max_state_deviation": 4.886379607309559,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_17",
+      "steps": 83,
+      "success": false,
+      "first_success_step": null,
+      "final_step_success": false,
+      "max_state_deviation": 9.93380400653138,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_18",
+      "steps": 106,
+      "success": true,
+      "first_success_step": 94,
+      "final_step_success": true,
+      "max_state_deviation": 2.5995354061357303,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_19",
+      "steps": 99,
+      "success": true,
+      "first_success_step": 80,
+      "final_step_success": true,
+      "max_state_deviation": 1.4427631081415935,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_20",
+      "steps": 104,
+      "success": true,
+      "first_success_step": 76,
+      "final_step_success": true,
+      "max_state_deviation": 4.043225414496944,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_21",
+      "steps": 90,
+      "success": true,
+      "first_success_step": 79,
+      "final_step_success": true,
+      "max_state_deviation": 3.077499634098396,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_22",
+      "steps": 94,
+      "success": true,
+      "first_success_step": 83,
+      "final_step_success": true,
+      "max_state_deviation": 3.3078076762426036,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_23",
+      "steps": 129,
+      "success": true,
+      "first_success_step": 104,
+      "final_step_success": true,
+      "max_state_deviation": 3.379999726801087,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_24",
+      "steps": 112,
+      "success": true,
+      "first_success_step": 102,
+      "final_step_success": true,
+      "max_state_deviation": 5.1994114762749035,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_25",
+      "steps": 104,
+      "success": true,
+      "first_success_step": 94,
+      "final_step_success": true,
+      "max_state_deviation": 3.057343238196045,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_26",
+      "steps": 104,
+      "success": true,
+      "first_success_step": 93,
+      "final_step_success": true,
+      "max_state_deviation": 0.7745832925681335,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_27",
+      "steps": 110,
+      "success": true,
+      "first_success_step": 99,
+      "final_step_success": true,
+      "max_state_deviation": 1.4882196025831318,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_28",
+      "steps": 114,
+      "success": true,
+      "first_success_step": 97,
+      "final_step_success": true,
+      "max_state_deviation": 6.795020584732899,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_29",
+      "steps": 142,
+      "success": true,
+      "first_success_step": 130,
+      "final_step_success": true,
+      "max_state_deviation": 2.6492790604429057,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_30",
+      "steps": 144,
+      "success": true,
+      "first_success_step": 132,
+      "final_step_success": true,
+      "max_state_deviation": 4.0840771030889105,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_31",
+      "steps": 99,
+      "success": true,
+      "first_success_step": 82,
+      "final_step_success": true,
+      "max_state_deviation": 2.4887511580188515,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_32",
+      "steps": 104,
+      "success": true,
+      "first_success_step": 91,
+      "final_step_success": true,
+      "max_state_deviation": 7.697431584726179,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_33",
+      "steps": 102,
+      "success": true,
+      "first_success_step": 93,
+      "final_step_success": true,
+      "max_state_deviation": 4.55534913206084,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_34",
+      "steps": 106,
+      "success": true,
+      "first_success_step": 95,
+      "final_step_success": true,
+      "max_state_deviation": 4.9924798470728655,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_35",
+      "steps": 96,
+      "success": true,
+      "first_success_step": 84,
+      "final_step_success": true,
+      "max_state_deviation": 2.302520302679005,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_36",
+      "steps": 115,
+      "success": true,
+      "first_success_step": 105,
+      "final_step_success": true,
+      "max_state_deviation": 5.031420870736494,
       "recorded_final_state_satisfies_goal": true
     },
     {
       "demo": "demo_37",
-      "steps": 151,
-      "success": false,
-      "first_success_step": null,
-      "final_step_success": false,
-      "max_state_deviation": 5.705924509386567,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_38",
-      "steps": 135,
-      "success": true,
-      "first_success_step": 128,
-      "final_step_success": true,
-      "max_state_deviation": 6.060683819333487,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_39",
-      "steps": 126,
-      "success": true,
-      "first_success_step": 114,
-      "final_step_success": true,
-      "max_state_deviation": 4.90228303547698,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_40",
-      "steps": 128,
-      "success": true,
-      "first_success_step": 117,
-      "final_step_success": true,
-      "max_state_deviation": 3.2061539074011494,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_41",
-      "steps": 121,
-      "success": true,
-      "first_success_step": 109,
-      "final_step_success": true,
-      "max_state_deviation": 4.8666297355016574,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_42",
-      "steps": 167,
-      "success": true,
-      "first_success_step": 160,
-      "final_step_success": true,
-      "max_state_deviation": 3.6798194063437077,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_43",
-      "steps": 127,
-      "success": true,
-      "first_success_step": 117,
-      "final_step_success": true,
-      "max_state_deviation": 6.593158376823515,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_44",
-      "steps": 132,
-      "success": true,
-      "first_success_step": 121,
-      "final_step_success": true,
-      "max_state_deviation": 1.522307850188695,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_45",
-      "steps": 131,
-      "success": true,
-      "first_success_step": 120,
-      "final_step_success": true,
-      "max_state_deviation": 2.885710870887214,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_46",
-      "steps": 149,
-      "success": false,
-      "first_success_step": null,
-      "final_step_success": false,
-      "max_state_deviation": 5.945016159605046,
-      "recorded_final_state_satisfies_goal": true
-    },
-    {
-      "demo": "demo_47",
       "steps": 115,
       "success": true,
       "first_success_step": 104,
       "final_step_success": true,
-      "max_state_deviation": 2.7384606540928855,
+      "max_state_deviation": 3.060426595670287,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_38",
+      "steps": 100,
+      "success": true,
+      "first_success_step": 88,
+      "final_step_success": true,
+      "max_state_deviation": 6.759569574534042,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_39",
+      "steps": 141,
+      "success": true,
+      "first_success_step": 114,
+      "final_step_success": true,
+      "max_state_deviation": 4.654833266927874,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_40",
+      "steps": 109,
+      "success": true,
+      "first_success_step": 97,
+      "final_step_success": true,
+      "max_state_deviation": 1.8714931755183295,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_41",
+      "steps": 104,
+      "success": true,
+      "first_success_step": 88,
+      "final_step_success": true,
+      "max_state_deviation": 1.8887359615975636,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_42",
+      "steps": 105,
+      "success": true,
+      "first_success_step": 93,
+      "final_step_success": true,
+      "max_state_deviation": 1.9337931197056908,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_43",
+      "steps": 114,
+      "success": true,
+      "first_success_step": 96,
+      "final_step_success": true,
+      "max_state_deviation": 2.2248128802379874,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_44",
+      "steps": 116,
+      "success": false,
+      "first_success_step": null,
+      "final_step_success": false,
+      "max_state_deviation": 3.7031917852510006,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_45",
+      "steps": 113,
+      "success": true,
+      "first_success_step": 102,
+      "final_step_success": true,
+      "max_state_deviation": 3.903948216819824,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_46",
+      "steps": 99,
+      "success": true,
+      "first_success_step": 89,
+      "final_step_success": true,
+      "max_state_deviation": 7.427608865712927,
+      "recorded_final_state_satisfies_goal": true
+    },
+    {
+      "demo": "demo_47",
+      "steps": 100,
+      "success": true,
+      "first_success_step": 89,
+      "final_step_success": true,
+      "max_state_deviation": 2.5237320398548144,
       "recorded_final_state_satisfies_goal": true
     },
     {
       "demo": "demo_48",
-      "steps": 120,
+      "steps": 111,
       "success": true,
-      "first_success_step": 109,
-      "final_step_success": true,
-      "max_state_deviation": 4.88221522669274,
+      "first_success_step": 100,
+      "final_step_success": false,
+      "max_state_deviation": 2.1799381424304323,
       "recorded_final_state_satisfies_goal": true
     },
     {
       "demo": "demo_49",
-      "steps": 135,
+      "steps": 168,
       "success": true,
-      "first_success_step": 124,
+      "first_success_step": 123,
       "final_step_success": true,
-      "max_state_deviation": 2.9592712466383024,
+      "max_state_deviation": 3.1830340342162584,
       "recorded_final_state_satisfies_goal": true
     }
   ]

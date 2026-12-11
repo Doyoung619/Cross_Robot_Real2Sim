@@ -1,7 +1,7 @@
 {
   "robot": "ur5e",
-  "source": "results/scene_calibration_20261211T061058Z",
-  "created_utc": "20261211T061058Z",
+  "source": "results/scene_calibration_20261211T064122Z",
+  "created_utc": "20261211T064122Z",
   "scenes": {
     "libero_goal": {
       "base_xpos": [
@@ -131,7 +131,7 @@
         ]
       }
     },
-    "KITCHEN_SCENE6": {
+    "KITCHEN_SCENE1": {
       "base_xpos": [
         -0.66,
         0.0,
@@ -146,10 +146,10 @@
         1.249
       ],
       "tasks": [
-        "libero_90/KITCHEN_SCENE6_close_the_microwave"
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it"
       ],
       "reachability": {
-        "libero_90/KITCHEN_SCENE6_close_the_microwave": 1.0
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 0.9932
       },
       "body_check": {
         "ok": true,

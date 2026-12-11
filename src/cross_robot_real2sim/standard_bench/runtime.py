@@ -52,7 +52,7 @@ TASKS = (
     "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
     "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
     "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
-    "libero_90/KITCHEN_SCENE6_close_the_microwave",
+    "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",  # replaced KITCHEN_SCENE6_close_the_microwave (GR1 failed achievability, spec §9.3)
     "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
 )
 

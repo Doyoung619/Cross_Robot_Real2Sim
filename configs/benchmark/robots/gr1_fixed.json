@@ -1,7 +1,7 @@
 {
   "robot": "gr1_fixed",
-  "source": "results/scene_calibration_20261211T061058Z",
-  "created_utc": "20261211T061058Z",
+  "source": "results/scene_calibration_20261211T064122Z",
+  "created_utc": "20261211T064122Z",
   "scenes": {
     "libero_goal": {
       "base_xpos": [
@@ -39,7 +39,7 @@
       },
       "home_posture": {
         "choice": "seed_12",
-        "source": "results/gr1_posture_20261211T062003Z"
+        "source": "results/gr1_posture_20261211T065111Z"
       }
     },
     "KITCHEN_SCENE2": {
@@ -49,13 +49,13 @@
         0.95
       ],
       "home_qpos": [
-        -0.078356,
-        -1.885622,
-        -0.100826,
-        -2.232407,
-        -1.298777,
-        0.761017,
-        1.06577
+        0.105474,
+        -1.87268,
+        -0.295404,
+        -2.261657,
+        -1.313396,
+        0.760878,
+        1.086215
       ],
       "tasks": [
         "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
@@ -77,8 +77,8 @@
         ]
       },
       "home_posture": {
-        "choice": "default",
-        "source": "results/gr1_posture_20261211T062003Z"
+        "choice": "seed_33",
+        "source": "results/gr1_posture_20261211T065111Z"
       }
     },
     "KITCHEN_SCENE5": {
@@ -113,7 +113,7 @@
       },
       "home_posture": {
         "choice": "default",
-        "source": "results/gr1_posture_20261211T062003Z"
+        "source": "results/gr1_posture_20261211T065111Z"
       }
     },
     "KITCHEN_SCENE4": {
@@ -123,13 +123,13 @@
         0.95
       ],
       "home_qpos": [
-        0.105474,
-        -1.87268,
-        -0.295404,
-        -2.261657,
-        -1.313396,
-        0.760878,
-        1.086215
+        -0.078356,
+        -1.885622,
+        -0.100826,
+        -2.232407,
+        -1.298777,
+        0.761017,
+        1.06577
       ],
       "tasks": [
         "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet"
@@ -147,43 +147,43 @@
         ]
       },
       "home_posture": {
-        "choice": "seed_33",
-        "source": "results/gr1_posture_20261211T062003Z"
+        "choice": "default",
+        "source": "results/gr1_posture_20261211T065111Z"
       }
     },
-    "KITCHEN_SCENE6": {
+    "KITCHEN_SCENE1": {
       "base_xpos": [
         -0.555,
-        0.13,
+        0.18,
         0.95
       ],
       "home_qpos": [
-        0.182266,
-        -2.663285,
-        -0.45415,
-        -2.310233,
-        -1.674548,
-        0.365828,
-        0.607566
+        -1.352881,
+        -1.437839,
+        0.872848,
+        -2.133186,
+        -1.547743,
+        0.387469,
+        1.498
       ],
       "tasks": [
-        "libero_90/KITCHEN_SCENE6_close_the_microwave"
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it"
       ],
       "reachability": {
-        "libero_90/KITCHEN_SCENE6_close_the_microwave": 0.9865
+        "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": 0.9824
       },
       "body_check": {
         "ok": true,
         "worst_scene_m": 0.0,
         "worst_floor_m": -0.013,
         "closest_scene_pair": [
-          "robot0_gr1_geom_38",
+          "robot0_gr1_geom_39",
           "table_collision"
         ]
       },
       "home_posture": {
-        "choice": "seed_27",
-        "source": "results/gr1_posture_20261211T062003Z"
+        "choice": "default",
+        "source": "results/gr1_posture_20261211T065111Z"
       }
     },
     "STUDY_SCENE2": {
@@ -218,7 +218,7 @@
       },
       "home_posture": {
         "choice": "seed_38",
-        "source": "results/gr1_posture_20261211T062003Z"
+        "source": "results/gr1_posture_20261211T065111Z"
       }
     }
   }

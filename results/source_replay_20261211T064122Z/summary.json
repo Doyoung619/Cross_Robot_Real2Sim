@@ -1,9 +1,9 @@
 {
-  "created_utc": "20261211T055239Z",
+  "created_utc": "20261211T064122Z",
   "pass_mark": ">= 40/50 per task",
   "all_passed": true,
   "all_deterministic": true,
-  "total_successes": 483,
+  "total_successes": 477,
   "total_demos": 500,
   "versions": {
     "robosuite": "1.4.0",
@@ -39,7 +39,7 @@
         "p98": 119.07999999999998,
         "median": 100.0
       },
-      "seconds": 75.4
+      "seconds": 89.9
     },
     {
       "task": "put_the_cream_cheese_in_the_bowl",
@@ -60,7 +60,7 @@
         "p98": 152.33999999999992,
         "median": 104.0
       },
-      "seconds": 79.9
+      "seconds": 96.9
     },
     {
       "task": "turn_on_the_stove",
@@ -79,7 +79,7 @@
         "p98": 103.31999999999994,
         "median": 89.5
       },
-      "seconds": 66.5
+      "seconds": 90.3
     },
     {
       "task": "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
@@ -98,7 +98,7 @@
         "p98": 137.11999999999998,
         "median": 116.0
       },
-      "seconds": 118.4
+      "seconds": 131.2
     },
     {
       "task": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
@@ -121,7 +121,7 @@
         "p98": 151.33999999999992,
         "median": 107.5
       },
-      "seconds": 108.4
+      "seconds": 114.1
     },
     {
       "task": "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
@@ -140,7 +140,7 @@
         "p98": 97.02,
         "median": 74.0
       },
-      "seconds": 85.0
+      "seconds": 102.7
     },
     {
       "task": "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
@@ -159,7 +159,7 @@
         "p98": 90.39999999999992,
         "median": 73.5
       },
-      "seconds": 70.2
+      "seconds": 74.9
     },
     {
       "task": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
@@ -182,30 +182,36 @@
         "p98": 169.09999999999997,
         "median": 127.0
       },
-      "seconds": 87.9
+      "seconds": 108.8
     },
     {
-      "task": "libero_90/KITCHEN_SCENE6_close_the_microwave",
-      "successes": 47,
+      "task": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+      "successes": 41,
       "demos": 50,
       "passed": true,
-      "final_step_successes": 47,
+      "final_step_successes": 41,
       "recorded_final_states_satisfying_goal": 50,
       "controller_config_matches_dataset": true,
       "control_freq_matches_dataset": true,
       "deterministic_repeat": true,
-      "max_state_deviation_median": 2.654128489929328,
+      "max_state_deviation_median": 4.256142913770647,
       "failed_demos": [
+        "demo_15",
+        "demo_19",
+        "demo_21",
+        "demo_22",
+        "demo_28",
         "demo_31",
-        "demo_45",
-        "demo_47"
+        "demo_32",
+        "demo_33",
+        "demo_37"
       ],
       "demo_length": {
-        "max": 295,
-        "p98": 257.7599999999999,
-        "median": 196.5
+        "max": 252,
+        "p98": 249.06,
+        "median": 195.5
       },
-      "seconds": 111.0
+      "seconds": 103.4
     },
     {
       "task": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
@@ -231,7 +237,7 @@
         "p98": 211.0,
         "median": 147.0
       },
-      "seconds": 77.9
+      "seconds": 70.7
     }
   ]
 }
