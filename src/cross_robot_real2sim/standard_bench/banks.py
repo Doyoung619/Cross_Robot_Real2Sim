@@ -26,7 +26,7 @@ import mujoco
 from . import kinematics as kin
 from . import runtime as rt
 
-BANK_VERSION = "v1"
+BANK_VERSION = "v2"  # v1: the 10 LIBERO-Goal tasks, 16 adaptation starts (kept for history)
 BANK_ROOT = rt.DATA_ROOT / "banks" / BANK_VERSION
 MANIFEST = rt.REPO_ROOT / "configs" / "benchmark" / "banks" / f"{BANK_VERSION}.json"
 KINDS = ("evaluation", "adaptation")
