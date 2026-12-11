@@ -314,6 +314,26 @@ With its feet on the floor at Doyoung's base height (0.95 m) and no body part in
 
 Doyoung's GR1 setup documentation (branch `cross-embodiment-handoff`, not yet reviewed) may show how the GR1 was placed in the earlier experiments.
 
+**Why the GR1 leans forward.** The GR1's body is frozen with the waist bent forward 0.45 rad (26°), as in Doyoung's setup (`src/cross_robot_real2sim/benchmark/gr1.py`). The LIBERO tabletop is a 5 cm slab at 85–90 cm, which is the GR1's hip height (pelvis at 95 cm). The space under the tabletop is open (the table legs have no collision), but the GR1 cannot step closer: moved 10 cm toward the table, its pelvis enters the tabletop by 7.5 cm and its upper thighs by 5–6 cm. Like a person at a counter, it can only reach further by leaning.
+
+An upright GR1 was tested (2026-12-10) with the same calibration rules and rejected. Results are not kept; the numbers below are from that run.
+
+| Task | GR1 leaning 26° (current) | GR1 upright |
+|---|---|---|
+| turn on the stove | 96% | 100% |
+| put the wine bottle on the rack | 70% | 64% |
+| put the bowl on the stove | 100% | 57% |
+| open the top drawer and put the bowl inside | 95% | 46% |
+| put the wine bottle on top of the cabinet | 65% | 42% |
+| put the bowl on top of the cabinet | 87% | 26% |
+| put the bowl on the plate | 80% | 25% |
+| put the cream cheese in the bowl | 100% | 24% |
+| open the middle drawer of the cabinet | 71% | 19% |
+| push the plate to the front of the stove | 32% | 13% |
+| **Tasks at or above 90%** | **4 of 10** | **1 of 10** |
+
+Untested alternatives: a smaller lean (between 1/10 and 4/10 expected), or slightly bent knees so the hips pass under the tabletop.
+
 ### 15.3 Storage for the full project bundle
 The full project bundle (datasets, model weights, simulator assets) is to be placed on lab shared storage for use from another server. Pending:
 - which storage: this machine's `/mnt/data-hdd` or storage on the new server;
