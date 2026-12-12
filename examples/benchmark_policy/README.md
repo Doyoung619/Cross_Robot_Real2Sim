@@ -17,7 +17,7 @@ The benchmark runs only on the Beijing machine (Control-Learning-Beijing). Clone
 folder there (you need access to the GitHub repo):
 
 ```
-git clone -b benchmark-final git@github.com:Doyoung619/Cross_Robot_Real2Sim.git
+git clone git@github.com:Doyoung619/Cross_Robot_Real2Sim.git
 cd Cross_Robot_Real2Sim
 ```
 
