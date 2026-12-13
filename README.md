@@ -6,7 +6,7 @@
 2. [Comparison with existing approaches and measured baselines](docs/02-comparison-with-existing-methods.md)
 3. [Unified evaluation cases and reproduction commands](docs/03-unified-evaluation.md)
 4. [Dataset specification for selection and generation](docs/04-dataset-specification.md)
-5. [Standardized cross-embodiment benchmark environment (spec v1.0)](docs/05-benchmark-environment-spec.md)
+5. [Standardized cross-embodiment benchmark environment (spec v2.0)](docs/05-benchmark-environment-spec.md)
 
 **Benchmark environment:** 10 LIBERO tasks, Panda demos as the source, UR5e and GR1 as the target robots. [`docs/05`](docs/05-benchmark-environment-spec.md) is the single reference: tasks, robots, observation and action interface, practice budgets, start banks, and setup checks. To run a method on it, follow [`examples/benchmark_policy/README.md`](examples/benchmark_policy/README.md). The environment and data live on the Control-Learning-Beijing data disk (`/mnt/data-hdd/cross_robot_real2sim_data/`).
 

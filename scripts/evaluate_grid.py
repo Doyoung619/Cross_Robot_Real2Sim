@@ -8,10 +8,11 @@ and <grid>/grid.json records the submission, the manifest hash and every cell's 
 scripts/summarize_grid.py.
 
 The checkpoint per cell comes from --checkpoint-template, with {task} (folder-safe: / -> __), {robot},
-{K} (none on the Panda) and {seed}. Without a template every cell gets checkpoint None.
+{K} (none on the Panda) and {seed}. Every placeholder is optional: leave out {task} when one model serves
+every task (practice_scope: all_tasks). Without a template every cell gets checkpoint None.
 
   /mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/bin/python -I scripts/evaluate_grid.py \
-      --submission my_method/submission.yaml --checkpoint-template 'ckpts/{robot}/{task}/K{K}_seed{seed}.pt'
+      --submission my_method/submission.yaml --checkpoint-template 'ckpts/{robot}/K{K}_seed{seed}.pt'
 
 Resume an interrupted grid (cells with a summary.json are skipped):
   ... scripts/evaluate_grid.py --resume /mnt/data-hdd/cross_robot_real2sim_data/submissions/my_method/grid_<UTC>
@@ -76,7 +77,8 @@ def run_cell(job: dict) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--submission", help="the method's submission.yaml (not needed with --resume)")
-    parser.add_argument("--checkpoint-template", default=None)
+    parser.add_argument("--checkpoint-template", default=None,
+                        help="e.g. ckpts/{robot}/K{K}_seed{seed}.pt; {task} is optional (one model for all tasks)")
     parser.add_argument("--tasks", nargs="*", default=None, help="default: every task in the manifest")
     parser.add_argument("--robots", nargs="*", default=None, help="default: panda ur5e gr1_fixed")
     parser.add_argument("--budgets", nargs="*", type=int, default=None,

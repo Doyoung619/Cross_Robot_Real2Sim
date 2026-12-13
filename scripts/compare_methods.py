@@ -78,16 +78,19 @@ def main() -> None:
              "Held success (goal true for 1 s within 300 steps), mean over tasks of the mean over training seeds "
              "(spec §10). Made by `scripts/compare_methods.py` from the folders listed below.", "",
              "![comparison](chart.png)", "",
-             "| Method | Robot | " + " | ".join(f"K={k}" for k in ks) + " | Panda |",
-             "|---|---|" + "---|" * (len(ks) + 1)]
+             "| Method | Practice | Robot | " + " | ".join(f"K={k}" for k in ks) + " | Panda |",
+             "|---|---|---|" + "---|" * (len(ks) + 1)]
     for m in order:
         t = tables[m]
         get = {(o["robot"], o["budget"]): o for o in t["overall"]}
         panda = get.get(("panda", None))
         for robot in ("ur5e", "gr1_fixed"):
             cells = [cell_text(get.get((robot, k))) for k in ks]
-            lines.append(f"| {m} | {LABEL[robot]} | " + " | ".join(cells) + f" | {cell_text(panda)} |")
-    lines += ["", "Cells: mean success (tasks scored; seeds). Blank: not scored.", "", "## Folders used", ""]
+            lines.append(f"| {m} | {t.get('practice_scope', '—')} | {LABEL[robot]} | " + " | ".join(cells)
+                         + f" | {cell_text(panda)} |")
+    lines += ["", "Cells: mean success (tasks scored; seeds). Blank: not scored. Practice: per_task (one checkpoint "
+              "per task) or all_tasks (one model per robot learns from every task's practice), spec §7.2.", "",
+              "## Folders used", ""]
     for m in order:
         lines.append(f"- **{m}** (seeds {tables[m]['seeds']}):")
         lines += [f"  - `{p}`" for p in paths if any(d.startswith(str(Path(p))) for d in by_method[m])]

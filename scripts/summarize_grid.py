@@ -62,7 +62,8 @@ def summarize(paths: list[str], include_unsealed: bool = False) -> dict:
         full = n >= EVAL_STARTS - len(run.get("excluded_starts", []))  # a --limit run is partial
         row = dict(dir=str(d), method=s["method"], task=s["task"], robot=s["robot"], budget=s["budget"],
                    seed=s["training_seed"], n=n, held=round((s["held_success_rate"] or 0) * n),
-                   sealed=s["sealed"] and full, manifest=s.get("manifest_sha256"))
+                   sealed=s["sealed"] and full, manifest=s.get("manifest_sha256"),
+                   practice_scope=run.get("submission", {}).get("practice_scope", "—"))
         (runs if row["sealed"] or include_unsealed else unsealed).append(row)
     if not runs:
         sys.exit(f"no sealed, complete results among {len(dirs)} folders "
@@ -108,8 +109,9 @@ def summarize(paths: list[str], include_unsealed: bool = False) -> dict:
                             seed_min=round(min(seed_means), 4) if seed_means else None,
                             seed_max=round(max(seed_means), 4) if seed_means else None))
 
+    scopes = sorted({r["practice_scope"] for r in runs})
     return dict(method=method, development_result=development, manifest_sha256=next(iter(hashes), None),
-                seeds=seeds, tasks=tasks, overall=overall,
+                practice_scope=", ".join(scopes), seeds=seeds, tasks=tasks, overall=overall,
                 cells=cell_rows, unsealed_left_out=[u["dir"] for u in unsealed])
 
 
@@ -135,6 +137,8 @@ def main() -> None:
     lines += [f"Held success (goal true for 1 s within 300 steps), {len(tasks)} tasks, training seeds {seeds}. "
               "Per robot and K: unweighted mean over tasks of the per-cell mean over seeds (spec §10); "
               "range = lowest and highest per-seed mean. Made by `scripts/summarize_grid.py`.", "",
+              f"Practice scope: **{table['practice_scope']}** (per_task: each checkpoint learns from its own task's "
+              "practice; all_tasks: one model per robot learns from every task's practice; spec §7.2).", "",
               "![success vs K](chart_success_vs_K.png)", "",
               "| Robot | K | Tasks | Mean success | Seed range | Missing tasks |", "|---|---|---|---|---|---|"]
     for o in overall:

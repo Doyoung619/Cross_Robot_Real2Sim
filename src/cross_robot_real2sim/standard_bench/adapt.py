@@ -4,6 +4,10 @@ An AdaptationRun is one method's practice on one (task, robot) cell at one budge
 a ledger (every started episode, written *before* the episode starts, so a crash still counts) and
 one .npz per episode. The budget is fixed when the run is created and cannot change afterwards.
 On the source robot (panda) episodes are counted and reported, with no budget (spec §7.2).
+
+Budgets are nested (spec §7.2, v2): a method makes one run per (task, robot, training seed) with budget 100,
+and the checkpoint it reports at K may learn only from that run's first K episodes (episodes/000..K-1.npz,
+in ledger order). Camera images are saved at PRACTICE_IMAGE_SIZE px (episode.py) to keep runs small.
 """
 from __future__ import annotations
 

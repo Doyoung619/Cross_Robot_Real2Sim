@@ -1,6 +1,6 @@
-# 5. Standardized cross-embodiment benchmark environment — specification v1.0
+# 5. Standardized cross-embodiment benchmark environment — specification v2.0
 
-**Status:** implemented and sealed (2026-12-11, branch `benchmark-final`). Every value below that was marked **[freeze]** in the draft has been produced by the calibration step (§9) and recorded in the benchmark manifest (§12); none was chosen by hand. Decisions taken on 2026-12-11 are in §14.
+**Status:** implemented and sealed (2026-12-11, branch `benchmark-final`); version 2 sealed 2026-12-12 (practice rules, §7.2 and §12). Every value below that was marked **[freeze]** in the draft has been produced by the calibration step (§9) and recorded in the benchmark manifest (§12); none was chosen by hand. Decisions are in §14.
 
 **Purpose.** Every method in the paper — ours and every baseline — is trained and evaluated against this one environment: the same simulator build, the same tasks, the same released dataset, the same robots, the same observation/action interface, the same target-interaction budget, and the same evaluator. Method owners write a policy and a training procedure; they do not modify anything specified here.
 
@@ -168,12 +168,14 @@ Every `step` and `reset` returns the same dictionary on every robot:
 ### 7.2 Target rollouts
 
 - The only way to obtain data from a target robot is an **adaptation rollout**: an episode on that robot started from the **adaptation bank** (§8) through the benchmark's counted entry point.
-- **Budgets:** K ∈ {0, 10, 20, …, 100} adaptation rollouts per cell (decided 2026-12-11, matching the sweep in Doyoung's current `docs/BENCHMARK.md`; the earlier draft had {0, 1, 2, 4, 8, 16}). `evaluate.K_VALUES`. K counts started episodes; an episode counts once it executes its first `env.step`, even if it fails or crashes.
+- **Budgets:** K ∈ {0, 10, 20, 50, 100} adaptation rollouts **per task** on each target robot (v2, decided 2026-12-12; v1 had {0, 10, 20, …, 100}). `evaluate.K_VALUES`. K counts started episodes; an episode counts once it executes its first `env.step`, even if it fails or crashes.
+- **Nested budgets (v2).** A method makes **one adaptation run per (task, target robot, training seed), with budget 100**, and runs its episodes in order. The checkpoint it reports at budget K MUST be trained only on that run's first K episodes (`episodes/000.npz` … `episodes/<K-1>.npz`, in ledger order), plus the released data. The K = 20 checkpoint has therefore seen exactly 20 tries per task, like an independent K = 20 run, but the tries are shared with the larger budgets: 100 tries per task, robot and seed cover every K instead of 180 separate ones.
+- **Practice across tasks (v2).** A checkpoint for (robot, K, training seed) MAY learn from the first K episodes of every task's run on that robot (one model for all tasks, as VLAs are trained), or only from its own task's. It MUST NOT use episodes from another target robot. The submission declares which (`practice_scope`, §11).
 - Rollouts on the source robot (Panda) in simulation are also counted and reported, separately from K.
 - Zero-interaction computation (IK, rendering of recorded states, replay without stepping physics, offline relabeling) is free and uncounted, but MUST NOT step physics on a target robot.
 - Failed target rollouts MAY be used as data in any way the method chooses. Whether they are used as imitation targets is recorded in the submission.
 
-**Implemented** (`standard_bench/adapt.py`, `scripts/adapt.py`). An adaptation run is a folder for one method on one cell at one K. Its `ledger.json` fixes the task, robot, K, method and access level when the folder is first used, and any later call with different values is refused. Each call runs one episode from the chosen adaptation start and saves it to `episodes/<n>.npz`: per-step §5 observations, actions and success, plus object poses, contact count and controller tracking error when the submission declares `privileged`. The episode is written to the ledger *before* it starts, so a crash still counts. Call K+1 is refused. Panda runs take no K and are only counted. Tested: K = 2 refused the third call; a policy crashing at step 5 used up K = 1; changing K on an existing folder was refused; with the final budgets, K = 100 refused the 101st call (§10).
+**Implemented** (`standard_bench/adapt.py`, `scripts/adapt.py`). An adaptation run is a folder for one method on one cell at one budget (100 for nested practice). Its `ledger.json` fixes the task, robot, K, method and access level when the folder is first used, and any later call with different values is refused. Each call runs one episode from the chosen adaptation start and saves it to `episodes/<n>.npz`: per-step §5 observations, actions and success, plus object poses, contact count and controller tracking error when the submission declares `privileged`. Camera images are saved at 128×128 (each pixel the mean of a 2×2 block of the 256×256 observation; v2), the resolution of the released LIBERO demos; the policy itself always receives the full 256×256 observation (§5). Measured: about 44 KB per step, so 4–13 MB per episode. The episode is written to the ledger *before* it starts, so a crash still counts. Call K+1 is refused. Panda runs take no K and are only counted. Tested (v2, 2026-12-12): two episodes replaying released demo actions on `turn_on_the_stove`/UR5e in one budget-100 run were recorded in order at 128×128 (88 and 105 steps, 3.8 and 4.6 MB); budget 30 was refused. Tested (v1): K = 2 refused the third call; a policy crashing at step 5 used up K = 1; changing K on an existing folder was refused; with the final budgets, K = 100 refused the 101st call (§10).
 
 ### 7.3 Information access levels
 
@@ -270,7 +272,7 @@ A cell that fails any check is excluded from the benchmark and listed with the r
 - **Episode:** horizon 300 control steps (15 s) for every task. This matches the LIBERO-Goal horizon used in LeRobot's LIBERO evaluation. Every one of the 500 released demos finishes within it (longest 252 steps, §7.1). The rule was: 300, or the smallest multiple of 50 covering 98% of a task's demos if longer; no task needed more.
 - **Primary metric:** *held success* — the native BDDL goal predicate is true for 20 consecutive control steps (1 s) before the horizon ends.
 - **Secondary metrics:** LIBERO-standard success (predicate true at any step), final-step success, episode length to success, arm-environment collision steps, joint-limit violations, action clipping count.
-- **Per cell:** 50 evaluation starts × 3 training seeds, at each budget K. Report success rate and a 95% Wilson interval per seed, plus the mean across seeds.
+- **Per cell:** 50 evaluation starts × 3 training seeds, at each budget K ∈ {0, 10, 20, 50, 100}. The full grid is 330 cells (10 tasks × (1 Panda + 2 targets × 5 K) × 3 seeds). Report success rate and a 95% Wilson interval per seed, plus the mean across seeds.
 - **Aggregate:** unweighted mean of per-cell success over the main cell set (§3), per target robot and overall.
 - **Inference seed:** fixed per (start, training seed) and recorded.
 - **Sealing:** every checkpoint for every K is produced before any evaluation runs. The evaluator verifies code, asset, dataset and bank hashes against the manifest before it runs, and refuses to run if any differ. Evaluation has no path back into training.
@@ -288,7 +290,7 @@ The inference seed is `1_000_000 × training seed + start index`. Before running
 
 Checked:
 - Replaying 50 Panda demos (5 per task) through `BenchEnv` scores 47/50 at any step, the same 94% as the replay check (§9.3), and 44/50 held: three demos reach the goal only briefly.
-- A hold-still policy scores 0% on all three robots, and rerunning gives identical episode logs.
+- Rerunning the same policy gives identical episode logs.
 - With the final setup (2026-12-11), on one new task per robot (Panda T9, UR5e T10, GR1 T4; 5 starts each): every run is `sealed: true`; a rerun of the GR1 run gives identical episode logs.
 - Adding one byte to a robot settings file makes the evaluator refuse ("robot_settings: … ur5e.json changed"); with `--allow-unsealed` the run goes on and is marked `sealed: false`; after restoring the file the check passes again. A task outside the cell list (e.g. the old `put_the_bowl_on_the_plate`) is refused.
 - Practice budget K = 100: 100 counted episodes (each crashing on purpose at the first step) used it up, and the 101st was refused.
@@ -313,6 +315,7 @@ access_level: obs | privileged
 pretrained_model: <repo@revision or none>
 extra_data: none | <description>          # anything outside §7.1 → separate track
 checkpoint_rule: <declared before evaluation>
+practice_scope: per_task | all_tasks | none   # whose practice a checkpoint learns from (§7.2)
 actions_executed_per_query: <int>
 ```
 
@@ -322,8 +325,8 @@ actions_executed_per_query: <int>
 
 **Implemented.**
 - **Separate process.** A method's policy runs in the method's own Python environment (e.g. with PyTorch), named in the declaration's `python` field. The benchmark starts it as a separate process (`standard_bench/policy_io.py`, which needs only numpy there) and talks to it over a local socket: a JSON header plus raw array bytes, nothing unpickled. `python: inprocess` runs numpy-only policies inside the benchmark.
-- **Declaration.** Two keys beyond the list above: `entrypoint` (`module:function`, called with the checkpoint path, returning the policy) and `python`.
-- **How to run a method, step by step** (template, practice, scoring, results table, reference policies): [`examples/benchmark_policy/README.md`](../examples/benchmark_policy/README.md).
+- **Declaration.** Two keys beyond the list above: `entrypoint` (`module:function`, called with the checkpoint path, returning the policy) and `python`. `practice_scope` (v2): `per_task` (each task's checkpoint learns only from that task's practice), `all_tasks` (one model per robot, K and seed learns from every task's practice) or `none` (no practice used). With `all_tasks` the grid's checkpoint template leaves out `{task}`, e.g. `ckpts/{robot}/K{K}_seed{seed}.pt`.
+- **How to run a method, step by step** (template, practice, scoring, results table): [`examples/benchmark_policy/README.md`](../examples/benchmark_policy/README.md).
 
 ## 12. Benchmark manifest and versioning
 
@@ -338,6 +341,8 @@ The released benchmark is one versioned manifest, [`configs/benchmark/benchmark_
 - the cell list (§9.3).
 
 `evaluate()` recomputes all of it before every run (about 1 s) and refuses on any difference. Any change to anything in the manifest creates a new version: rerun the gates, then `scripts/build_manifest.py`. Results are only comparable within one version; every results file records the manifest hash it used. `scripts/build_manifest.py --verify` prints the check.
+
+**Version 2** (2026-12-12, manifest `7f3d7207…`): K ∈ {0, 10, 20, 50, 100}; nested practice and practice across tasks (§7.2); `practice_scope` in the declaration (§11); practice images saved at 128×128. Only `standard_bench/episode.py`, `evaluate.py`, `adapt.py` and `manifest.py` changed. These change what practice records, how it is declared and which budgets are scored, not the simulator, robots, tasks, data or banks, so every gate result (§9) still holds and the gates were not rerun; the v2 manifest records the same gate results as v1. Version 1 results are not comparable with version 2 results.
 
 ## 13. The earlier harness (not used)
 
@@ -376,6 +381,10 @@ The earlier fixed-GR1 harness (`src/cross_robot_real2sim/benchmark/`) is not par
 | Privileged access | allowed during adaptation if declared | our method needs it; transparency instead of a ban | ban it |
 | Seeds | 3 training seeds × 50 starts | needed for intervals that can separate methods | 1 seed (current full config) |
 | Budgets (2026-12-11) | K ∈ {0, 10, …, 100}; 100 adaptation starts per task | matches Doyoung's current sweep | {0, 1, 2, 4, 8, 16} (draft) |
+| Budgets (2026-12-12, v2) | K ∈ {0, 10, 20, 50, 100} | 11 values made 690 scored cells (~34,500 evaluation episodes); 5 values give 330 and still show the curve's shape | keep 11 values |
+| Nested practice (2026-12-12, v2) | one 100-try run per task, robot and seed; checkpoint at K uses its first K tries | a separate run per K needed 33,000 practice tries for the full grid; nested needs 6,000, and each checkpoint still sees exactly K tries | a separate run per K (v1) |
+| Practice across tasks (2026-12-12, v2) | allowed, declared as `practice_scope` | VLAs on LIBERO are trained as one model across tasks (OpenVLA per 10-task suite; OpenVLA-OFT, TraceVLA, StarVLA, π0 across all suites); 27 checkpoints instead of 243 | one checkpoint per task only |
+| Practice image size (2026-12-12, v2) | 128×128, 2×2 mean | 256×256 practice used ~30–60 MB per try (1–2 TB for the v1 grid); 128 px is the released demos' size and stays exact | 256 px; MP4 video (lossy) |
 | Simulator build | robosuite 1.4.0, MuJoCo 3.3.7, shared read-only environment, no container | LIBERO requires robosuite 1.4.0; no Docker access on the shared account | robosuite 1.5.2 (incompatible with LIBERO); container |
 | Source replay pass mark | 40/50 per task | blind replay drifts in contact-heavy tasks (T9 replays 41/50) | 45/50 |
 

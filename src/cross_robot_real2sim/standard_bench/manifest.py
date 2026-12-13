@@ -20,7 +20,7 @@ from pathlib import Path
 from . import banks, runtime as rt
 
 MANIFEST_PATH = rt.REPO_ROOT / "configs" / "benchmark" / "benchmark_manifest.json"
-MANIFEST_VERSION = "1"
+MANIFEST_VERSION = "2"
 ROBOTS = ("panda", "ur5e", "gr1_fixed")
 
 

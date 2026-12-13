@@ -1,10 +1,11 @@
 # Declaration for one method (spec §11). Every key is required.
-method: hold_still_example
+method: my_method                     # a short name no one else uses
 interface: cartesian                  # only cartesian for now
 access_level: obs                     # obs | privileged (what practice episodes may read, spec §7.3)
 pretrained_model: none                # e.g. lerobot/smolvla_libero@<revision>
 extra_data: none                      # anything beyond the LIBERO Panda demos -> separate track
 checkpoint_rule: last checkpoint after the declared training schedule
+practice_scope: none                  # per_task | all_tasks (one model learns from every task's practice) | none
 actions_executed_per_query: 1         # with action chunks: how many to run before asking again
 entrypoint: policy:make_policy        # module:function returning an object with reset() and act()
 # The Python that runs your policy (your own environment, e.g. with PyTorch). It needs only numpy

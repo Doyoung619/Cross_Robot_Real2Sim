@@ -9,7 +9,8 @@ page only says what to do.
 - 10 tasks (spec §3). You train on the released Panda demos and are scored on the UR5e and the GR1, with
   the Panda as the reference robot.
 - Score: held success (goal true for 1 s within 300 steps) from 50 fixed evaluation starts per task.
-- Reported at K = 0, 10, 20, …, 100 practice episodes on the target robot, for 3 training seeds (spec §10).
+- Reported at K = 0, 10, 20, 50 and 100 practice episodes **per task** on each target robot, for 3 training
+  seeds (spec §7.2, §10). Benchmark version 2.
 
 ## 2. Get the code
 
@@ -40,13 +41,16 @@ BENCH=/mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/bin/python
 
 Your policy runs in **your own** Python (e.g. with PyTorch). It only needs numpy added.
 
+Keep your practice runs and checkpoints on the data disk, e.g. in a folder of your own under
+`/mnt/data-hdd/`. The home disk is nearly full, and a full grid's practice takes roughly 30–80 GB.
+
 ## 3. Copy the template
 
 ```
 cp -r examples/benchmark_policy my_method
 ```
 
-`policy.py` holds a policy that holds still (it scores 0%), `submission.yaml` its declaration. The folder
+`policy.py` holds a placeholder policy to replace with your model, `submission.yaml` its declaration. The folder
 can live anywhere; the commands below take its path.
 
 ## 4. Write the policy
@@ -72,6 +76,7 @@ Every key is required (spec §11):
 | `pretrained_model` | e.g. `lerobot/smolvla_libero@<revision>`, or `none` |
 | `extra_data` | `none`, or what you used beyond the Panda demos (reported separately) |
 | `checkpoint_rule` | how you pick the checkpoint, decided now, e.g. `last after 20k updates` |
+| `practice_scope` | `all_tasks` (one model per robot learns from every task's practice, the usual choice for VLAs), `per_task` (one checkpoint per task), or `none` (no practice) |
 | `actions_executed_per_query` | with chunks: how many actions to run before calling `act` again; else `1` |
 | `entrypoint` | `policy:make_policy` (module:function, relative to this folder) |
 | `python` | the path to **your** Python |
@@ -100,20 +105,41 @@ Use nothing else unless you declare it (`extra_data`, `pretrained_model`).
 
 ## 7. Practice on the target robot (K > 0)
 
-Skip this for K = 0. Otherwise use one run folder per task × robot × K × training seed. Each episode is
-counted, and the one after K is refused:
+Skip this for K = 0. Practice is **nested** (spec §7.2): make **one practice run of 100 episodes per task ×
+robot × training seed**, and save a checkpoint after episodes 10, 20, 50 and 100. The checkpoint for K may
+learn only from the run's first K episodes, so the K = 20 model has seen exactly 20 tries per task.
 
 ```
-$BENCH -I scripts/adapt.py --run-dir runs/my_method/turn_on_the_stove/ur5e/K10_seed0 --budget 10 \
-    --submission my_method/submission.yaml --task turn_on_the_stove --robot ur5e \
-    --checkpoint ckpts/base.pt --starts 0-9
+$BENCH -I scripts/adapt.py --run-dir runs/my_method/turn_on_the_stove/ur5e/seed0 --budget 100 \
+    --submission my_method/submission.yaml --task turn_on_the_stove --robot ur5e --training-seed 0 \
+    --checkpoint ckpts/base_seed0.pt --start 0
 ```
 
-- `--starts 0-9` runs ten episodes with one checkpoint. Use `--start i` to update your model between
-  episodes.
-- Each episode is saved to `<run-dir>/episodes/<n>.npz` (observations, actions, success; plus object
-  poses and contacts with `access_level: privileged`).
-- Train on them, and save one checkpoint per task × robot × K × seed.
+- Each call runs one counted episode and saves it to `<run-dir>/episodes/<n>.npz` (observations with
+  camera images at 128×128, actions, success; plus object poses and contacts with
+  `access_level: privileged`). Episode 101 is refused.
+- `--starts 0-9` runs ten episodes with one checkpoint; `--start i` lets you update the model between
+  episodes. Use starts in order (0, 1, 2, …).
+- With `practice_scope: all_tasks`, train **one model per robot × K × seed** on the first K episodes of
+  every task's run on that robot:
+
+```
+for seed in 0 1 2; do for robot in ur5e gr1_fixed; do
+  # 1. practice: 10 tries on every task, then train the K = 10 model on all of them
+  for task in <the 10 tasks>; do
+    $BENCH -I scripts/adapt.py --run-dir runs/my_method/$task/$robot/seed$seed --budget 100 \
+        --submission my_method/submission.yaml --task $task --robot $robot --training-seed $seed \
+        --checkpoint ckpts/base_seed$seed.pt --starts 0-9
+  done
+  python my_method/train.py --base ckpts/base_seed$seed.pt --episodes 'runs/my_method/*/'$robot/seed$seed \
+      --first 10 --seed $seed --out ckpts/$robot/K10_seed$seed.pt
+  # 2. continue each run to 20 tries (starts 10-19, with the K = 10 model or the base one), train K = 20;
+  #    then to 50 (starts 20-49) and 100 (starts 50-99) the same way
+done; done
+```
+
+- With `per_task`, train one checkpoint per task instead, on that task's first K episodes.
+- Never use another robot's practice, or more than the first K episodes, for the K checkpoint.
 
 ## 8. Try it first
 
@@ -122,8 +148,11 @@ saved in the shared folder `/mnt/data-hdd/cross_robot_real2sim_data/submissions/
 
 ```
 $BENCH -I scripts/evaluate.py --submission my_method/submission.yaml --task turn_on_the_stove \
-    --robot ur5e --checkpoint ckpts/base.pt --limit 5 --videos 2
+    --robot ur5e --checkpoint ckpts/base_seed0.pt --limit 5 --videos 2
 ```
+
+**Scoring** runs a finished checkpoint on a task's 50 fixed evaluation starts and counts successes; nothing
+is learned. Each (task, robot, K, seed) combination scored is a **cell**.
 
 ## 9. Score the whole grid
 
@@ -132,10 +161,23 @@ choosing a checkpoint.
 
 ```
 $BENCH -I scripts/evaluate_grid.py --submission my_method/submission.yaml \
-    --checkpoint-template 'ckpts/{robot}/{task}/K{K}_seed{seed}.pt' --jobs 4
+    --checkpoint-template 'ckpts/{robot}/K{K}_seed{seed}.pt' --jobs 4
 ```
 
-- `{task}` uses `__` for `/`, and `{K}` is `none` on the Panda (scored once per seed).
+- That template is for `all_tasks` (one model for every task). With `per_task`, put `{task}` in it:
+  `'ckpts/{robot}/{task}/K{K}_seed{seed}.pt'` (`{task}` uses `__` for `/`).
+- `{K}` is `none` on the Panda (scored once per seed). The Panda and K = 0 paths are your base model
+  (no practice): make them symlinks to `ckpts/base_seed<seed>.pt`.
+- `--jobs 4` scores 4 cells at the same time, each in its own process with its own copy of your model
+  (4× the GPU memory). More jobs is faster until the GPU or CPU is full.
+- What a full grid takes:
+
+  | | `all_tasks` | `per_task` |
+  |---|---|---|
+  | Checkpoints | 3 base + 24 | 3 base + 240 |
+  | Practice episodes | 6,000 | 6,000 |
+  | Scored cells (× 50 episodes) | 330 | 330 |
+
 - It refuses to start if any checkpoint is missing, or if a benchmark file was changed.
 - Results go to `/mnt/data-hdd/cross_robot_real2sim_data/submissions/<method>/grid_<UTC>/`, one folder per cell. Run as many grids as you like;
   each gets its own folder.
@@ -168,20 +210,3 @@ folders sent (`scripts/compare_methods.py`); other runs stay in the folder but a
   `sealed: false`). The table leaves out unsealed runs and runs on fewer than 50 starts.
 - A checkpoint chosen by looking at evaluation results.
 - Data or pretrained models used but not declared.
-
-## 13. Reference scores
-
-Two simple policies at K = 0, for comparison:
-- hold still: this template;
-- demo replay: [`examples/reference_policies/demo_replay/`](../reference_policies/demo_replay/), the
-  Panda demo actions sent open loop.
-
-Their grids are in `/mnt/data-hdd/cross_robot_real2sim_data/submissions/hold_still_example/` and `/mnt/data-hdd/cross_robot_real2sim_data/submissions/demo_replay/`, and they appear as dashed
-lines in the final graph.
-
-| Policy | Panda | UR5e | GR1 |
-|---|---|---|---|
-| Hold still | 0% | 0% | 0% |
-| Demo replay | 63% | 54% | 32% |
-
-Chart and per-task numbers: [`results/reference_policies_20261211T194323Z/`](../../results/reference_policies_20261211T194323Z/README.md).

@@ -1,5 +1,5 @@
 {
-  "manifest_version": "1",
+  "manifest_version": "2",
   "bank_version": "v2",
   "versions": {
     "robosuite": "1.4.0",
@@ -135,13 +135,13 @@
     },
     "code": {
       "repo:src/cross_robot_real2sim/standard_bench/__init__.py": "9c74d79595f73fcd1d61e60ea5466fc464a42e49047dee4c316473917f245e67",
-      "repo:src/cross_robot_real2sim/standard_bench/adapt.py": "a1501d9dcc7e5cfa3f2c2011f8fe0105feb6363868122bd1429e290645a360a5",
+      "repo:src/cross_robot_real2sim/standard_bench/adapt.py": "e2060cd87ae4affb11f8829a36c645cdcf31696cc481e42b072e8226f672768a",
       "repo:src/cross_robot_real2sim/standard_bench/banks.py": "c65745c6d8e8bc49bd6954899d1f31d485d9fa496792d14e0f4adbdc56436e12",
-      "repo:src/cross_robot_real2sim/standard_bench/episode.py": "e3e857c29ad815d750dd768db9f9f086620f9df24b50aebe8d827a7eed1734c1",
-      "repo:src/cross_robot_real2sim/standard_bench/evaluate.py": "47f6bf7557f9850c8dc5929832a34798ff116c2837fe8b281b3c3194d3797681",
+      "repo:src/cross_robot_real2sim/standard_bench/episode.py": "cae37a327902f28d8b3d5dfe3214b19ce036e465a3a9135bb4a8904b10c10428",
+      "repo:src/cross_robot_real2sim/standard_bench/evaluate.py": "bc1766adc104465992a816a71f2314edecb3725dc0472767ad62a1898b78f420",
       "repo:src/cross_robot_real2sim/standard_bench/interface.py": "bf98c0003ccf910a7bc8225561f94511a74fdc93440a659f2a7baffd92f0a904",
       "repo:src/cross_robot_real2sim/standard_bench/kinematics.py": "3eb6be7cbf44283730289462b3ab6c5640bdd4fdaac00c1eab68e4d9fb455fb9",
-      "repo:src/cross_robot_real2sim/standard_bench/manifest.py": "1c3401d23dcbbb21e3e8ca86f3be03f2a45788196bd63dba3b54bd4b597292b1",
+      "repo:src/cross_robot_real2sim/standard_bench/manifest.py": "f0e618123282051bb9aa1a22ef1156264b3266ef5902fd1eee35b43b34fe822e",
       "repo:src/cross_robot_real2sim/standard_bench/policy_io.py": "f8f49f328f0966ded1feb8f5651eb3151581285bd60b68dd0d3ec951e565114b",
       "repo:src/cross_robot_real2sim/standard_bench/robots.py": "c12bbffb07d03c7cef21ffca4d0636adb3f8ef142a7fecbe87c11637fe326137",
       "repo:src/cross_robot_real2sim/standard_bench/runtime.py": "16cfae489ffd0737c6dc2f6b86ba3334a7a2051b986012d7f2b42eb1bb310a3f"

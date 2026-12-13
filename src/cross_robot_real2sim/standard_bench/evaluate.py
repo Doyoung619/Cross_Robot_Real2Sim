@@ -17,7 +17,7 @@ from .episode import Submission, close_policy, open_policy, run_episode, wilson
 from .interface import HOLD_STEPS, HORIZON, BenchEnv
 
 RESULTS_DIR = rt.REPO_ROOT / "results"
-K_VALUES = tuple(range(0, 101, 10))  # practice-try budgets, spec §7.2 (matches Doyoung's current sweep)
+K_VALUES = (0, 10, 20, 50, 100)  # practice tries per task, spec §7.2 (v2; v1 had 0, 10, ..., 100)
 
 
 def inference_seed(start_index: int, training_seed: int) -> int:
