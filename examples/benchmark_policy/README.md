@@ -119,7 +119,9 @@ $BENCH -I scripts/adapt.py --run-dir runs/my_method/turn_on_the_stove/ur5e/seed0
   camera images at 128×128, actions, success; plus object poses and contacts with
   `access_level: privileged`). Episode 101 is refused.
 - `--starts 0-9` runs ten episodes with one checkpoint; `--start i` lets you update the model between
-  episodes. Use starts in order (0, 1, 2, …).
+  episodes. Starts go in order: episode n uses start n (0, 1, 2, …); any other start is refused.
+- A run folder belongs to one task, robot, method, training seed and benchmark version; anything else is
+  refused. Like scoring, practice refuses to run if a benchmark file was changed.
 - With `practice_scope: all_tasks`, train **one model per robot × K × seed** on the first K episodes of
   every task's run on that robot:
 
@@ -206,7 +208,7 @@ folders sent (`scripts/compare_methods.py`); other runs stay in the folder but a
 
 ## 12. What makes a result not count
 
-- A changed benchmark file. The evaluator refuses to run (`--allow-unsealed` forces a run, marked
-  `sealed: false`). The table leaves out unsealed runs and runs on fewer than 50 starts.
+- A changed benchmark file. Practice and the evaluator refuse to run (`--allow-unsealed` forces a run,
+  marked `sealed: false`). The table leaves out unsealed runs and runs on fewer than 50 starts.
 - A checkpoint chosen by looking at evaluation results.
 - Data or pretrained models used but not declared.

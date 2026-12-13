@@ -82,7 +82,7 @@ def main() -> None:
     parser.add_argument("--tasks", nargs="*", default=None, help="default: every task in the manifest")
     parser.add_argument("--robots", nargs="*", default=None, help="default: panda ur5e gr1_fixed")
     parser.add_argument("--budgets", nargs="*", type=int, default=None,
-                        help="K values for the target robots (default: all, 0..100); the Panda runs once per seed")
+                        help="K values for the target robots (default: all of 0 10 20 50 100); the Panda runs once per seed")
     parser.add_argument("--seeds", nargs="*", type=int, default=[0, 1, 2], help="training seeds")
     parser.add_argument("--jobs", type=int, default=1, help="cells run in parallel (each loads the policy)")
     parser.add_argument("--out", default=None, help="grid folder (default <data disk>/submissions/<method>/grid_<UTC>)")
