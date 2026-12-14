@@ -14,6 +14,10 @@ every task (practice_scope: all_tasks). Without a template every cell gets check
   /mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/bin/python -I scripts/evaluate_grid.py \
       --submission my_method/submission.yaml --checkpoint-template 'ckpts/{robot}/K{K}_seed{seed}.pt'
 
+When every cell is done, the grid adds itself to the scoreboard (scripts/scoreboard.py) if it is complete,
+sealed, one of the standard tiers, and the method folder was committed in git when the grid started; otherwise
+it prints why not. --version and --note name the row; --no-log skips it; --board picks another board.
+
 Resume an interrupted grid (cells with a summary.json are skipped):
   ... scripts/evaluate_grid.py --resume /mnt/data-hdd/cross_robot_real2sim_data/submissions/my_method/grid_<UTC>
 """
@@ -32,6 +36,7 @@ import traceback
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # scoreboard
 os.environ.setdefault("MUJOCO_GL", "egl")
 
 SOURCE_ROBOT = "panda"
@@ -90,7 +95,12 @@ def main() -> None:
     parser.add_argument("--videos", type=int, default=0, help="GIFs of the first N episodes per cell")
     parser.add_argument("--limit", type=int, default=None, help="only the first N starts per cell (testing)")
     parser.add_argument("--allow-unsealed", action="store_true", help="development run (results sealed: false)")
+    parser.add_argument("--version", default=None, help="scoreboard row name (default <method>@<commit>)")
+    parser.add_argument("--note", default=None, help="scoreboard note: what changed in this version")
+    parser.add_argument("--no-log", action="store_true", help="do not add this grid to the scoreboard")
+    parser.add_argument("--board", default=None, help="scoreboard folder (default <data disk>/scoreboard)")
     args = parser.parse_args()
+    import scoreboard
 
     from cross_robot_real2sim.standard_bench import manifest, runtime as rt
     from cross_robot_real2sim.standard_bench.episode import Submission
@@ -135,7 +145,14 @@ def main() -> None:
         grid = dict(method=submission.method, submission=submission.record(), submission_path=submission_path,
                     submission_sha256=sha256(submission_path), manifest_sha256=seal.get("sha256"),
                     manifest_ok=seal["ok"], started_utc=stamp, checkpoint_template=template, limit=limit,
-                    videos=videos, allow_unsealed=allow_unsealed, cells=cells, status={})
+                    videos=videos, allow_unsealed=allow_unsealed, cells=cells, status={},
+                    method_git=scoreboard.method_git(submission.record()["workdir"]))
+    log = grid.setdefault("scoreboard", dict(version=None, note="", no_log=False, board=None))
+    for key, value in (("version", args.version), ("note", args.note), ("board", args.board)):
+        if value is not None:
+            log[key] = value
+    if args.no_log:
+        log["no_log"] = True
 
     missing = sorted({p for c in cells if (p := checkpoint_for(template, c)) and not Path(p).exists()})
     if missing:
@@ -180,6 +197,10 @@ def main() -> None:
     print(f"done: {grid_dir} ({failed} failed)")
     if not failed:
         print(f"If this is your final run, send this path to the benchmark owner:\n  {grid_dir.resolve()}")
+        if log["no_log"]:
+            print("scoreboard: not logged (--no-log)")
+        else:
+            print("scoreboard: " + scoreboard.try_add(grid_dir, log["version"], log["note"], log["board"]), flush=True)
     sys.exit(1 if failed else 0)
 
 

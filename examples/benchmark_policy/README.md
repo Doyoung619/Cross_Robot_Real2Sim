@@ -212,3 +212,33 @@ folders sent (`scripts/compare_methods.py`); other runs stay in the folder but a
   marked `sealed: false`). The table leaves out unsealed runs and runs on fewer than 50 starts.
 - A checkpoint chosen by looking at evaluation results.
 - Data or pretrained models used but not declared.
+
+## 13. Versions and the scoreboard
+
+Every evaluated version of a method gets one row on the shared scoreboard: its code commit, its score, and
+whether it beat the best version so far. The source of truth is
+`/mnt/data-hdd/cross_robot_real2sim_data/scoreboard/versions.jsonl`. `README.md` and `chart.png` next to it
+are regenerated from it. The folder is created `1777` and its files `666`, so every user's grids can log to it.
+As in `/tmp`, anyone can add, but only a file's owner can delete it.
+
+- **Keep the method in git**: put it in `methods/<your method>/` (see `methods/smolvla_ft/`) and commit
+  before you score. A grid run from a folder with uncommitted changes is not logged.
+- **Grids log themselves.** When every cell of a grid is done, `evaluate_grid.py` adds a row, if the grid is
+  complete, sealed and one of the standard tiers. Otherwise it prints why not. Name the row with
+  `--version v3`, say what changed with `--note "..."`, or skip logging with `--no-log`.
+- **Tiers**:
+  - *quick*: 4 tasks, K = 0 and 10, seed 0, about 1 h. Use it for every idea. Get the command from
+    `python3 scripts/scoreboard.py quick-command <submission.yaml> '<checkpoint template>'`.
+  - *full*: the whole grid, about 10 h. Use it for versions worth keeping.
+
+  A row is compared only with rows of the same tier and benchmark version. Its verdict is *better*, *worse*
+  or *within noise*. The best full-tier version is the **fallback**.
+- **Corrections**, with `scripts/scoreboard.py`:
+  - `add <grid> --version ... --note ...` adds a grid that wasn't logged. If the code wasn't committed
+    when the grid ran, add `--method-commit SHA` once it is.
+  - `withdraw <version> --reason "..."` hides a row; it stays in the record. `restore <version>` brings it
+    back, and `--delete` erases a mistake.
+  - `note <version> "..."` changes the note. `list` shows the board.
+- **After changing the benchmark or these scripts**, run `bash scripts/smoke_pipeline.sh`. In 10–20
+  minutes it runs every stage with a scripted policy and checks that the results equal
+  `tests/smoke_expected.json`.

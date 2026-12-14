@@ -1,0 +1,10 @@
+method: smolvla_ft
+interface: cartesian
+access_level: obs
+pretrained_model: lerobot/smolvla_libero@1611e7bf8e0769ca05e39c7604fdee32a96dd82d
+extra_data: none (smolvla_libero was trained on lerobot/libero, Panda LIBERO data incl. LIBERO-Goal; spec 7.4)
+checkpoint_rule: last after the declared step counts (base 6k-step class, K 1.5k-step class; see train.py)
+practice_scope: all_tasks
+actions_executed_per_query: 10
+entrypoint: policy:make_policy
+python: /home/vlakbnn/aditya/Cross_Robot_Real2Sim/methods/smolvla_ft/py

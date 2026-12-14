@@ -1,0 +1,62 @@
+{
+ "put_the_bowl_on_the_stove": {
+  "demo": "/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8/libero_goal/put_the_bowl_on_the_stove_demo.hdf5",
+  "instruction": "put the bowl on the stove",
+  "demo_instruction": "put the bowl on the stove",
+  "n_demos": 50
+ },
+ "put_the_cream_cheese_in_the_bowl": {
+  "demo": "/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8/libero_goal/put_the_cream_cheese_in_the_bowl_demo.hdf5",
+  "instruction": "put the cream cheese on the bowl",
+  "demo_instruction": "put the cream cheese in the bowl",
+  "n_demos": 50
+ },
+ "turn_on_the_stove": {
+  "demo": "/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8/libero_goal/turn_on_the_stove_demo.hdf5",
+  "instruction": "turn on the stove",
+  "demo_instruction": "turn on the stove",
+  "n_demos": 50
+ },
+ "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl": {
+  "demo": "/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8/libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl_demo.hdf5",
+  "instruction": "stack the black bowl in the middle on the black bowl at the front",
+  "demo_instruction": "stack the middle black bowl on the back black bowl",
+  "n_demos": 50
+ },
+ "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate": {
+  "demo": "/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8/libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate_demo.hdf5",
+  "instruction": "put the black bowl at the back on the plate",
+  "demo_instruction": "put the black bowl at the back on the plate",
+  "n_demos": 50
+ },
+ "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": {
+  "demo": "/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8/libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet_demo.hdf5",
+  "instruction": "open the top drawer of the cabinet",
+  "demo_instruction": "open the top drawer of the cabinet",
+  "n_demos": 50
+ },
+ "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": {
+  "demo": "/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8/libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet_demo.hdf5",
+  "instruction": "close the top drawer of the cabinet",
+  "demo_instruction": "close the top drawer of the cabinet",
+  "n_demos": 50
+ },
+ "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet": {
+  "demo": "/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8/libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_demo.hdf5",
+  "instruction": "put the black bowl in the bottom drawer of the cabinet",
+  "demo_instruction": "put the black bowl in the bottom drawer of the cabinet",
+  "n_demos": 50
+ },
+ "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": {
+  "demo": "/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8/libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it_demo.hdf5",
+  "instruction": "open the top drawer of the cabinet and put the bowl in it",
+  "demo_instruction": "open the top drawer of the cabinet and put the bowl in it",
+  "n_demos": 50
+ },
+ "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy": {
+  "demo": "/mnt/data-hdd/cross_robot_real2sim_data/libero/f13aa24a3da8/libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy_demo.hdf5",
+  "instruction": "pick up the book and place it in the front compartment of the caddy",
+  "demo_instruction": "pick up the book and place it in the front compartment of the caddy",
+  "n_demos": 50
+ }
+}

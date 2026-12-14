@@ -1,0 +1,10 @@
+method: smoke_replay
+interface: cartesian
+access_level: privileged
+pretrained_model: none
+extra_data: none
+checkpoint_rule: smoke test - one JSON checkpoint per robot x K x seed (train.py)
+practice_scope: all_tasks
+actions_executed_per_query: 1
+entrypoint: policy:make_policy
+python: /mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/bin/python

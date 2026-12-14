@@ -1,0 +1,5 @@
+#!/bin/bash
+# Python for the smolvla_ft submission: the lerobot conda env, with its own libstdc++ and an offline HF cache.
+export LD_LIBRARY_PATH=/home/vlakbnn/miniconda3/envs/lerobot/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+export HF_HOME=/mnt/data-hdd/hf_cache HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1} TOKENIZERS_PARALLELISM=false
+exec /home/vlakbnn/miniconda3/envs/lerobot/bin/python "$@"
