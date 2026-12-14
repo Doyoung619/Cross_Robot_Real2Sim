@@ -221,21 +221,24 @@ whether it beat the best version so far. The source of truth is
 are regenerated from it. The folder is created `1777` and its files `666`, so every user's grids can log to it.
 As in `/tmp`, anyone can add, but only a file's owner can delete it.
 
-- **Keep the method in git**: put it in `methods/<your method>/` (see `methods/smolvla_ft/`) and commit
-  before you score. A grid run from a folder with uncommitted changes is not logged.
-- **Grids log themselves.** When every cell of a grid is done, `evaluate_grid.py` adds a row, if the grid is
-  complete, sealed and one of the standard tiers. Otherwise it prints why not. Name the row with
-  `--version v3`, say what changed with `--note "..."`, or skip logging with `--no-log`.
+- **Commit before you score.** Put the method in `methods/<your method>/` (see `methods/smolvla_ft/`) and
+  commit it. A grid that will be logged refuses to start if the method folder has uncommitted changes. It
+  records the commit, and `--resume` refuses if the folder has moved off it. Test runs (`--limit`, `--no-log`)
+  may use uncommitted code and are never logged.
+- **Grids log themselves.** When every cell is done, `evaluate_grid.py` adds a row with the commit and the
+  score. The scoreboard checks nothing and logs what it is given. Name the row with `--version v3`, and say
+  what changed with `--note "..."`.
 - **Tiers**:
   - *quick*: 4 tasks, K = 0 and 10, seed 0, about 1 h. Use it for every idea. Get the command from
     `python3 scripts/scoreboard.py quick-command <submission.yaml> '<checkpoint template>'`.
   - *full*: the whole grid, about 10 h. Use it for versions worth keeping.
+  - *other*: any other set of cells. It is logged but never compared.
 
   A row is compared only with rows of the same tier and benchmark version. Its verdict is *better*, *worse*
   or *within noise*. The best full-tier version is the **fallback**.
 - **Corrections**, with `scripts/scoreboard.py`:
-  - `add <grid> --version ... --note ...` adds a grid that wasn't logged. If the code wasn't committed
-    when the grid ran, add `--method-commit SHA` once it is.
+  - `add <grid> --version ... --note ...` adds a grid by hand. A grid that recorded no commit takes
+    `--method-commit SHA`, logged as given.
   - `withdraw <version> --reason "..."` hides a row; it stays in the record. `restore <version>` brings it
     back, and `--delete` erases a mistake.
   - `note <version> "..."` changes the note. `list` shows the board.

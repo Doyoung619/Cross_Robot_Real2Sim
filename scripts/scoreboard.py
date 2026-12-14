@@ -5,9 +5,11 @@ The source of truth is one append-only file, <data disk>/scoreboard/versions.jso
 withdraw, restore, note) is a new line; the board is rebuilt from the lines in order, and README.md, chart.png
 and board.json next to it are regenerated after every change (never edit them by hand).
 
-scripts/evaluate_grid.py adds a row by itself when a grid finishes with every cell sealed and complete, the
-grid is one of the standard tiers below, and the method folder was committed in git (no uncommitted changes)
-when the grid started. Everything else is skipped with a reason. The commands are for the exceptions:
+The scoreboard does not check anything: it logs what it is given. The checks happen when a run starts:
+scripts/evaluate_grid.py refuses to start a grid that will be logged unless the method folder is committed in
+git with no uncommitted changes, records that commit, and adds the row itself when every cell is done. Test
+runs (--limit, --allow-unsealed, --no-log) may use uncommitted code and are never logged. The commands are
+for everything else:
 
   python3 scripts/scoreboard.py add <grid> --version v0 --note "..." [--method-commit SHA]
   python3 scripts/scoreboard.py withdraw <version> --reason "..." [--delete]
@@ -16,13 +18,14 @@ when the grid started. Everything else is skipped with a reason. The commands ar
   python3 scripts/scoreboard.py list | render
   python3 scripts/scoreboard.py quick-command <submission.yaml> '<checkpoint template>'
 
-`add --method-commit` is for grids whose method code was not in git when they ran: every file of the
-method folder must match that commit's copy in this repo (methods/<method>/ unless --method-path), or it is refused.
+`add` takes the commit the grid recorded at its start; --method-commit gives one by hand (for grids from before
+commits were recorded) and is logged as given. A version name already on the board gets -2, -3, ...
 
 Tiers (a grid's tier is decided by exactly which cells it holds):
   full   every task; Panda; UR5e and GR1 at K = 0, 10, 20, 50, 100; seeds 0, 1, 2   (~10 h on one GPU)
   quick  4 tasks (QUICK_TASKS); Panda; UR5e and GR1 at K = 0, 10; seed 0             (~1 h)
   smoke  turn_on_the_stove; Panda; UR5e and GR1 at K = 0, 10; seed 0                  (scripts/smoke_pipeline.sh)
+  other  anything else (logged, never compared)
 
 Headline: mean held success over the target robots and K values (each the spec §10 mean over tasks), shown
 with the Panda. A row's verdict compares it with the best earlier active row of the same tier and benchmark
@@ -37,13 +40,11 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
 import getpass
-import hashlib
 import json
 import math
 import os
 from pathlib import Path
 import shlex
-import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -137,46 +138,6 @@ def state(events: list[dict]) -> list[dict]:
 
 # ---------------------------------------------------------------- reading a grid
 
-def git(path: Path | str, *args) -> str:
-    out = subprocess.run(["git", "-C", str(path), *args], capture_output=True, text=True)
-    if out.returncode:
-        raise Refused(f"git {' '.join(args)} failed in {path}: {out.stderr.strip()}")
-    return out.stdout.strip()
-
-
-def method_git(workdir: str) -> dict:
-    """The method folder's git state: repo, HEAD commit, the folder inside the repo, uncommitted changes.
-    evaluate_grid.py stores this in grid.json when a grid starts."""
-    try:
-        top = git(workdir, "rev-parse", "--show-toplevel")
-        tracked = git(workdir, "ls-files", "--", ".")
-        dirty = git(workdir, "status", "--porcelain", "--untracked-files=all", "--", ".")
-        return dict(in_git=bool(tracked), repo=top, commit=git(workdir, "rev-parse", "HEAD"),
-                    folder=str(Path(workdir).resolve().relative_to(Path(top).resolve())),
-                    uncommitted_changes=bool(dirty), changed_files=dirty.splitlines()[:20])
-    except (Refused, ValueError) as error:
-        return dict(in_git=False, error=str(error))
-
-
-def method_files(workdir: Path) -> list[Path]:
-    return sorted(p for p in workdir.rglob("*") if p.is_file() and "__pycache__" not in p.parts
-                  and not any(part.startswith(".") for part in p.relative_to(workdir).parts))
-
-
-def check_files_match(workdir: Path, commit: str, folder: str) -> None:
-    """Every file of the method folder must equal the copy in commit:folder (by sha256)."""
-    bad = []
-    for f in method_files(workdir):
-        rel = f"{folder}/{f.relative_to(workdir)}"
-        blob = subprocess.run(["git", "-C", str(ROOT), "show", f"{commit}:{rel}"], capture_output=True)
-        if blob.returncode:
-            bad.append(f"{rel}: not in {commit[:10]}")
-        elif hashlib.sha256(blob.stdout).digest() != hashlib.sha256(f.read_bytes()).digest():
-            bad.append(f"{rel}: differs from {commit[:10]}")
-    if bad:
-        raise Refused("the method folder does not match --method-commit:\n  " + "\n  ".join(bad))
-
-
 def first_run_json(grid: Path) -> dict:
     for d in sorted(grid.iterdir()):
         if (d / "run.json").exists():
@@ -196,13 +157,15 @@ def tier_of(table: dict) -> str:
                        ("smoke", expect(SMOKE_TASKS, (0, 10), (0,)))):
         if cells == want:
             return name
-    raise Refused(f"not a standard tier (full, quick or smoke): {len(cells)} cells, tasks {sorted({c[0] for c in cells})}, "
-                  f"K {sorted({c[2] for c in cells if c[2] is not None})}, seeds {sorted({c[3] for c in cells})}")
+    return "other"
 
 
 def headline(table: dict) -> dict:
     """Mean over target robots and K of the per-(robot, K) means; per-seed values; 95% binomial half-width."""
     groups = [o for o in table["overall"] if o["robot"] in TARGETS]
+    panda = next((o["mean"] for o in table["overall"] if o["robot"] == "panda"), None)
+    if not groups:
+        return dict(target=None, panda=panda, per_seed=[], ci95_half=0.0)
     value = sum(o["mean"] for o in groups) / len(groups)
     per_seed = []
     for s in table["seeds"]:
@@ -218,69 +181,36 @@ def headline(table: dict) -> dict:
         for c in cs:
             for v in c["seeds"].values():
                 var += v["rate"] * (1 - v["rate"]) / v["n"] / (len(c["seeds"]) * len(cs) * len(groups)) ** 2
-    panda = next((o["mean"] for o in table["overall"] if o["robot"] == "panda"), None)
     return dict(target=round(value, 4), panda=panda, per_seed=[round(x, 4) for x in per_seed],
                 ci95_half=round(1.96 * math.sqrt(var), 4))
 
 
-def build_row(grid: Path, version: str | None, note: str, method_commit: str | None, method_path: str | None) -> dict:
+def build_row(grid: Path, version: str | None, note: str, method_commit: str | None) -> dict:
+    """The row for a grid, as it is: no checks (evaluate_grid.py checked the code when the grid started)."""
     from summarize_grid import summarize
-    if not (grid / "grid.json").exists():
-        raise Refused(f"{grid} is not a grid folder (no grid.json)")
     g = json.loads((grid / "grid.json").read_text())
-    if g.get("limit") or g.get("allow_unsealed"):
-        raise Refused("a --limit or --allow-unsealed grid is a development run")
-    done = [n for n, s in g.get("status", {}).items() if s.get("ok")]
-    if len(done) != len(g["cells"]):
-        raise Refused(f"grid not finished: {len(done)} of {len(g['cells'])} cells done")
     try:
-        table = summarize([str(grid)])
-    except SystemExit as e:
+        table = summarize([str(grid)], include_unsealed=True)
+    except SystemExit as e:  # summarize_grid could not read the results at all
         raise Refused(str(e))
-    if table["development_result"] or table["unsealed_left_out"]:
-        raise Refused("some results are unsealed or partial")
     tier = tier_of(table)
     run = first_run_json(grid)
-    workdir = Path(run["submission"]["workdir"])
     if method_commit:
-        folder = method_path or f"methods/{table['method']}"
-        commit = git(ROOT, "rev-parse", "--verify", f"{method_commit}^{{commit}}")
-        check_files_match(workdir, commit, folder)
-        mg = dict(in_git=True, repo=str(ROOT), commit=commit, folder=folder, uncommitted_changes=False,
-                  how=f"--method-commit: files of {workdir} matched {commit[:10]}:{folder}")
+        mg = dict(commit=method_commit, given_by_hand=True)
     else:
-        mg = g.get("method_git")
-        if mg is None:
-            raise Refused("this grid predates method tracking; give --method-commit (after committing the method)")
-        if not mg.get("in_git"):
-            raise Refused(f"the method folder {workdir} was not in git when the grid started")
-        if mg.get("uncommitted_changes"):
-            raise Refused(f"the method folder had uncommitted changes when the grid started: {mg.get('changed_files')}")
-        now = method_git(str(workdir))
-        if now.get("uncommitted_changes") or now.get("commit") != mg["commit"]:
-            # the folder moved on during the grid: accept only if its files still equal the commit the grid started from
-            check_files_match_any(workdir, mg)
+        mg = dict(g.get("method_git") or {}, given_by_hand=False)
+        mg.setdefault("commit", "unknown")
     prov = run["provenance"]
-    version = version or f"{table['method']}@{mg['commit'][:7]}"
+    version = version or f"{table['method']}@{str(mg['commit'])[:7]}"
     return dict(version=version, tier=tier, method=table["method"], note=note,
                 benchmark_commit=prov["commit"], benchmark_uncommitted=prov["uncommitted_changes"],
                 manifest_sha256=table["manifest_sha256"], method_git=mg,
                 submission=run["submission"].get("path"), submission_sha256=g.get("submission_sha256"),
                 checkpoint_template=g.get("checkpoint_template"), grid=str(grid.resolve()),
-                started_utc=g.get("started_utc"), host=prov.get("host"), seeds=table["seeds"], tasks=len(table["tasks"]),
+                started_utc=g.get("started_utc"), limit=g.get("limit"), cells_done=len(g.get("status", {})),
+                cells_total=len(g.get("cells", [])), development_result=table.get("development_result"), host=prov.get("host"), seeds=table["seeds"], tasks=len(table["tasks"]),
                 overall=[{k: o[k] for k in ("robot", "budget", "mean", "seed_min", "seed_max")} for o in table["overall"]],
                 headline=headline(table))
-
-
-def check_files_match_any(workdir: Path, mg: dict) -> None:
-    bad = []
-    for f in method_files(workdir):
-        rel = f"{mg['folder']}/{f.relative_to(workdir)}" if mg["folder"] not in ("", ".") else str(f.relative_to(workdir))
-        blob = subprocess.run(["git", "-C", mg["repo"], "show", f"{mg['commit']}:{rel}"], capture_output=True)
-        if blob.returncode or blob.stdout != f.read_bytes():
-            bad.append(rel)
-    if bad:
-        raise Refused("the method folder changed while the grid ran: " + ", ".join(bad[:10]))
 
 
 # ---------------------------------------------------------------- verdicts
@@ -294,7 +224,7 @@ def noise(a: dict, b: dict) -> float:
 
 def annotate(rows: list[dict]) -> list[dict]:
     """Verdict per active row (vs the best earlier active row of its tier and manifest) and the fallback."""
-    active = [r for r in rows if r["status"] == "active"]
+    active = [r for r in rows if r["status"] == "active" and r["tier"] != "other" and r["headline"]["target"] is not None]
     for i, r in enumerate(active):
         earlier = [p for p in active[:i] if p["tier"] == r["tier"] and p["manifest_sha256"] == r["manifest_sha256"]]
         if not earlier:
@@ -337,10 +267,10 @@ def render(board: Path) -> None:
     for manifest_hash in dict.fromkeys(r["manifest_sha256"] for r in reversed(shown)):
         sec = [r for r in reversed(shown) if r["manifest_sha256"] == manifest_hash]
         fb = next((r for r in sec if r.get("fallback")), None)
-        lines += [f"## Benchmark manifest `{manifest_hash[:12]}`", ""]
+        lines += [f"## Benchmark manifest `{str(manifest_hash)[:12]}`", ""]
         if fb:
             lines += [f"**Fallback (best full-tier version): `{fb['version']}`**, method commit "
-                      f"`{fb['method_git']['commit'][:10]}`, checkpoints `{fb['checkpoint_template']}`.", ""]
+                      f"`{commit_text(fb)}`, checkpoints `{fb['checkpoint_template']}`.", ""]
         lines += ["| Version | Tier | Added | By | Method commit | Targets | Panda | Verdict | Note |",
                   "|---|---|---|---|---|---|---|---|---|"]
         for r in sec:
@@ -357,11 +287,11 @@ def render(board: Path) -> None:
             if r["status"] == "withdrawn":
                 name = f"~~{r['version']}~~"
             panda = "" if h["panda"] is None else f"{h['panda']:.2f}"
-            lines.append(f"| {name} | {r['tier']} | {r['added_utc'][:16]} | {r['added_by']} | `{r['method_git']['commit'][:10]}` "
-                         f"| {h['target']:.2f} | {panda} | {verdict} | {r.get('note', '')} |")
+            lines.append(f"| {name} | {r['tier']} | {r['added_utc'][:16]} | {r['added_by']} | `{commit_text(r)}` "
+                         f"| {fmt(h['target'])} | {panda} | {verdict} | {r.get('note', '')} |")
         lines.append("")
     (board / "README.md").write_text("\n".join(lines) + "\n")
-    chart(board / "chart.png", [r for r in shown if r["status"] == "active"])
+    chart(board / "chart.png", [r for r in shown if r["status"] == "active" and r["headline"]["target"] is not None])
     for name in ("board.json", "README.md", "chart.png"):
         shared(board / name)
 
@@ -413,21 +343,13 @@ def chart(path: Path, rows: list[dict]) -> None:
 
 # ---------------------------------------------------------------- operations
 
-def add(board: Path, grid: Path, version: str | None = None, note: str = "", method_commit: str | None = None,
-        method_path: str | None = None) -> dict:
-    row = build_row(grid, version, note, method_commit, method_path)
+def add(board: Path, grid: Path, version: str | None = None, note: str = "", method_commit: str | None = None) -> dict:
+    row = build_row(grid, version, note, method_commit)
     with locked(board):
-        rows = state(read_events(board))
-        taken = {r["version"] for r in rows if r["status"] != "deleted"}
-        if version and version in taken:
-            raise Refused(f"version {version} already exists")
-        if not version:
-            base, n = row["version"], 2
-            while row["version"] in taken:
-                row["version"], n = f"{base}-{n}", n + 1
-        same_grid = [r["version"] for r in rows if r["status"] != "deleted" and r["grid"] == row["grid"]]
-        if same_grid:
-            raise Refused(f"this grid is already on the board as {same_grid[0]}")
+        taken = {r["version"] for r in state(read_events(board)) if r["status"] != "deleted"}
+        base, n = row["version"], 2
+        while row["version"] in taken:
+            row["version"], n = f"{base}-{n}", n + 1
         append_event(board, dict(event="add", row=row))
         render(board)
         rows = annotate(state(read_events(board)))
@@ -443,11 +365,20 @@ def try_add(grid: Path, version: str | None = None, note: str = "", board: Path 
             return (f"not logged: {blocked[0]} is not writable for {getpass.getuser()} "
                     f"(the board's owner can run: chmod 1777 {board}; chmod 666 {board}/* {board}/.lock)")
         r = add(board, Path(grid), version, note)
-        return f"logged as {r['version']} ({r['tier']}): targets {r['headline']['target']:.2f}, {describe(r)}  [{board}]"
+        return f"logged as {r['version']} ({r['tier']}): targets {fmt(r['headline']['target'])}, {describe(r)}  [{board}]"
     except Refused as e:
         return f"not logged: {e}"
     except Exception as e:  # the grid itself is fine; never fail it over the scoreboard
         return f"not logged: {type(e).__name__}: {e}"
+
+
+def fmt(x) -> str:
+    return "—" if x is None else f"{x:.2f}"
+
+
+def commit_text(r: dict) -> str:
+    mg = r["method_git"]
+    return str(mg["commit"])[:10] + (" (by hand)" if mg.get("given_by_hand") else "")
 
 
 def describe(r: dict) -> str:
@@ -476,8 +407,7 @@ def main() -> None:
     a.add_argument("grid")
     a.add_argument("--version", default=None)
     a.add_argument("--note", default="")
-    a.add_argument("--method-commit", default=None, help="for grids whose method code was not in git when they ran")
-    a.add_argument("--method-path", default=None, help="the method folder in this repo (default methods/<method>)")
+    a.add_argument("--method-commit", default=None, help="the method's commit, for grids that did not record one; logged as given")
     w = sub.add_parser("withdraw", help="hide a row (kept in the record); --delete erases it from the board")
     w.add_argument("version")
     w.add_argument("--reason", required=True)
@@ -497,8 +427,8 @@ def main() -> None:
 
     try:
         if args.cmd == "add":
-            row = add(board, Path(args.grid), args.version, args.note, args.method_commit, args.method_path)
-            print(f"added {row['version']} ({row['tier']}): targets {row['headline']['target']:.2f}, {describe(row)}")
+            row = add(board, Path(args.grid), args.version, args.note, args.method_commit)
+            print(f"added {row['version']} ({row['tier']}): targets {fmt(row['headline']['target'])}, {describe(row)}")
         elif args.cmd == "withdraw":
             change(board, args.version, dict(event="withdraw", reason=args.reason, delete=args.delete), ("active", "withdrawn"))
             print(f"{'deleted' if args.delete else 'withdrew'} {args.version}")
@@ -516,8 +446,8 @@ def main() -> None:
                 if x["status"] == "deleted":
                     continue
                 flag = " FALLBACK" if x.get("fallback") else ""
-                print(f"{x['version']:<28} {x['tier']:<6} {x['status']:<10} targets {x['headline']['target']:.2f}  "
-                      f"manifest {x['manifest_sha256'][:8]}  commit {x['method_git']['commit'][:8]}  "
+                print(f"{x['version']:<28} {x['tier']:<6} {x['status']:<10} targets {fmt(x['headline']['target'])}  "
+                      f"manifest {str(x['manifest_sha256'])[:8]}  commit {commit_text(x)}  "
                       f"{describe(x) if x['status'] == 'active' else ''}{flag}")
         elif args.cmd == "render":
             with locked(board):

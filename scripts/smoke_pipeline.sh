@@ -8,7 +8,7 @@
 #   bash scripts/smoke_pipeline.sh --update-expected  # after an intended change: rewrite the expected file
 #
 # Needs: the benchmark sealed (build_manifest.py --verify ok) and methods/smoke_replay committed in git
-# (the grid only logs itself to the scoreboard when the method code is committed). Uses about 0.6 GB of
+# (a grid that will be logged refuses to start unless the method code is committed). Uses about 0.6 GB of
 # GPU memory per simulator process (2 at a time); environment variables: XR2S_SMOKE_ROOT (default $TMPDIR or /tmp).
 set -u
 REPO=$(cd "$(dirname "$0")/.." && pwd); cd "$REPO"
@@ -67,16 +67,21 @@ refused "repeated practice start" $BENCH -I scripts/adapt.py --run-dir "$OUT/run
     --submission "$SUB" --task $TASK --robot ur5e --checkpoint "$OUT/ckpts/ur5e/K0_seed0.json" --start 3
 refused "grid budget 30" $BENCH -I scripts/evaluate_grid.py --submission "$SUB" --tasks $TASK --robots ur5e --budgets 30 \
     --seeds 0 --out "$OUT/grid_bad"
-run $BENCH -I scripts/evaluate_grid.py --submission "$SUB" --checkpoint-template "$OUT/ckpts/{robot}/K{K}_seed{seed}.json" \
+# a copy of the method in its own git repo, committed, then edited: uncommitted code
+DIRTY=$OUT/dirty_method; cp -r methods/smoke_replay "$DIRTY"; rm -rf "$DIRTY/__pycache__"
+run git -C "$DIRTY" init -q
+run git -C "$DIRTY" add -A
+run git -C "$DIRTY" -c user.name=smoke -c user.email=smoke@localhost commit -qm smoke
+echo "# uncommitted edit" >> "$DIRTY/policy.py"
+refused "logged grid with uncommitted method code" $BENCH -I scripts/evaluate_grid.py --submission "$DIRTY/submission.yaml" \
+    --checkpoint-template "$OUT/ckpts/{robot}/K{K}_seed{seed}.json" --tasks $TASK --robots panda --seeds 0 \
+    --out "$OUT/grid_dirty" --board "$BOARD"
+grep -q "^refused: the method folder .* has uncommitted changes" "$LOG" || fail "refused for the wrong reason"
+[ -e "$OUT/grid_dirty" ] && fail "the refused grid left a folder"
+step "  a test run (--limit) with the uncommitted code runs and is not logged"
+run $BENCH -I scripts/evaluate_grid.py --submission "$DIRTY/submission.yaml" --checkpoint-template "$OUT/ckpts/{robot}/K{K}_seed{seed}.json" \
     --tasks $TASK --robots panda --seeds 0 --limit 2 --out "$OUT/grid_partial" --board "$BOARD"
-grep "^scoreboard:" "$LOG" | tail -1 | grep -q "^scoreboard: not logged" || fail "a --limit grid was logged"; step "  refused as it should: partial grid on the scoreboard"
-refused "same grid added twice" $BENCH -I scripts/scoreboard.py --board "$BOARD" add "$OUT/grid" --version smoke-again
-cp -r "$OUT/grid" "$OUT/grid_dirty"
-python3 - "$OUT/grid_dirty/grid.json" <<'EOF'
-import json, sys
-g = json.load(open(sys.argv[1])); g["method_git"]["uncommitted_changes"] = True; json.dump(g, open(sys.argv[1], "w"))
-EOF
-refused "method with uncommitted changes" $BENCH -I scripts/scoreboard.py --board "$BOARD" add "$OUT/grid_dirty"
+grep "^scoreboard:" "$LOG" | tail -1 | grep -q "^scoreboard: not logged (test run" || fail "a --limit grid was logged"
 
 step "7. withdraw / restore / delete"
 run $BENCH -I scripts/scoreboard.py --board "$BOARD" withdraw smoke --reason "smoke test"

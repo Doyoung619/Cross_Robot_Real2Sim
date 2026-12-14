@@ -14,9 +14,11 @@ every task (practice_scope: all_tasks). Without a template every cell gets check
   /mnt/data-hdd/cross_robot_real2sim_data/envs/bench-v1/bin/python -I scripts/evaluate_grid.py \
       --submission my_method/submission.yaml --checkpoint-template 'ckpts/{robot}/K{K}_seed{seed}.pt'
 
-When every cell is done, the grid adds itself to the scoreboard (scripts/scoreboard.py) if it is complete,
-sealed, one of the standard tiers, and the method folder was committed in git when the grid started; otherwise
-it prints why not. --version and --note name the row; --no-log skips it; --board picks another board.
+Scoreboard: a grid is logged unless it is a test run (--limit, --allow-unsealed or --no-log). A grid that will
+be logged refuses to start unless the method folder (the submission's workdir) is committed in git with no
+uncommitted changes; the commit is recorded in grid.json, and --resume refuses if the folder has moved off it.
+Test runs may use uncommitted code. When every cell is done, the grid adds itself to the scoreboard
+(scripts/scoreboard.py, which logs what it is given). --version and --note name the row; --board picks another board.
 
 Resume an interrupted grid (cells with a summary.json are skipped):
   ... scripts/evaluate_grid.py --resume /mnt/data-hdd/cross_robot_real2sim_data/submissions/my_method/grid_<UTC>
@@ -37,6 +39,7 @@ import traceback
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # scoreboard
+import subprocess
 os.environ.setdefault("MUJOCO_GL", "egl")
 
 SOURCE_ROBOT = "panda"
@@ -79,6 +82,23 @@ def run_cell(job: dict) -> dict:
                     traceback=traceback.format_exc(limit=5))
 
 
+def method_git(workdir: str) -> dict:
+    """The method folder's git state: HEAD commit, the folder inside its repo, uncommitted changes."""
+    def git(*args):
+        out = subprocess.run(["git", "-C", workdir, *args], capture_output=True, text=True)
+        if out.returncode:
+            raise RuntimeError(out.stderr.strip())
+        return out.stdout.strip()
+    try:
+        top = git("rev-parse", "--show-toplevel")
+        dirty = git("status", "--porcelain", "--untracked-files=all", "--", ".")
+        return dict(in_git=bool(git("ls-files", "--", ".")), repo=top, commit=git("rev-parse", "HEAD"),
+                    folder=str(Path(workdir).resolve().relative_to(Path(top).resolve())),
+                    uncommitted_changes=bool(dirty), changed_files=dirty.splitlines()[:20])
+    except (RuntimeError, ValueError) as error:
+        return dict(in_git=False, error=str(error))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--submission", help="the method's submission.yaml (not needed with --resume)")
@@ -97,7 +117,7 @@ def main() -> None:
     parser.add_argument("--allow-unsealed", action="store_true", help="development run (results sealed: false)")
     parser.add_argument("--version", default=None, help="scoreboard row name (default <method>@<commit>)")
     parser.add_argument("--note", default=None, help="scoreboard note: what changed in this version")
-    parser.add_argument("--no-log", action="store_true", help="do not add this grid to the scoreboard")
+    parser.add_argument("--no-log", action="store_true", help="test run: not logged, may use uncommitted code")
     parser.add_argument("--board", default=None, help="scoreboard folder (default <data disk>/scoreboard)")
     args = parser.parse_args()
     import scoreboard
@@ -146,13 +166,25 @@ def main() -> None:
                     submission_sha256=sha256(submission_path), manifest_sha256=seal.get("sha256"),
                     manifest_ok=seal["ok"], started_utc=stamp, checkpoint_template=template, limit=limit,
                     videos=videos, allow_unsealed=allow_unsealed, cells=cells, status={},
-                    method_git=scoreboard.method_git(submission.record()["workdir"]))
+                    method_git=method_git(submission.record()["workdir"]))
     log = grid.setdefault("scoreboard", dict(version=None, note="", no_log=False, board=None))
     for key, value in (("version", args.version), ("note", args.note), ("board", args.board)):
         if value is not None:
             log[key] = value
-    if args.no_log:
+    if args.no_log or limit or allow_unsealed:
         log["no_log"] = True
+    if not log["no_log"]:  # the one check on the method's code: committed, and still at the recorded commit
+        workdir = grid["submission"]["workdir"]
+        recorded, now = grid.get("method_git") or {}, method_git(workdir)
+        if not now.get("in_git"):
+            sys.exit(f"refused: the method folder {workdir} is not in git. Commit it first "
+                     "(or make this a test run with --limit or --no-log; test runs are not logged).")
+        if now["uncommitted_changes"]:
+            sys.exit(f"refused: the method folder {workdir} has uncommitted changes: {now['changed_files']}. Commit "
+                     "first (or make this a test run with --limit or --no-log; test runs are not logged).")
+        if now["commit"] != recorded.get("commit"):
+            sys.exit(f"refused: the method folder moved from commit {str(recorded.get('commit'))[:10]} to "
+                     f"{now['commit'][:10]} since this grid started")
 
     missing = sorted({p for c in cells if (p := checkpoint_for(template, c)) and not Path(p).exists()})
     if missing:
@@ -198,7 +230,7 @@ def main() -> None:
     if not failed:
         print(f"If this is your final run, send this path to the benchmark owner:\n  {grid_dir.resolve()}")
         if log["no_log"]:
-            print("scoreboard: not logged (--no-log)")
+            print("scoreboard: not logged (test run: --limit, --allow-unsealed or --no-log)")
         else:
             print("scoreboard: " + scoreboard.try_add(grid_dir, log["version"], log["note"], log["board"]), flush=True)
     sys.exit(1 if failed else 0)
